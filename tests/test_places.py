@@ -1,8 +1,8 @@
 import asyncio
 import unittest
 
-from genealogy_mcp import places
-from genealogy_mcp.server import server
+from poshuk import places
+from poshuk.server import server
 
 
 def call(name, args):
@@ -70,7 +70,7 @@ class Parish(unittest.TestCase):
 class PlaceHistoryParish(unittest.TestCase):
     def test_attachment_added(self):
         from unittest import mock
-        from genealogy_mcp import online
+        from poshuk import online
         with mock.patch.object(online, "place_history", return_value={"query": "Porumbești", "places": []}):
             r = call("place_history", {"name": "Porumbești", "lang": "en"})
         self.assertEqual(r["parish_attachment"][0]["church_village"], "Leca")

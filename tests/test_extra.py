@@ -1,6 +1,6 @@
 import unittest
 
-from genealogy_mcp import calendars, dna, evidence, names, numerals, soundex
+from poshuk import calendars, dna, evidence, names, numerals, soundex
 
 
 class DM(unittest.TestCase):
@@ -87,7 +87,7 @@ class Names(unittest.TestCase):
 
 class Places(unittest.TestCase):
     def test_find(self):
-        from genealogy_mcp import places
+        from poshuk import places
         self.assertEqual([e["id"] for e in places.find("Тульская губерния")], ["tula"])
         self.assertEqual([e["id"] for e in places.find("Bessarabia")], ["bessarabia"])
         self.assertIn("chernigov", [e["id"] for e in places.find("Брянская область")])
@@ -102,7 +102,7 @@ class Places(unittest.TestCase):
 
 class PlacesByCountry(unittest.TestCase):
     def test_country(self):
-        from genealogy_mcp import places
+        from poshuk import places
         self.assertIn("semirechye", [e["id"] for e in places.find("Казахстан")])
         self.assertEqual([e["id"] for e in places.find("Moldova")], ["bessarabia"])
 
@@ -111,7 +111,7 @@ class PlacesByCountry(unittest.TestCase):
 
 class Translations(unittest.TestCase):
     def test_guides(self):
-        from genealogy_mcp import guides
+        from poshuk import guides
         for lang in guides.LANGS[2:]:
             extra = guides._extra(lang)
             self.assertTrue(extra, lang)

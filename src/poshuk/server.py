@@ -1,4 +1,4 @@
-"""genealogy-mcp: an MCP server that gives an AI assistant a genealogist's toolkit and know-how."""
+"""poshuk: an MCP server that gives an AI assistant a genealogist's toolkit and know-how."""
 import json
 import re
 from importlib import resources as _res
@@ -32,6 +32,9 @@ INSTRUCTIONS = """You help people research their family history. Work like a car
    log source_id, lead_id and outcome for each: checked, unavailable, or not_relevant. A 403/503 or login barrier
    is unavailable, never 'nothing found'. Say what is still unchecked; honour source_checklist pagination/counts.
 5. A name is not a person: before linking a found record, run check_match — two independent facts beyond the name.
+   One of them must be strong: mother, spouse, children, exact place or exact date. A father's name with a year is only
+   'probable'. Look at to_check: another wife or another day needs a document that explains it. If the person used
+   another surname (Silberg / Зільберг), pass it in surname_variants.
    A patronymic gives the father's name, not the father: weigh candidates with parent_hypothesis and keep the result
    as a lead or 'probably' until a record names him.
 6. Use project_evidence to check citations for each event; a general person source does not prove all their facts.
@@ -68,10 +71,13 @@ INSTRUCTIONS = """You help people research their family history. Work like a car
     stage. Ask a needed question once and keep working with what is known. A captcha, login or payment blocks only that
     route: tell the user, never bypass it, and go on with other sources, branches and name forms. Stop when the task is
     done, the available routes are exhausted or the user stops you; one closed site is not the end of the work.
+13. Every source has a mode. Query a site yourself only when it is "api" (search_online). For "ask", "link" and "manual"
+    give the user the link, say what to look for and wait for what they find; never drive a browser, a script or a login
+    through a "manual" site, even in the user's own account. For "request" draft a letter.
 Answer in the user's language; tools take lang="ru" for Russian texts."""
 
-server = MCPServer("genealogy-mcp", title="Genealogy research toolkit", instructions=INSTRUCTIONS, version=__version__,
-                   website_url="https://github.com/igormel81/genealogy-mcp")
+server = MCPServer("poshuk", title="Genealogy research toolkit", instructions=INSTRUCTIONS, version=__version__,
+                   website_url="https://github.com/OlexaStudio/Poshuk")
 ALLOW_FILES = True   # off in HTTP mode
 RO = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
 Lang = Literal["en", "ru"]
@@ -82,6 +88,8 @@ def _source_brief(s, lang):
     return {"id": s["id"], "name": s["name"], "url": s["url"], "countries": s["countries"], "years": s["years"] if s.get("coverage_known", True) else None,
             "coverage_known": s.get("coverage_known", True),
             **({"availability_note": s["availability_note_ru" if ru else "availability_note"]} if s.get("availability_note") else {}),
+            "mode": s["mode"], "who_searches": sources.MODES[s["mode"]][1 if ru else 0],
+            **({"mode_note": s["mode_note_ru" if ru else "mode_note"]} if s.get("mode_note") else {}),
             "records": s["records"], "access": sources.ACCESS.get(s["access"], (s["access"],) * 2)[1 if ru else 0],
             "about": s["about_ru" if ru else "about"], "how_to_search": s["how_ru" if ru else "how"],
             **({"has_search_link": True} if s.get("search") else {})}
@@ -95,14 +103,15 @@ def find_sources(
     records: Annotated[list[str] | None, Field(description="Kinds of records: " + ", ".join(sources.RECORD_KINDS))] = None,
     text: Annotated[str, Field(description="Free text to match in names and descriptions")] = "",
     include_worldwide: bool = True,
+    mode: Annotated[Literal["", "api", "ask", "link", "manual", "request"], Field(description="Only sources of this kind: api — the program may query; ask — with the owner's consent; link — open for the user; manual — a person only; request — a letter")] = "",
     lang: Lang = "en",
     limit: int = 25,
 ) -> dict[str, Any]:
-    """Find genealogy databases and archives for a country (or region), period and kind of records — 187 sources across
+    """Find genealogy databases and archives for a country (or region), period and kind of records — 198 sources across
     Russia and the former USSR, the Caucasus and Central Asia, Eastern, Western and Northern Europe, Germany, the British
     Isles, the Americas, Australia and New Zealand,
     each with what it holds and how to search it well."""
-    found = sources.find(country, year_from, year_to, records, text, include_worldwide)
+    found = sources.find(country, year_from, year_to, records, text, include_worldwide, mode)
     return {"count": len(found), "sources": [_source_brief(s, lang) for s in found[:limit]], "more": max(0, len(found) - limit),
             "record_kinds": {k: v[1 if lang == "ru" else 0] for k, v in sources.RECORD_KINDS.items()}}
 
@@ -466,13 +475,13 @@ def kinship_tool(
 
 @server.tool(annotations=RO)
 def check_match(
-    known: Annotated[dict[str, Any], Field(description="What we know about our person: given, surname, patronymic, father_given, mother_given, mother_surname, spouse_given, spouse_surname, birth_year, birth_place, residence, death_year, children (list), occupation")],
+    known: Annotated[dict[str, Any], Field(description="What we know about our person: given, surname, surname_variants (list of other surnames used), patronymic, father_given, mother_given, mother_surname, spouse_given, spouse_surname, birth_year (a full date if known: 15.08.1870), birth_place, residence, death_year, children (list), occupation")],
     found: Annotated[dict[str, Any], Field(description="The same fields from the found record")],
     year_tolerance: int = 3,
     lang: Lang = "en",
 ) -> dict[str, Any]:
     """Is the person in a found record ours? Compares fact by fact (with name variants and Julian/rounded-age tolerance)
-    and gives a verdict: confirmed (2+ independent facts beyond the name), probable, insufficient, conflict or different_person."""
+    and gives a verdict: confirmed (2+ independent facts beyond the name, one of them strong), probable, insufficient, conflict or different_person."""
     return evidence.check_match(known, found, year_tolerance, lang)
 
 
@@ -640,7 +649,7 @@ def project_policy(project: str, changes: dict[str, Any], dry_run: bool = True) 
     Keys: max_active_questions (default 3), allow_archive_requests (default true; drafts only),
     allow_living_research (default false), owner_tasks [{id, next, due (ISO date), status}].
     Read policy, resources and waiting questions with project_view what='workflow'.
-    A custom archive folder without site.json stays read-only; its policy is stored under GENEALOGY_MCP_HOME/policies, never in that folder.
+    A custom archive folder without site.json stays read-only; its policy is stored under POSHUK_HOME/policies, never in that folder.
     """
     return _safe(proj.configure, project, changes, dry_run)
 
@@ -700,15 +709,15 @@ def project_transfer(
 # ---------------------------------------------------------------- resources
 
 def _doc(name):
-    text = _res.files("genealogy_mcp").joinpath(f"data/docs/{name}.md").read_text(encoding="utf-8")
+    text = _res.files("poshuk").joinpath(f"data/docs/{name}.md").read_text(encoding="utf-8")
     note = ("> From the open-source family archive engine https://github.com/igormel81/gene_archive — "
             "`S##` and `gene …` commands refer to it; the method works with any tree program.\n\n")
     return note + text
 
 
-@server.resource("genealogy://about", mime_type="text/markdown", description="About genealogy-mcp in 20 languages")
+@server.resource("genealogy://about", mime_type="text/markdown", description="About poshuk in 20 languages")
 def about_resource() -> str:
-    return _res.files("genealogy_mcp").joinpath("data/docs/about.md").read_text(encoding="utf-8")
+    return _res.files("poshuk").joinpath("data/docs/about.md").read_text(encoding="utf-8")
 
 
 @server.resource("genealogy://sources", mime_type="application/json", description="The full catalogue of genealogy sources")
@@ -725,13 +734,13 @@ def res_research_guide(lang: str) -> str:
 @server.resource("genealogy://guide/books-evidence", mime_type="text/markdown",
                  description="Gallica page search, access limits, and event-specific citation coverage")
 def res_books_evidence() -> str:
-    return _res.files("genealogy_mcp").joinpath("data/docs/books-and-event-evidence.md").read_text(encoding="utf-8")
+    return _res.files("poshuk").joinpath("data/docs/books-and-event-evidence.md").read_text(encoding="utf-8")
 
 
 @server.resource("genealogy://guide/workflow", mime_type="text/markdown",
                  description="Research order, project policy, waiting questions and source checklists")
 def res_workflow() -> str:
-    return _res.files("genealogy_mcp").joinpath("data/docs/research-workflow.md").read_text(encoding="utf-8")
+    return _res.files("poshuk").joinpath("data/docs/research-workflow.md").read_text(encoding="utf-8")
 
 
 @server.resource("genealogy://guide/prompts/{lang}", mime_type="text/markdown",
@@ -810,7 +819,7 @@ It is a draft: I will check and send it myself."""
 
 def main(argv=None):
     import argparse
-    ap = argparse.ArgumentParser(prog="genealogy-mcp", description="Genealogy research toolkit for AI assistants (MCP server).")
+    ap = argparse.ArgumentParser(prog="poshuk", description="Genealogy research toolkit for AI assistants (MCP server).")
     ap.add_argument("--http", action="store_true", help="serve Streamable HTTP instead of stdio (for remote clients)")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)

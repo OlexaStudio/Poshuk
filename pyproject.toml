@@ -3,14 +3,15 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "genealogy-mcp"
-version = "0.8.2"
-description = "Genealogy research toolkit for AI assistants (MCP server): 187 archives and databases (Russia and the former USSR, Europe, Latin America, US), where a province's records are kept today, live search, name variants and Daitch–Mokotoff, Julian/Hebrew/Republican calendars, church feasts, kinship and DNA, evidence checks, a research project that remembers, your own GEDCOM tree read and changed in place without losing anything, GEDCOM import/export."
+name = "poshuk"
+version = "0.9.0"
+description = "Genealogy research toolkit for AI assistants (MCP server): 198 archives and databases (Russia and the former USSR, Europe, Latin America, US), where a province's records are kept today, live search, name variants and Daitch–Mokotoff, Julian/Hebrew/Republican calendars, church feasts, kinship and DNA, evidence checks, a research project that remembers, your own GEDCOM tree read and changed in place without losing anything, GEDCOM import/export."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Igor Melnikov" }]
+maintainers = [{ name = "OlexaStudio" }]
 keywords = ["genealogy", "family history", "mcp", "model context protocol", "claude", "llm", "gedcom", "ancestry",
             "familysearch", "archives", "russia", "ukraine", "europe", "latin america", "генеалогия", "родословная"]
 classifiers = [
@@ -28,15 +29,15 @@ dependencies = ["mcp>=2.2,<3"]
 site = ["gene-archive>=0.4.0"]
 
 [project.urls]
-Homepage = "https://github.com/igormel81/genealogy-mcp"
-Issues = "https://github.com/igormel81/genealogy-mcp/issues"
+Homepage = "https://github.com/OlexaStudio/Poshuk"
+Issues = "https://github.com/OlexaStudio/Poshuk/issues"
 "Family archive engine" = "https://github.com/igormel81/gene_archive"
 
 [project.scripts]
-genealogy-mcp = "genealogy_mcp.server:main"
+poshuk = "poshuk.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-genealogy_mcp = ["data/*.json", "data/docs/*.md"]
+poshuk = ["data/*.json", "data/docs/*.md"]

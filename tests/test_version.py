@@ -4,14 +4,14 @@ import re
 import unittest
 from pathlib import Path
 
-import genealogy_mcp
+import poshuk
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 class Version(unittest.TestCase):
     def test_same_everywhere(self):
-        v = genealogy_mcp.__version__
+        v = poshuk.__version__
         pyproject = re.search(r'^version = "([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M)
         self.assertEqual(pyproject.group(1), v, "pyproject.toml")
         server = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))

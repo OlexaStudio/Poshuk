@@ -1,7 +1,7 @@
 """Queries that previously omitted documented collections or suggested the wrong custodian."""
 import unittest
 
-from genealogy_mcp import places, sources
+from poshuk import places, sources
 
 
 class ReferenceRouting(unittest.TestCase):

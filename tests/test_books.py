@@ -4,7 +4,7 @@ import unittest
 import urllib.error
 from unittest.mock import patch
 
-from genealogy_mcp import books, online, server
+from poshuk import books, online, server
 
 SRU = b'''<s:searchRetrieveResponse xmlns:s="http://www.loc.gov/zing/srw/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <s:numberOfRecords>2</s:numberOfRecords><s:records><s:record><s:recordData><dc:dc>

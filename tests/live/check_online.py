@@ -5,7 +5,7 @@ Known network-restricted sources report access/network failures as explicit warn
 import json
 import sys
 
-from genealogy_mcp import books, online
+from poshuk import books, online
 
 MAY_BLOCK = {"chronicling_america", "open_list", "gallica"}   # access/network restrictions are reported explicitly, never treated as zero hits
 CASES = [

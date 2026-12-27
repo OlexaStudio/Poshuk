@@ -1,0 +1,2 @@
+"""poshuk: a genealogist's toolkit for AI assistants (Model Context Protocol server)."""
+__version__ = "0.9.0"

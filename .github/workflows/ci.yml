@@ -20,7 +20,7 @@ jobs:
       - name: the catalogue is generated from tools/make_sources.py
         run: |
           python tools/make_sources.py
-          git diff --exit-code src/genealogy_mcp/data/sources.json
+          git diff --exit-code src/poshuk/data/sources.json
       - run: python -m unittest discover -v tests
       - name: the tools answer every benchmark question correctly
         run: python evals/check_tools.py
@@ -37,8 +37,8 @@ jobs:
           import json, re, tomllib
           v = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
           s = json.load(open("server.json"))
-          init = re.search(r'__version__ = "(.+?)"', open("src/genealogy_mcp/__init__.py").read())[1]
-          assert s["version"] == v and all(p["version"] == v for p in s["packages"]) and init == v, (v, s["version"], init)
+          init = re.search(r'__version__ = "(.+?)"', open("src/poshuk/__init__.py").read())[1]
+          assert s["version"] == v and init == v, (v, s["version"], init)
           assert len(s["description"]) <= 100, "server.json description: 100 characters at most"
           PY
       - name: the server starts and answers over stdio
@@ -46,17 +46,17 @@ jobs:
           # keep stdin open a moment: on EOF the server may stop before it answers the last request
           (printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
             '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
-            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'; sleep 3) | timeout 20 genealogy-mcp | tee out.txt
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'; sleep 3) | timeout 20 poshuk | tee out.txt
           grep -q '"find_sources"' out.txt
   docker:
     # what Glama and other hosts do: build the image, start it over stdio, list the tools
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t genealogy-mcp .
+      - run: docker build -t poshuk .
       - name: the container answers over stdio
         run: |
           (printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
             '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
-            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'; sleep 5) | timeout 60 docker run -i --rm genealogy-mcp | tee out.txt
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'; sleep 5) | timeout 60 docker run -i --rm poshuk | tee out.txt
           grep -q '"where_are_records"' out.txt

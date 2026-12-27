@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from genealogy_mcp import project
+from poshuk import project
 
 HAVE_GENE = shutil.which("gene") is not None or importlib.util.find_spec("gene_archive") is not None
 
@@ -23,8 +23,8 @@ class SiteFolder(unittest.TestCase):
         if not shutil.which("gene"):
             os.environ["GENE_CMD"] = f"{sys.executable} -m gene_archive.cli"
         os.environ["GENE_AUTHOR"] = "Tester"
-        os.environ["GENEALOGY_MCP_HOME"] = str(Path(self.tmp.name) / "home")
-        os.environ["GENEALOGY_MCP_SITE_BUILD"] = "0"
+        os.environ["POSHUK_HOME"] = str(Path(self.tmp.name) / "home")
+        os.environ["POSHUK_SITE_BUILD"] = "0"
         self.site = Path(self.tmp.name) / "site"
         subprocess.run(project.gene_command() + ["init", str(self.site), "--lang", "en"], check=True, capture_output=True)
 
@@ -83,7 +83,7 @@ class SiteFolder(unittest.TestCase):
                                      'checked': '2026-10-21', 'stage_result': 'family documents examined'})
 
     def test_listed_from_env(self):
-        os.environ["GENEALOGY_MCP_SITES"] = str(self.site)
+        os.environ["POSHUK_SITES"] = str(self.site)
         self.assertIn(str(self.site.resolve()), project.list_projects())
 
 

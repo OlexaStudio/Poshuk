@@ -1,24 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.igormel81/genealogy-mcp",
-  "title": "Genealogy research toolkit",
-  "description": "Family history: 187 sources, book search, calendars, kinship, event evidence and research projects",
-  "websiteUrl": "https://github.com/igormel81/genealogy-mcp",
+  "name": "io.github.olexastudio/poshuk",
+  "title": "Poshuk",
+  "description": "Family history: 198 sources, book search, calendars, kinship, event evidence and research projects",
+  "websiteUrl": "https://github.com/OlexaStudio/Poshuk",
   "repository": {
-    "url": "https://github.com/igormel81/genealogy-mcp",
+    "url": "https://github.com/OlexaStudio/Poshuk",
     "source": "github"
   },
-  "version": "0.8.2",
-  "packages": [
-    {
-      "registryType": "pypi",
-      "registryBaseUrl": "https://pypi.org",
-      "identifier": "genealogy-mcp",
-      "version": "0.8.2",
-      "runtimeHint": "uvx",
-      "transport": {
-        "type": "stdio"
-      }
-    }
-  ]
+  "version": "0.9.0",
+  "packages": []
 }

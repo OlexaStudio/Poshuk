@@ -62,7 +62,7 @@ for each already authorized reversible edit. The server has no letter-sending to
 
 JSON projects store policy in their file; GEDCOM projects in the research sidecar;
 gene-archive sites in `genealogy-policy.json`. For custom read-only archive folders,
-policy is stored separately under `GENEALOGY_MCP_HOME/policies`, never in the folder.
+policy is stored separately under `POSHUK_HOME/policies`, never in the folder.
 If a folder has AGENTS.md and no configured policy, the plan stops for policy review and
 archive drafts are disabled until the policy has been set; the server does not guess
 permissions from natural-language text. An archive-request ban does not prohibit an eligible registry-office action by the owner.

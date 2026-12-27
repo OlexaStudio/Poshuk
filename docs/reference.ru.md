@@ -1,17 +1,12 @@
-# genealogy-mcp — история вашей семьи с любым ИИ-ассистентом
+# poshuk — история вашей семьи с любым ИИ-ассистентом
 
-[Описание проекта на 20 языках](https://github.com/igormel81/genealogy-mcp/blob/main/src/genealogy_mcp/data/docs/about.md) · MCP: `genealogy://about`
+[Описание проекта на 20 языках](https://github.com/OlexaStudio/Poshuk/blob/main/src/poshuk/data/docs/about.md) · MCP: `genealogy://about`
 
-**[English version](README.md)**
+**[English version](reference.md)**
 
-[![CI](https://github.com/igormel81/genealogy-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/igormel81/genealogy-mcp/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/genealogy-mcp.svg)](https://pypi.org/project/genealogy-mcp/)
-[![Python](https://img.shields.io/pypi/pyversions/genealogy-mcp.svg)](https://pypi.org/project/genealogy-mcp/)
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.igormel81%2Fgenealogy--mcp-1f3b33)](https://registry.modelcontextprotocol.io)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [MCP](https://modelcontextprotocol.io)-сервер, который превращает Claude, ChatGPT, Cursor или любой ассистент с
-поддержкой MCP во внимательного генеалога. Он знает, **где** лежат записи о ваших предках (187 архивов и баз по России и
+поддержкой MCP во внимательного генеалога. Он знает, **где** лежат записи о ваших предках (198 архивов и баз по России и
 бывшему СССР, Европе, Британии, США и Латинской Америке), **как** в них искать (варианты имён, транслитерация, старая
 орфография, старый стиль) и **когда находка действительно о вашем человеке** — поэтому ассистент даёт рабочие ссылки и
 план, а не уверенные догадки.
@@ -21,11 +16,11 @@
 Великой Отечественной, следственные дела, эмиграция — и все ловушки, в которые мы попадали. Как это появилось —
 [статья на Хабре](https://habr.com/ru/articles/1094212/).
 
-![Вы спрашиваете ассистента; genealogy-mcp знает, где искать, как искать, как читать старые даты и наш ли это человек, и записывает в ваш проект, ваше древо GEDCOM или семейный сайт](https://raw.githubusercontent.com/igormel81/genealogy-mcp/main/docs/overview.ru.svg)
+![Вы спрашиваете ассистента; poshuk знает, где искать, как искать, как читать старые даты и наш ли это человек, и записывает в ваш проект, ваше древо GEDCOM или семейный сайт](https://raw.githubusercontent.com/OlexaStudio/Poshuk/main/docs/overview.ru.svg)
 
 ## Коротко
 
-- **187 архивов и баз в 55 странах** — у каждой сказано, что там есть и *как в ней хорошо искать*, — и где сегодня
+- **198 архивов и баз в 61 стране** — у каждой сказано, что там есть и *как в ней хорошо искать*, — и где сегодня
   хранятся документы исторической губернии (границы менялись, и ответ часто не очевиден).
 - **31 инструмент** для настоящей работы генеалога: варианты имён и 9 систем транслитерации, Daitch–Mokotoff, старый
   стиль, еврейский и республиканский календари, даты по церковным праздникам, церковнославянские цифры, степени родства
@@ -45,10 +40,10 @@
 
 ## Быстрый старт
 
-**Claude Desktop:** скачайте `genealogy-mcp-<версия>.mcpb` из
-[последнего выпуска](https://github.com/igormel81/genealogy-mcp/releases/latest) и откройте его.
-**Claude Code:** `claude mcp add genealogy -- uvx genealogy-mcp`.
-**Остальные:** `uvx genealogy-mcp` как команда сервера (подробнее — в разделе [Установка](#установка)).
+**Claude Desktop:** скачайте `poshuk-<версия>.mcpb` из
+[последнего выпуска](https://github.com/OlexaStudio/Poshuk/releases/latest) и откройте его.
+**Claude Code:** `claude mcp add genealogy -- uvx --from git+https://github.com/OlexaStudio/Poshuk poshuk`.
+**Остальные:** `uvx --from git+https://github.com/OlexaStudio/Poshuk poshuk` как команда сервера (подробнее — в разделе [Установка](#установка)).
 
 И просто спросите: *«Помоги найти прадеда. Вот что я знаю…»*
 
@@ -110,9 +105,9 @@ webtrees: ассистент читает его, ищет в нём и прав
 
 ## Зачем он нужен
 
-| Без него | С genealogy-mcp |
+| Без него | С poshuk |
 |---|---|
-| Ассистент называет два-три известных сайта | 187 источников по стране, годам и виду документов, к каждому — «как искать с толком» |
+| Ассистент называет два-три известных сайта | 198 источников по стране, годам и виду документов, к каждому — «как искать с толком» |
 | Ищет одно написание | Варианты написания, дореформенная орфография, мужская и женская формы, 9 систем транслитерации, соответствия имён (Иван = Іоаннъ = Jan = Johann = Juan) |
 | Выдуманные или битые адреса | Готовые ссылки на поиск по проверенным шаблонам; сайты проверяются каждую неделю |
 | «Вероятно, это ваш предок» | Явное правило доказательства: однофамилец — не родственник |
@@ -125,7 +120,7 @@ webtrees: ассистент читает его, ищет в нём и прав
 | «Поищите на FamilySearch» | Живой поиск: полный текст Internet Archive, WikiTree, Open Archives, история мест по Wikidata |
 | Совпадения по ДНК — загадка | Общие сМ → подходящие степени родства |
 
-Большинство генеалогических MCP-серверов подключают ассистента к одному сервису или одному файлу. genealogy-mcp даёт
+Большинство генеалогических MCP-серверов подключают ассистента к одному сервису или одному файлу. poshuk даёт
 ему метод поиска вокруг них — где искать, как искать, как читать и взвешивать найденное — и работает с вашим собственным
 файлом древа. Он спокойно уживается рядом с сервером для сервиса, которым вы пользуетесь, например клиентом FamilySearch.
 
@@ -134,7 +129,7 @@ webtrees: ассистент читает его, ищет в нём и прав
 
 ## Охват
 
-[Каталог 185 площадок версии 0.8.1](docs/source-catalog-0.8.1.ru.md) — архивы, библиотеки, форумы и базы с географией, условиями доступа и порядком поиска.
+[Каталог 185 площадок версии 0.8.1](source-catalog-0.8.1.ru.md) — архивы, библиотеки, форумы и базы с географией, условиями доступа и порядком поиска.
 
 - **Весь мир:** FamilySearch (записи и каталог непроиндексированных сканов), полнотекстовый поиск Internet Archive,
   MyHeritage, Geni, WikiTree, Find a Grave, BillionGraves, Arolsen Archives, Яд ва-Шем, JewishGen, Matricula, Geneanet,
@@ -165,8 +160,8 @@ webtrees: ассистент читает его, ищет в нём и прав
 
 ## Установка
 
-**Claude Desktop в один клик:** скачайте `genealogy-mcp-<версия>.mcpb` из
-[последнего выпуска](https://github.com/igormel81/genealogy-mcp/releases/latest) и откройте его — Claude Desktop
+**Claude Desktop в один клик:** скачайте `poshuk-<версия>.mcpb` из
+[последнего выпуска](https://github.com/OlexaStudio/Poshuk/releases/latest) и откройте его — Claude Desktop
 установит расширение и спросит, где хранить проекты поиска.
 
 Для остальных способов нужен [uv](https://docs.astral.sh/uv/getting-started/installation/) — он сам скачает Python и пакет.
@@ -178,7 +173,7 @@ webtrees: ассистент читает его, ищет в нём и прав
   "mcpServers": {
     "genealogy": {
       "command": "uvx",
-      "args": ["genealogy-mcp"]
+      "args": ["--from", "git+https://github.com/OlexaStudio/Poshuk", "poshuk"]
     }
   }
 }
@@ -187,29 +182,28 @@ webtrees: ассистент читает его, ищет в нём и прав
 **Claude Code:**
 
 ```sh
-claude mcp add genealogy -- uvx genealogy-mcp
+claude mcp add genealogy -- uvx --from git+https://github.com/OlexaStudio/Poshuk poshuk
 ```
 
 **Cursor** (`~/.cursor/mcp.json`), **Windsurf**, **Cline** — тот же блок `mcpServers`.
 **VS Code** (`.vscode/mcp.json`): `{"servers": {"genealogy": {"command": "uvx", "args": [ …то же… ]}}}`.
 
-**Docker:** `docker build -t genealogy-mcp .`, затем `docker run -i --rm genealogy-mcp` (stdio) или
-`docker run --rm -p 8000:8000 genealogy-mcp --http --host 0.0.0.0` (HTTP, адрес `/mcp`).
+**Docker:** `docker build -t poshuk .`, затем `docker run -i --rm poshuk` (stdio) или
+`docker run --rm -p 8000:8000 poshuk --http --host 0.0.0.0` (HTTP, адрес `/mcp`).
 
 **Ваш сайт на gene-archive** как проект: установите сервер вместе с gene-archive —
-`pip install "genealogy-mcp[site]"` или `uvx --from "genealogy-mcp[site]" genealogy-mcp` (команда `gene` найдётся
-в PATH или рядом с Python сервера; если она в другом месте, задайте `GENE_CMD`), затем укажите папку в `GENEALOGY_MCP_SITES` (или в настройках расширения Claude Desktop) либо просто
+`pip install "poshuk[site] @ git+https://github.com/OlexaStudio/Poshuk"` или `uvx --from "poshuk[site] @ git+https://github.com/OlexaStudio/Poshuk" poshuk` (команда `gene` найдётся
+в PATH или рядом с Python сервера; если она в другом месте, задайте `GENE_CMD`), затем укажите папку в `POSHUK_SITES` (или в настройках расширения Claude Desktop) либо просто
 назовите ассистенту путь к ней. `GENE_AUTHOR` — имя в истории git (по умолчанию `git config user.name`).
 
 **Ваше древо в файле GEDCOM** как проект: назовите ассистенту путь к файлу `.ged` (или укажите его в
-`GENEALOGY_MCP_SITES`). Копии — `tree.ged.bak` (до последней правки) и `tree.before-genealogy-mcp.ged` (до первой);
+`POSHUK_SITES`). Копии — `tree.ged.bak` (до последней правки) и `tree.before-poshuk.ged` (до первой);
 журнал — в `tree.ged.research.json`.
 
 **Клиенты, подключающиеся по HTTP** (коннекторы ChatGPT, удалённые агенты): запустите
-`genealogy-mcp --http --host 0.0.0.0 --port 8000` за HTTPS и добавьте адрес `https://ваш-сервер/mcp`.
+`poshuk --http --host 0.0.0.0 --port 8000` за HTTPS и добавьте адрес `https://ваш-сервер/mcp`.
 В этом режиме `audit_tree` принимает только текст GEDCOM, а не путь к файлу.
 
-Пакет есть на [PyPI](https://pypi.org/project/genealogy-mcp/) и в [официальном каталоге MCP](https://registry.modelcontextprotocol.io) (`io.github.igormel81/genealogy-mcp`): `uvx genealogy-mcp` сам его установит и запустит.
 
 ## Порядок исследования
 
@@ -218,12 +212,12 @@ claude mcp add genealogy -- uvx genealogy-mcp
 источники по всей семье → вторичные наводки. `project_policy` задаёт ограничения
 отдельного проекта. У каждой наводки есть следующий шаг; журнал различает пустой поиск
 и недоступность сайта. Папка архива без `site.json` доступна для чтения без преобразования
-и записи в неё. [Подробно о политике и проверках источников](docs/research-workflow.md).
+и записи в неё. [Подробно о политике и проверках источников](research-workflow.md).
 
-187 записей каталога — рекомендации, а не 187 подключённых поисковиков. `search_online`
+198 записей каталога — рекомендации, а не 198 подключённых поисковиков. `search_online`
 ищет в шести сервисах; история мест берётся из Wikidata. Для остальных источников нужны
 браузер или предоставленные пользователем документы. [Поиск по страницам Gallica и
-проверка ссылок у событий](docs/books-and-event-evidence.md).
+проверка ссылок у событий](books-and-event-evidence.md).
 
 ## Инструменты
 
@@ -267,7 +261,7 @@ claude mcp add genealogy -- uvx genealogy-mcp
 
 - Сам по себе сервер ничего никуда не отправляет. Живой поиск (`search_online`, `search_book_pages`, `place_history`) отправляет запрос —
   имена, годы, место — только на тот сайт, где ищет. Проекты поиска — файлы на вашем компьютере
-  (`~/Documents/genealogy-mcp` или `GENEALOGY_MCP_HOME`); на общем HTTP-сервере они отключены.
+  (`~/Documents/poshuk` или `POSHUK_HOME`); на общем HTTP-сервере они отключены.
 - Ассистент, которым вы пользуетесь, — отдельный сервис со своими правилами; подумайте, прежде чем вставлять сведения
   о живых людях.
 - Письма — черновики: проверяете и отправляете вы.
@@ -285,9 +279,9 @@ claude mcp add genealogy -- uvx genealogy-mcp
 
 ## Как помочь
 
-Подробнее о полях источника и правилах участия — в [CONTRIBUTING.ru.md](CONTRIBUTING.ru.md).
+Подробнее о полях источника и правилах участия — в [CONTRIBUTING.ru.md](../CONTRIBUTING.ru.md).
 Нет нужного источника или сайт переехал? Поправьте `tools/make_sources.py`, запустите `python3 tools/make_sources.py` и
-`python3 -m unittest discover tests`, пришлите pull request. Руководства — в `src/genealogy_mcp/guides.py`.
+`python3 -m unittest discover tests`, пришлите pull request. Руководства — в `src/poshuk/guides.py`.
 
 ## См. также
 

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from genealogy_mcp import audit, project
+from poshuk import audit, project
 
 GED = Path(__file__).parent / "sample.ged"
 
@@ -11,10 +11,10 @@ GED = Path(__file__).parent / "sample.ged"
 class Project(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        os.environ["GENEALOGY_MCP_HOME"] = self.tmp.name
+        os.environ["POSHUK_HOME"] = self.tmp.name
 
     def tearDown(self):
-        os.environ.pop("GENEALOGY_MCP_HOME", None)
+        os.environ.pop("POSHUK_HOME", None)
         self.tmp.cleanup()
 
     def test_workflow(self):

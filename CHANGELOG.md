@@ -1,5 +1,16 @@
 # Changelog
 
+Versions up to 0.8.2 are the history of [genealogy-mcp](https://github.com/igormel81/genealogy-mcp) by Igor Melnikov, from which Poshuk was made.
+
+## 0.9.0 — the first version of Poshuk
+
+- `check_match`: "confirmed" needs a strong fact (mother, spouse, children, exact place or exact date). A father's name with a year of birth is only "probable". Full dates are compared day by day, Julian and Gregorian. Another spouse or another day goes to `to_check`. `surname_variants` takes other surnames of the same person.
+- Patronymics with the same first letters (Александрович / Алексеевич) no longer match.
+- `audit_tree`: a child born after the divorce, siblings born too close together, one child entered twice up to five years apart.
+- Ukrainian and Russian spellings are recognised as one name: Бєляєв / Беляев, Савицька / Савицкая, Олена / Елена.
+- Every source has a mode — `api`, `ask`, `link`, `manual`, `request` — that says who may search it. 11 new sources, China, Japan and South Africa among them.
+- Renamed: package and command `poshuk`, settings `POSHUK_HOME`, `POSHUK_SITES`, `POSHUK_SITE_BUILD`.
+
 ## 0.8.2
 
 - Added official archive routes for Armenia and Azerbaijan, a PubMed search link for researching historical physicians, and Belarusian guides to parish registers and revision lists.

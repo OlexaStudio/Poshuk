@@ -1,8 +1,8 @@
 import asyncio
 import unittest
 
-from genealogy_mcp import hypothesis
-from genealogy_mcp.server import server
+from poshuk import hypothesis
+from poshuk.server import server
 
 CHILD = {"given": "Иван", "surname": "Колодин", "patronymic": "Петрович", "birth_year": 1885, "place": "Сынково",
          "children_given": ["Пётр", "Мария"], "godparents": ["Анна Колодина"]}

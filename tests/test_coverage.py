@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from genealogy_mcp import coverage, films, gedfile
+from poshuk import coverage, films, gedfile
 
 GED = Path(__file__).parent / "sample.ged"
 LECA = {"parish": "church of Leca", "villages": ["Leca", "Porumbești"], "year": 1870, "part": "births", "film": "008123456",
@@ -16,10 +16,10 @@ LECA = {"parish": "church of Leca", "villages": ["Leca", "Porumbești"], "year":
 class Coverage(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        os.environ["GENEALOGY_MCP_HOME"] = str(Path(self.tmp.name) / "home")
+        os.environ["POSHUK_HOME"] = str(Path(self.tmp.name) / "home")
 
     def tearDown(self):
-        os.environ.pop("GENEALOGY_MCP_HOME", None)
+        os.environ.pop("POSHUK_HOME", None)
         self.tmp.cleanup()
 
     def test_local_project(self):
@@ -86,7 +86,7 @@ class Coverage(unittest.TestCase):
         self.assertIn("каталог FamilySearch", none["reading_order"][0]["do"])
 
     def test_tools(self):
-        from genealogy_mcp.server import server
+        from poshuk.server import server
 
         async def go():
             r = await server.call_tool("project_coverage", {"project": "srv", "action": "mark", "entries": [LECA]})

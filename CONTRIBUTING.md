@@ -6,7 +6,7 @@ Suggest a source, report a broken link or a bug through the GitHub issue forms, 
 
 ## Add a source
 
-Edit `tools/make_sources.py`, the source of the catalogue, and add one `add()` call next to related sources. Do not edit the generated `src/genealogy_mcp/data/sources.json` by hand.
+Edit `tools/make_sources.py`, the source of the catalogue, and add one `add()` call next to related sources. Do not edit the generated `src/poshuk/data/sources.json` by hand.
 
 ```python
 add(id, name, url, countries, years, records, access,
@@ -22,7 +22,7 @@ All fields except `search` are required:
 | `url` | Main catalogue or database URL. |
 | `countries` | Space-separated uppercase ISO 3166-1 alpha-2 country codes, e.g. `"RU UA BY"`, `"US"`, `"GB"`; `"*"` means worldwide. Use modern codes for historical coverage. |
 | `years` | Inclusive coverage tuple `(year_from, year_to)`, e.g. `(1800, 1920)`. |
-| `records` | Space-separated keys from `RECORD_KINDS` in `src/genealogy_mcp/sources.py`. |
+| `records` | Space-separated keys from `RECORD_KINDS` in `src/poshuk/sources.py`. |
 | `access` | `free`, `free_account` (free but requires sign-in), `paid`, `request` (letter or visit), or `mixed` (partly free). |
 | `about`, `about_ru` | Description of the source and its coverage in English and Russian. |
 | `how`, `how_ru` | Practical search instructions in English and Russian: indexes vs. images, language, restrictions and pitfalls. |

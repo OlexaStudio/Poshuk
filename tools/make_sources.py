@@ -1,4 +1,4 @@
-"""Writes src/genealogy_mcp/data/sources.json. Edit the list here, then: python3 tools/make_sources.py
+"""Writes src/poshuk/data/sources.json. Edit the list here, then: python3 tools/make_sources.py
 
 Every entry: id, name, url, countries (ISO codes, "*" = worldwide), years [from, to], records (kinds),
 access (free | free_account | paid | request | mixed), about / about_ru (what it is), how / how_ru (how to search
@@ -975,6 +975,101 @@ add('caucasus_calendar_1906', 'Caucasus Calendar for 1906', 'https://archive.org
     'Browse the administrative division and institution. Cite the printed page and verify the spelling in the scan.',
     'Найдите губернию и учреждение. Проверьте написание фамилии на скане и выпишите печатную страницу.')
 
+# ---------- added in Poshuk
+add("archival_name", "archival.name", "https://archival.name", "UA PL BY LT MD", (1795, 1943), "vital census church repression", "free_account",
+    "Indexes of metrical books, civil registers, censuses and police files, each record linked to its scan on Wikimedia Commons.",
+    "Указатели метрических книг, ЗАГС, переписей и полицейских дел; каждая запись ведёт к скану на Викискладе.",
+    "Search the surname in Latin letters and in several spellings. An index entry is a lead: open the scan and cite the fond, opis and delo.",
+    "Ищите фамилию латиницей и в разных написаниях. Запись указателя — наводка: откройте скан и сошлитесь на фонд, опись и дело.")
+add("igra", "IGRA — Israel Genealogy Research Association", "https://genealogy.org.il/AID/", "IL", (1838, 1974), "emigration census military vital", "free_account",
+    "Millions of records of the Ottoman, Mandate and Israeli periods: immigration lists, voters, military and community lists.",
+    "Миллионы записей османского, мандатного и израильского времени: списки иммигрантов, избирателей, военные и общинные списки.",
+    "Register for free, then search in Latin and Hebrew letters: a surname was often changed after arrival.",
+    "Зарегистрируйтесь бесплатно и ищите латиницей и на иврите: после приезда фамилию часто меняли.")
+add("babynyar", "Babyn Yar Memorial Center — archive", "https://babynyar.org/archive/", "UA", (1941, 1943), "census holocaust scans", "free",
+    "Scanned card files of Kyiv residents of 1942 and other documents of the occupation.",
+    "Сканы картотек жителей Киева 1942 года и другие документы оккупации.",
+    "The boxes are arranged by the first letters of surnames and are not indexed: open the box and leaf through the cards.",
+    "Ящики разложены по первым буквам фамилий, поиска по именам нет: откройте ящик и листайте карточки.")
+add("nowosci_w_archiwach", "New scans in the archives (daily list)", "https://github.com/zrodla-sweep/nowosci-w-archiwach", "UA PL DE LT BY", (1500, 1950), "catalogs scans", "free",
+    "An open JSON list of newly published archive scans with places, years and references, refreshed twice a day.",
+    "Открытый список JSON с новыми сканами архивов: места, годы, шифры; обновляется дважды в день.",
+    "Read docs/items.json and filter it by your towns and years; then open the linked page.",
+    "Читайте docs/items.json, отберите свои города и годы и откройте страницу по ссылке.")
+add("basia", "BaSIA — Greater Poland index", "https://www.basia.famula.pl", "PL", (1500, 1950), "church vital", "free",
+    "A volunteer index of Greater Poland records linked to scans in Szukaj w Archiwach.",
+    "Волонтёрский указатель записей Великой Польши со ссылками на сканы в Szukaj w Archiwach.",
+    "Search the surname with a place and radius; open the linked scan.",
+    "Ищите фамилию с местом и радиусом; откройте скан по ссылке.")
+add("archives_portal_europe", "Archives Portal Europe", "https://www.archivesportaleurope.net", "*", (1000, 2000), "catalogs", "free",
+    "One catalogue for the finding aids of archives across Europe.",
+    "Единый каталог описей архивов Европы.",
+    "Search the place or the institution, not the person; then go to the archive that holds the file.",
+    "Ищите место или учреждение, а не человека; затем переходите в архив, где лежит дело.")
+add("familysearch_wiki", "FamilySearch Research Wiki — records by country", "https://www.familysearch.org/en/wiki/Online_Genealogy_Records_by_Location", "*", (1500, 2025), "catalogs", "free",
+    "Lists of online records for each country, Africa and Asia included.",
+    "Списки онлайн-записей по странам, включая Африку и Азию.",
+    "Open the page of the country, then of the province; start here where this catalogue has no local source.",
+    "Откройте страницу страны, затем провинции; начинайте отсюда, если местного источника в каталоге нет.")
+add("jacar", "JACAR — Japan Center for Asian Historical Records", "https://www.jacar.go.jp/english/", "JP", (1868, 1945), "catalogs military scans", "free",
+    "Digitised state records of Japan: cabinet, foreign ministry, army and navy.",
+    "Оцифрованные государственные документы Японии: кабинет, МИД, армия и флот.",
+    "Search in Japanese as well as English. Family registers (koseki) are not here: relatives request them from the municipality.",
+    "Ищите и по-японски. Семейных реестров (косэки) здесь нет: их запрашивают родственники в муниципалитете.")
+add("shanghai_jiapu", "Shanghai Library — genealogies (jiapu)", "https://jiapu.library.sh.cn", "CN", (1400, 1950), "trees books", "mixed",
+    "A catalogue of Chinese clan genealogies, partly digitised.",
+    "Каталог китайских родовых книг (цзяпу), частично оцифрованных.",
+    "Search the surname in characters together with the ancestral place; a book describes a whole clan.",
+    "Ищите фамилию иероглифами вместе с родовым местом; книга описывает целый клан.")
+add("eggsa", "eGGSA — Genealogical Society of South Africa", "https://www.eggsa.org", "ZA", (1650, 2020), "graves newspapers church", "free",
+    "Gravestone photographs, newspaper extracts and church record transcriptions of South Africa.",
+    "Фотографии надгробий, выписки из газет и расшифровки церковных записей Южной Африки.",
+    "Search the gravestones by surname, then the newspaper extracts for the same years.",
+    "Ищите фамилию среди надгробий, затем в газетных выписках за те же годы.")
+add("istmat", "Istmat — historical directories and statistics", "https://istmat.org", "RU UA", (1850, 1940), "directories books scans", "free",
+    "Scanned directories, property lists and statistics of the Russian Empire and the USSR.",
+    "Сканы справочников, списков домовладельцев и статистики Российской империи и СССР.",
+    "The files are large PDF scans without a name search: find the city and year, then recognise the text yourself.",
+    "Это большие PDF-сканы без поиска по именам: найдите город и год, текст придётся распознать самим.")
+
+# ---------- who may do the search: the program or a person
+# api: an open interface the program may query; ask: technically possible, get the owner's consent first; link: open the
+# page for the user (the default: the terms were not read); manual: the terms or a robot check forbid programs;
+# request: a letter or a visit.
+MODES = {
+    "api": "archive_org chronicling_america wikitree openarchieven gallica openlist tna_discovery nara trove uk_wikisource geni nowosci_w_archiwach",
+    "ask": "geneteka poznan_project basia verlustlisten digitalarkivet jri_poland archival_name",
+    "manual": "myheritage geneanet familysearch familysearch_catalog familysearch_latam familysearch_tree freebmd cwgc findagrave yandex_archive nbuv",
+}
+_FS = ("Harvesting the site with software needs FamilySearch's written permission; its API needs an approved key. Checked 2026-12-27.",
+       "Сбор данных с сайта программой — только с письменного разрешения FamilySearch; для API нужен одобренный ключ. Проверено 27.12.2026.")
+MODE_NOTES = {
+    "myheritage": ("The terms of 19 April 2026 forbid AI agents and bots, even in your own account. Move data as a GEDCOM file.",
+                   "Условия от 19.04.2026 запрещают ИИ-агентов и ботов даже в собственном аккаунте. Переносите данные файлом GEDCOM."),
+    "familysearch": _FS, "familysearch_catalog": _FS, "familysearch_latam": _FS, "familysearch_tree": _FS,
+    "geneanet": ("A published review of the terms reports a ban on robots.", "По опубликованному обзору условий, роботы запрещены."),
+    "freebmd": ("The terms allow only manual use of the search page.", "Условия разрешают только ручной поиск."),
+    "cwgc": ("Mass automated downloads are not authorised; by hand up to 1,000 records at a time.", "Массовая автоматическая загрузка не разрешена; вручную — до 1000 записей за раз."),
+    "findagrave": ("The site is protected against robots.", "Сайт защищён от роботов."),
+    "yandex_archive": ("Shows a robot check: the user passes it, the program does not.", "Показывает проверку на робота: её проходит пользователь, а не программа."),
+    "nbuv": ("Shows a robot check: the user passes it, the program does not.", "Показывает проверку на робота: её проходит пользователь, а не программа."),
+    "jri_poland": ("Personal non-commercial use only; anything else needs written consent.", "Только личное некоммерческое использование; остальное — с письменного согласия."),
+    "archival_name": ("The page with the terms is closed to robots: write to the owner.", "Страница с условиями закрыта для роботов: напишите владельцу."),
+    "openlist": ("Queried through its open wiki interface; its terms were not read.", "Запрос через открытый интерфейс вики; условия не прочитаны."),
+    "geni": ("Needs a registered application; not connected in Poshuk.", "Нужно зарегистрированное приложение; в Poshuk не подключено."),
+    "openarchieven": ("At most 4 requests a second.", "Не больше 4 запросов в секунду."),
+    "chronicling_america": ("At most 20 requests a minute; exceeding it blocks for an hour.", "Не больше 20 запросов в минуту; за превышение блокируют на час."),
+    "tna_discovery": ("Up to 3,000 calls a day, one a second; not connected in Poshuk.", "До 3000 запросов в день, один в секунду; в Poshuk не подключено."),
+    "nara": ("Needs a key, 10,000 queries a month; not connected in Poshuk.", "Нужен ключ, 10 000 запросов в месяц; в Poshuk не подключено."),
+    "trove": ("Needs a key; not connected in Poshuk.", "Нужен ключ; в Poshuk не подключено."),
+}
+_mode = {i: m for m, ids in MODES.items() for i in ids.split()}
+assert not set(_mode) - {e["id"] for e in S}, "a mode for an unknown source"
+for entry in S:
+    entry["mode"] = _mode.get(entry["id"], "request" if entry["access"] == "request" else "link")
+    if entry["id"] in MODE_NOTES:
+        entry["mode_note"], entry["mode_note_ru"] = MODE_NOTES[entry["id"]]
+
 for entry in S:
     if entry['id'] in {'familysearch_catalog', 'matricula', 'szukajwarchiwach', 'gallica'}:
         entry['records'].append('scans')
@@ -985,7 +1080,7 @@ for entry in S:
         entry['how'] += ' For images use https://commons.wikimedia.org and check the license on the individual file page.'
         entry['how_ru'] += ' Иллюстрации ищите на https://commons.wikimedia.org; лицензию проверяйте на странице конкретного файла.'
 
-out = Path(__file__).resolve().parent.parent / "src" / "genealogy_mcp" / "data" / "sources.json"
+out = Path(__file__).resolve().parent.parent / "src" / "poshuk" / "data" / "sources.json"
 ids = [s["id"] for s in S]
 assert len(ids) == len(set(ids)), "duplicate ids"
 out.write_text(json.dumps(S, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

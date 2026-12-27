@@ -4,7 +4,7 @@ import runpy
 import unittest
 from unittest.mock import patch
 
-from genealogy_mcp import online
+from poshuk import online
 
 
 class LiveChecks(unittest.TestCase):

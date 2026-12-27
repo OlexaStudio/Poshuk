@@ -24,7 +24,10 @@
   "about_ru": "Крупнейшая бесплатная генеалогическая база: миллиарды записей и снимков почти из всех стран.",
   "how": "Search the index by name, but never stop there: much is not indexed. Open the image of every hit and cite the image, not the index.",
   "how_ru": "Ищите по индексу, но не останавливайтесь: многое не проиндексировано. Открывайте снимок каждой находки и ссылайтесь на снимок, а не на индекс.",
-  "search": "https://www.familysearch.org/search/record/results?q.givenName={given}&q.surname={surname}&q.birthLikeDate.from={year_from}&q.birthLikeDate.to={year_to}&q.birthLikePlace={place}"
+  "search": "https://www.familysearch.org/search/record/results?q.givenName={given}&q.surname={surname}&q.birthLikeDate.from={year_from}&q.birthLikeDate.to={year_to}&q.birthLikePlace={place}",
+  "mode": "manual",
+  "mode_note": "Harvesting the site with software needs FamilySearch's written permission; its API needs an approved key. Checked 2026-12-27.",
+  "mode_note_ru": "Сбор данных с сайта программой — только с письменного разрешения FamilySearch; для API нужен одобренный ключ. Проверено 27.12.2026."
  },
  {
   "id": "familysearch_catalog",
@@ -49,7 +52,10 @@
   "about": "Millions of filmed register books not covered by the name index: parish registers, confession lists, revision lists.",
   "about_ru": "Миллионы снятых на плёнку книг, которых нет в поиске по именам: метрические книги, исповедные ведомости, ревизские сказки.",
   "how": "Search the catalogue by place (country → province → district → town), open the film for the right years and browse it frame by frame. Many films open only after signing in or in a FamilySearch centre.",
-  "how_ru": "Ищите в каталоге по месту (страна → губерния → уезд → село), откройте плёнку за нужные годы и листайте кадр за кадром. Многие плёнки открываются только после входа или в центре FamilySearch."
+  "how_ru": "Ищите в каталоге по месту (страна → губерния → уезд → село), откройте плёнку за нужные годы и листайте кадр за кадром. Многие плёнки открываются только после входа или в центре FamilySearch.",
+  "mode": "manual",
+  "mode_note": "Harvesting the site with software needs FamilySearch's written permission; its API needs an approved key. Checked 2026-12-27.",
+  "mode_note_ru": "Сбор данных с сайта программой — только с письменного разрешения FamilySearch; для API нужен одобренный ключ. Проверено 27.12.2026."
  },
  {
   "id": "archive_org",
@@ -73,7 +79,8 @@
   "about_ru": "Оцифрованные книги с поиском по распознанному тексту: памятные книжки губерний, адрес-календари, списки населённых мест, истории полков, газеты.",
   "how": "Choose 'Search text contents'. Old orthography is recognised poorly: search in the old spelling too (Сынковскій, Колодинъ) and by a short unusual fragment.",
   "how_ru": "Выберите поиск по тексту. Старую орфографию распознаёт плохо: ищите и в старом написании (Сынковскій, Колодинъ), и по короткому необычному куску.",
-  "search": "https://archive.org/search?query={q}&sin=TXT"
+  "search": "https://archive.org/search?query={q}&sin=TXT",
+  "mode": "api"
  },
  {
   "id": "myheritage",
@@ -96,7 +103,10 @@
   "about": "Family trees and record collections with automatic Smart Matches and Record Matches.",
   "about_ru": "Семейные деревья и коллекции записей с автоматическими совпадениями (Smart Matches, Record Matches).",
   "how": "Upload your tree (GEDCOM) and review the matches: most are namesakes. Treat other people's trees as leads, never as proof.",
-  "how_ru": "Загрузите своё древо (GEDCOM) и разберите совпадения: большинство — однофамильцы. Чужие деревья — только наводки, не доказательства."
+  "how_ru": "Загрузите своё древо (GEDCOM) и разберите совпадения: большинство — однофамильцы. Чужие деревья — только наводки, не доказательства.",
+  "mode": "manual",
+  "mode_note": "The terms of 19 April 2026 forbid AI agents and bots, even in your own account. Move data as a GEDCOM file.",
+  "mode_note_ru": "Условия от 19.04.2026 запрещают ИИ-агентов и ботов даже в собственном аккаунте. Переносите данные файлом GEDCOM."
  },
  {
   "id": "geni",
@@ -116,7 +126,10 @@
   "about": "One shared world tree: a profile per person, merged between families.",
   "about_ru": "Единое мировое древо: один профиль на человека, общий для разных семей.",
   "how": "Good for finding the other branches of your family. Check what sources a profile cites before trusting it.",
-  "how_ru": "Помогает найти другие ветви семьи. Прежде чем верить профилю, посмотрите, на какие источники он ссылается."
+  "how_ru": "Помогает найти другие ветви семьи. Прежде чем верить профилю, посмотрите, на какие источники он ссылается.",
+  "mode": "api",
+  "mode_note": "Needs a registered application; not connected in Poshuk.",
+  "mode_note_ru": "Нужно зарегистрированное приложение; в Poshuk не подключено."
  },
  {
   "id": "wikitree",
@@ -136,7 +149,8 @@
   "about": "A free collaborative world tree that requires sources for every profile.",
   "about_ru": "Бесплатное общее мировое древо, где у каждого профиля должны быть источники.",
   "how": "Search by name and dates; profiles list their sources, so check them first.",
-  "how_ru": "Ищите по имени и датам; у профилей перечислены источники — проверяйте их в первую очередь."
+  "how_ru": "Ищите по имени и датам; у профилей перечислены источники — проверяйте их в первую очередь.",
+  "mode": "api"
  },
  {
   "id": "findagrave",
@@ -157,7 +171,10 @@
   "about_ru": "Сотни миллионов записей о захоронениях с фотографиями надгробий от добровольцев.",
   "how": "Search by name and cemetery or place; check the photograph of the stone, not just the transcription.",
   "how_ru": "Ищите по имени и кладбищу или месту; сверяйтесь с фотографией камня, а не только с расшифровкой.",
-  "search": "https://www.findagrave.com/memorial/search?firstname={given}&lastname={surname}"
+  "search": "https://www.findagrave.com/memorial/search?firstname={given}&lastname={surname}",
+  "mode": "manual",
+  "mode_note": "The site is protected against robots.",
+  "mode_note_ru": "Сайт защищён от роботов."
  },
  {
   "id": "billiongraves",
@@ -177,7 +194,8 @@
   "about": "GPS-tagged photographs of headstones with transcriptions.",
   "about_ru": "Фотографии надгробий с GPS-метками и расшифровками.",
   "how": "Useful when Find a Grave has nothing; transcriptions are done by volunteers — read the photo yourself.",
-  "how_ru": "Полезно, если на Find a Grave ничего нет; расшифровки делают добровольцы — читайте снимок сами."
+  "how_ru": "Полезно, если на Find a Grave ничего нет; расшифровки делают добровольцы — читайте снимок сами.",
+  "mode": "link"
  },
  {
   "id": "arolsen",
@@ -206,7 +224,8 @@
   "about_ru": "Архив о жертвах нацистских преследований: концлагеря, угнанные на работы в Германию, перемещённые лица после войны.",
   "how": "Try spellings as a German clerk heard them (Kubekow, Kubekoff, Melnikow) and search by date of birth.",
   "how_ru": "Пробуйте написания, как их слышал немецкий писарь (Kubekow, Kubekoff, Melnikow), и ищите по дате рождения.",
-  "search": "https://collections.arolsen-archives.org/en/search?s={q}"
+  "search": "https://collections.arolsen-archives.org/en/search?s={q}",
+  "mode": "link"
  },
  {
   "id": "yad_vashem",
@@ -226,7 +245,8 @@
   "about": "Names of Jewish victims of the Holocaust from pages of testimony, lists and documents.",
   "about_ru": "Имена евреев — жертв Холокоста по листам свидетельских показаний, спискам и документам.",
   "how": "Pages of testimony often name parents and spouses and were filled in by relatives — contact details may lead to living family.",
-  "how_ru": "В листах свидетельских показаний часто названы родители и супруги, их заполняли родственники — это путь к живой родне."
+  "how_ru": "В листах свидетельских показаний часто названы родители и супруги, их заполняли родственники — это путь к живой родне.",
+  "mode": "link"
  },
  {
   "id": "jewishgen",
@@ -257,7 +277,8 @@
   "about": "Databases, town pages and discussion groups for Jewish genealogy of Eastern Europe.",
   "about_ru": "Базы, страницы местечек и группы обсуждения по еврейской генеалогии Восточной Европы.",
   "how": "Start from the JewishGen Communities page of the town: it lists what records survive and where.",
-  "how_ru": "Начните со страницы местечка в JewishGen Communities: там сказано, какие записи сохранились и где."
+  "how_ru": "Начните со страницы местечка в JewishGen Communities: там сказано, какие записи сохранились и где.",
+  "mode": "link"
  },
  {
   "id": "matricula",
@@ -283,7 +304,8 @@
   "about": "Catholic parish registers of Austria, Germany, Poland, Slovenia, Serbia and other dioceses, as images.",
   "about_ru": "Католические метрические книги Австрии, Германии, Польши, Словении, Сербии и других епархий — снимками.",
   "how": "Browse by diocese and parish; there is no name index, so know the parish first.",
-  "how_ru": "Листайте по епархии и приходу; поиска по именам нет, приход нужно знать заранее."
+  "how_ru": "Листайте по епархии и приходу; поиска по именам нет, приход нужно знать заранее.",
+  "mode": "link"
  },
  {
   "id": "geneanet",
@@ -306,7 +328,10 @@
   "about": "Family trees and indexed records, strongest for France and Western Europe.",
   "about_ru": "Семейные деревья и индексы записей, лучше всего по Франции и Западной Европе.",
   "how": "Use as a source of leads; follow the cited records.",
-  "how_ru": "Используйте как источник наводок; переходите к указанным документам."
+  "how_ru": "Используйте как источник наводок; переходите к указанным документам.",
+  "mode": "manual",
+  "mode_note": "A published review of the terms reports a ban on robots.",
+  "mode_note_ru": "По опубликованному обзору условий, роботы запрещены."
  },
  {
   "id": "wikipedia",
@@ -326,7 +351,8 @@
   "about": "History of villages, districts, parishes, regiments; old photographs and maps in the public domain.",
   "about_ru": "История сёл, районов, приходов, полков; старые фотографии и карты в общественном достоянии.",
   "how": "Read the village article in the local language Wikipedia: it often names the old parish and district. For images use https://commons.wikimedia.org and check the license on the individual file page.",
-  "how_ru": "Читайте статью о селе в Википедии на местном языке: там часто указаны прежний приход и уезд. Иллюстрации ищите на https://commons.wikimedia.org; лицензию проверяйте на странице конкретного файла."
+  "how_ru": "Читайте статью о селе в Википедии на местном языке: там часто указаны прежний приход и уезд. Иллюстрации ищите на https://commons.wikimedia.org; лицензию проверяйте на странице конкретного файла.",
+  "mode": "link"
  },
  {
   "id": "yandex_archive",
@@ -348,7 +374,10 @@
   "about": "Handwritten parish registers, confession lists and old newspapers recognised by Yandex; strongest for Moscow and the Moscow region.",
   "about_ru": "Распознанные Яндексом рукописные метрические книги, исповедные ведомости и старые газеты; больше всего по Москве и Подмосковью.",
   "how": "It searches the handwriting itself, so it finds what no index has. Recognition errs: try spelling variants and check every hit on the image.",
-  "how_ru": "Ищет по самому рукописному тексту и находит то, чего нет в индексах. Распознавание ошибается: пробуйте варианты написания и проверяйте каждую находку по снимку."
+  "how_ru": "Ищет по самому рукописному тексту и находит то, чего нет в индексах. Распознавание ошибается: пробуйте варианты написания и проверяйте каждую находку по снимку.",
+  "mode": "manual",
+  "mode_note": "Shows a robot check: the user passes it, the program does not.",
+  "mode_note_ru": "Показывает проверку на робота: её проходит пользователь, а не программа."
  },
  {
   "id": "rusarchives_guides",
@@ -368,7 +397,8 @@
   "about": "Which archive and which fonds holds the books of a given church, volost or institution.",
   "about_ru": "В каком архиве и фонде лежат книги нужной церкви, волости, учреждения.",
   "how": "A fonds number is not a file number: inventories are often only in the reading room or on the archive's own site.",
-  "how_ru": "Номер фонда — ещё не номер дела: описи часто только в читальном зале или на сайте самого архива."
+  "how_ru": "Номер фонда — ещё не номер дела: описи часто только в читальном зале или на сайте самого архива.",
+  "mode": "link"
  },
  {
   "id": "vgd",
@@ -392,7 +422,8 @@
   "about": "The largest Russian-language genealogy forum: threads per district and village, archive fonds numbers, news of digitisation.",
   "about_ru": "Крупнейший русскоязычный генеалогический форум: ветки по уездам и сёлам, номера фондов, новости оцифровки.",
   "how": "Find the thread of your district: people post what survives and where. Treat posts as leads and check the documents.",
-  "how_ru": "Найдите ветку своего уезда: там пишут, что сохранилось и где. Сообщения — наводки, проверяйте по документам."
+  "how_ru": "Найдите ветку своего уезда: там пишут, что сохранилось и где. Сообщения — наводки, проверяйте по документам.",
+  "mode": "link"
  },
  {
   "id": "pamyat_naroda",
@@ -416,7 +447,8 @@
   "about": "Second World War records of the Soviet army from the Central Archive of the Ministry of Defence: registration cards, award sheets, casualty reports, hospital records, unit routes.",
   "about_ru": "Документы Красной армии времён Великой Отечественной из ЦАМО: учётные карточки, наградные листы, донесения о потерях, госпитали, боевой путь частей.",
   "how": "Search without the patronymic and with a birth year range; open the document scan — the index often misreads villages. The unit's route shows where the person fought.",
-  "how_ru": "Ищите без отчества и с диапазоном года рождения; открывайте скан — в индексе часто искажены сёла. Боевой путь части показывает, где воевал человек."
+  "how_ru": "Ищите без отчества и с диапазоном года рождения; открывайте скан — в индексе часто искажены сёла. Боевой путь части показывает, где воевал человек.",
+  "mode": "link"
  },
  {
   "id": "obd_memorial",
@@ -441,7 +473,8 @@
   "about": "The database of Soviet soldiers killed and missing in 1941–1945, prisoners of war and burials.",
   "about_ru": "База погибших и пропавших без вести в 1941–1945, военнопленных и захоронений.",
   "how": "A person often has several records (report of loss, POW card, burial); compare all of them.",
-  "how_ru": "У человека часто несколько записей (донесение, карточка военнопленного, захоронение) — сравните все."
+  "how_ru": "У человека часто несколько записей (донесение, карточка военнопленного, захоронение) — сравните все.",
+  "mode": "link"
  },
  {
   "id": "gwar",
@@ -465,7 +498,8 @@
   "about": "First World War records of the Russian army: casualty lists, hospitals, prisoners of war, awards.",
   "about_ru": "Первая мировая: списки потерь, госпитали, военнопленные, награды русской армии.",
   "how": "Search is capricious: try without the patronymic, by year and by province; the home volost in the card is the best clue. The site uses the Russian Trusted Root CA (Ministry of Digital Development): give scripts that bundle, never disable TLS checks. Scans (/cdn/imagesfww/…) load with the same request the card page makes (with its cookies); HTTP 503 'technical works' means unavailable, not 'not found'. In casualty lists check the column header after the rank: it is often the company number, not the age.",
-  "how_ru": "Поиск капризен: пробуйте без отчества, по году и губернии; волость в карточке — лучшая зацепка. Сайт использует сертификат Минцифры (Russian Trusted Root CA): для скриптов — его бандл, проверку TLS не отключать. Сканы (/cdn/imagesfww/…) отдаются тем же запросом, что делает страница карточки (с её cookie); HTTP 503 «технические работы» — недоступно, а не «не найдено». В списках потерь у графы после звания проверяйте заголовок: это часто «№ роты», а не возраст."
+  "how_ru": "Поиск капризен: пробуйте без отчества, по году и губернии; волость в карточке — лучшая зацепка. Сайт использует сертификат Минцифры (Russian Trusted Root CA): для скриптов — его бандл, проверку TLS не отключать. Сканы (/cdn/imagesfww/…) отдаются тем же запросом, что делает страница карточки (с её cookie); HTTP 503 «технические работы» — недоступно, а не «не найдено». В списках потерь у графы после звания проверяйте заголовок: это часто «№ роты», а не возраст.",
+  "mode": "link"
  },
  {
   "id": "openlist",
@@ -489,7 +523,10 @@
   "about_ru": "Открытая вики-база жертв политических репрессий в СССР, собранная из региональных книг памяти.",
   "how": "Absence proves nothing: many regions are incomplete. A record gives the archive and the case number for a request.",
   "how_ru": "Отсутствие ничего не доказывает: многие регионы неполны. Запись даёт архив и номер дела для запроса.",
-  "search": "https://ru.openlist.wiki/index.php?search={q}"
+  "search": "https://ru.openlist.wiki/index.php?search={q}",
+  "mode": "api",
+  "mode_note": "Queried through its open wiki interface; its terms were not read.",
+  "mode_note_ru": "Запрос через открытый интерфейс вики; условия не прочитаны."
  },
  {
   "id": "bessmertny_barak",
@@ -510,7 +547,8 @@
   "about": "Victims of repression with biographies, photographs and documents added by relatives.",
   "about_ru": "Жертвы репрессий с биографиями, фотографиями и документами от родственников.",
   "how": "Check alongside Open List: the bases overlap but are not the same.",
-  "how_ru": "Проверяйте вместе с «Открытым списком»: базы пересекаются, но не совпадают."
+  "how_ru": "Проверяйте вместе с «Открытым списком»: базы пересекаются, но не совпадают.",
+  "mode": "link"
  },
  {
   "id": "nashipredki",
@@ -536,7 +574,8 @@
   "about": "Volunteer indexes of parish registers, revision lists and confession lists, with pages for persons and villages that gather what has been indexed.",
   "about_ru": "Индексы метрических книг, ревизских сказок и исповедных ведомостей, сделанные добровольцами; страницы персон и сёл собирают то, что уже проиндексировано.",
   "how": "Search the village page as well as the name: it shows which books and years are indexed (and so which are not). An index line is a pointer — open the scan and cite archive, fond, opis, delo and folio.",
-  "how_ru": "Смотрите не только поиск по имени, но и страницу села: на ней видно, какие книги и годы проиндексированы (а значит, какие нет). Строка индекса — наводка: откройте скан и ссылайтесь на архив, фонд, опись, дело, лист."
+  "how_ru": "Смотрите не только поиск по имени, но и страницу села: на ней видно, какие книги и годы проиндексированы (а значит, какие нет). Строка индекса — наводка: откройте скан и ссылайтесь на архив, фонд, опись, дело, лист.",
+  "mode": "link"
  },
  {
   "id": "metricabook",
@@ -556,7 +595,8 @@
   "about": "Scans of parish registers arranged by region, district and church, mostly from the second half of the 19th century to the 1910s.",
   "about_ru": "Сканы метрических книг по регионам, уездам и церквям, в основном второй половины XIX — 1910-х годов.",
   "how": "There is no name index: find the church of the village first (the parish, not the village, is the unit), then read the years page by page. Note the archive citation printed with the scan.",
-  "how_ru": "Поиска по именам нет: сначала найдите церковь села (единица — приход, а не село), затем читайте годы постранично. Записывайте архивный шифр, указанный при скане."
+  "how_ru": "Поиска по именам нет: сначала найдите церковь села (единица — приход, а не село), затем читайте годы постранично. Записывайте архивный шифр, указанный при скане.",
+  "mode": "link"
  },
  {
   "id": "rodovod",
@@ -579,7 +619,8 @@
   "about": "A free Russian-language shared family tree with pages per person and per surname.",
   "about_ru": "Бесплатное русскоязычное общее семейное древо со страницами персон и фамилий.",
   "how": "Use it to find other researchers of the same family and their leads; many profiles cite no document — treat them as hints, never as proof.",
-  "how_ru": "Помогает найти других исследователей того же рода и их наводки; у многих профилей нет ссылок на документы — это подсказки, а не доказательства."
+  "how_ru": "Помогает найти других исследователей того же рода и их наводки; у многих профилей нет ссылок на документы — это подсказки, а не доказательства.",
+  "mode": "link"
  },
  {
   "id": "doroga_pamyati",
@@ -603,7 +644,8 @@
   "about": "The Russian Ministry of Defence's memorial database of participants of the Second World War: photographs and cards with data from the war databases, filled in by relatives.",
   "about_ru": "Мемориальная база Минобороны России об участниках Великой Отечественной войны: фотографии и карточки с данными из военных баз, их дополняют родственники.",
   "how": "The cards repeat Pamyat Naroda and OBD Memorial data and add family photographs: a photo or a home village found here leads back to the original documents there.",
-  "how_ru": "Карточки повторяют данные «Памяти народа» и ОБД «Мемориал» и добавляют семейные фото: найденные здесь снимок или родное село ведут обратно к подлинным документам там."
+  "how_ru": "Карточки повторяют данные «Памяти народа» и ОБД «Мемориал» и добавляют семейные фото: найденные здесь снимок или родное село ведут обратно к подлинным документам там.",
+  "mode": "link"
  },
  {
   "id": "moypolk",
@@ -627,7 +669,8 @@
   "about": "Stories and photographs of Second World War soldiers and home-front workers posted by their families.",
   "about_ru": "Истории и фотографии фронтовиков и тружеников тыла, которые публикуют их семьи.",
   "how": "Written from family memory, not from documents: dates and units may be wrong. Check every fact in Pamyat Naroda and OBD Memorial; the author of a story may be a relative to contact.",
-  "how_ru": "Написано по семейной памяти, а не по документам: даты и части могут быть неточны. Проверяйте каждый факт в «Памяти народа» и ОБД «Мемориал»; автор рассказа — возможно, родственник, с которым стоит связаться."
+  "how_ru": "Написано по семейной памяти, а не по документам: даты и части могут быть неточны. Проверяйте каждый факт в «Памяти народа» и ОБД «Мемориал»; автор рассказа — возможно, родственник, с которым стоит связаться.",
+  "mode": "link"
  },
  {
   "id": "vozvrashchennye_imena",
@@ -647,7 +690,8 @@
   "about": "Books of memory of victims of political repression collected by the National Library of Russia.",
   "about_ru": "Книги памяти жертв политических репрессий, собранные Российской национальной библиотекой.",
   "how": "Search by surname across all regional books at once.",
-  "how_ru": "Ищите по фамилии сразу по всем региональным книгам."
+  "how_ru": "Ищите по фамилии сразу по всем региональным книгам.",
+  "mode": "link"
  },
  {
   "id": "pstgu_martyrs",
@@ -668,7 +712,8 @@
   "about": "Clergy and lay people who suffered for their faith in the Soviet period, with case details.",
   "about_ru": "Духовенство и миряне, пострадавшие за веру в советское время, с подробностями дел.",
   "how": "Essential for families of priests, deacons and psalm-readers.",
-  "how_ru": "Незаменимо для семей священников, диаконов, псаломщиков."
+  "how_ru": "Незаменимо для семей священников, диаконов, псаломщиков.",
+  "mode": "link"
  },
  {
   "id": "prlib",
@@ -689,7 +734,8 @@
   "about": "Digitised memorial books of provinces, directories, provincial gazettes.",
   "about_ru": "Оцифрованные памятные книжки губерний, справочники, губернские ведомости.",
   "how": "Some items open only in reading rooms; search the catalogue by province and year.",
-  "how_ru": "Часть материалов — только в читальных залах; ищите в каталоге по губернии и году."
+  "how_ru": "Часть материалов — только в читальных залах; ищите в каталоге по губернии и году.",
+  "mode": "link"
  },
  {
   "id": "rusneb",
@@ -710,7 +756,8 @@
   "about": "Scans of books, directories and dissertations from Russian libraries.",
   "about_ru": "Сканы книг, справочников и диссертаций из библиотек России.",
   "how": "Full text is available for public-domain books; for others only the catalogue entry.",
-  "how_ru": "Полный текст — для книг в общественном достоянии, для остальных только описание."
+  "how_ru": "Полный текст — для книг в общественном достоянии, для остальных только описание.",
+  "mode": "link"
  },
  {
   "id": "shpl",
@@ -731,7 +778,8 @@
   "about": "Address calendars, memorial books, lists of settlements, pre-revolutionary reference books.",
   "about_ru": "Адрес-календари, памятные книжки, списки населённых мест, дореволюционные справочники.",
   "how": "Lists of settlements give the volost and parish of a village — the key to finding its registers.",
-  "how_ru": "Списки населённых мест дают волость и приход села — ключ к поиску метрик."
+  "how_ru": "Списки населённых мест дают волость и приход села — ключ к поиску метрик.",
+  "mode": "link"
  },
  {
   "id": "etomesto",
@@ -754,7 +802,8 @@
   "about": "Old maps (Schubert, Mende, Red Army and other surveys) laid over a modern map.",
   "about_ru": "Старые карты (Шуберт, Менде, РККА и др.), наложенные на современную.",
   "how": "Find vanished villages and see which church a village belonged to.",
-  "how_ru": "Найдите исчезнувшие деревни и посмотрите, к какой церкви относилось село."
+  "how_ru": "Найдите исчезнувшие деревни и посмотрите, к какой церкви относилось село.",
+  "mode": "link"
  },
  {
   "id": "sobory",
@@ -775,7 +824,8 @@
   "about": "History, photographs and coordinates of churches.",
   "about_ru": "История, фотографии и координаты храмов.",
   "how": "Use it to find the parish of a village and the years the church existed.",
-  "how_ru": "По нему находят приход села и годы существования храма."
+  "how_ru": "По нему находят приход села и годы существования храма.",
+  "mode": "link"
  },
  {
   "id": "ria1914",
@@ -795,7 +845,8 @@
   "about": "Biographical reference on officers of the Russian army before 1917 compiled from orders and lists.",
   "about_ru": "Биографический справочник по офицерам русской армии до 1917 г. из приказов и списков.",
   "how": "Good for officers; for soldiers use gwar.mil.ru.",
-  "how_ru": "Хорош для офицеров; для солдат — gwar.mil.ru."
+  "how_ru": "Хорош для офицеров; для солдат — gwar.mil.ru.",
+  "mode": "link"
  },
  {
   "id": "regional_archives_ru",
@@ -820,7 +871,8 @@
   "about": "The main holdings: parish registers, confession and revision lists, zemstvo household cards, Soviet household books of village councils.",
   "about_ru": "Главное хранилище: метрические книги, исповедные ведомости и ревизские сказки, земские подворные карточки, похозяйственные книги сельсоветов.",
   "how": "Many regional archives now publish scans or catalogues online; otherwise send a written request with the church, years and names (see draft_archive_request).",
-  "how_ru": "Многие областные архивы выкладывают сканы или описи на сайт; иначе — письменный запрос с церковью, годами и именами (см. draft_archive_request)."
+  "how_ru": "Многие областные архивы выкладывают сканы или описи на сайт; иначе — письменный запрос с церковью, годами и именами (см. draft_archive_request).",
+  "mode": "request"
  },
  {
   "id": "zags_ru",
@@ -843,7 +895,8 @@
   "about": "Birth, marriage and death records since 1918 (older ones are mostly in state archives).",
   "about_ru": "Записи о рождении, браке и смерти с 1918 г. (старые в основном переданы в госархивы).",
   "how": "Archival copies are issued to relatives who prove the relationship; records under 100 years old are restricted.",
-  "how_ru": "Архивные справки выдают родственникам, подтвердившим родство; записи моложе 100 лет — ограниченного доступа."
+  "how_ru": "Архивные справки выдают родственникам, подтвердившим родство; записи моложе 100 лет — ограниченного доступа.",
+  "mode": "request"
  },
  {
   "id": "tsamo",
@@ -863,7 +916,8 @@
   "about": "Personnel files and records of the Soviet army after 1941; much is online via Pamyat Naroda.",
   "about_ru": "Личные дела и документы Советской армии после 1941 г.; многое уже на «Памяти народа».",
   "how": "Check Pamyat Naroda first; request what is not there with full name, birth year and unit.",
-  "how_ru": "Сначала проверьте «Память народа»; чего там нет — запрашивайте с ФИО, годом рождения и частью."
+  "how_ru": "Сначала проверьте «Память народа»; чего там нет — запрашивайте с ФИО, годом рождения и частью.",
+  "mode": "request"
  },
  {
   "id": "rgvia",
@@ -883,7 +937,8 @@
   "about": "Service records of officers and military officials before 1918, regimental records.",
   "about_ru": "Послужные списки офицеров и военных чиновников до 1918 г., документы полков.",
   "how": "Service records survive mainly for officers; for soldiers look at regimental lists and gwar.mil.ru.",
-  "how_ru": "Послужные списки сохранились в основном у офицеров; для солдат — полковые списки и gwar.mil.ru."
+  "how_ru": "Послужные списки сохранились в основном у офицеров; для солдат — полковые списки и gwar.mil.ru.",
+  "mode": "request"
  },
  {
   "id": "rgia",
@@ -905,7 +960,8 @@
   "about": "Records of ministries and the Synod: clergy, nobility, officials, institutions of the Empire.",
   "about_ru": "Фонды министерств и Синода: духовенство, дворянство, чиновники, учреждения Империи.",
   "how": "Search the online catalogue of inventories before writing a request.",
-  "how_ru": "Перед запросом поищите в онлайн-каталоге описей."
+  "how_ru": "Перед запросом поищите в онлайн-каталоге описей.",
+  "mode": "request"
  },
  {
   "id": "garf",
@@ -927,7 +983,8 @@
   "about": "Records of the emigration, Soviet institutions and the police of the Russian Empire.",
   "about_ru": "Документы эмиграции, советских учреждений и полиции Российской империи.",
   "how": "Useful for emigrants after 1917 and for political cases before 1917.",
-  "how_ru": "Полезен для эмигрантов после 1917 г. и политических дел до 1917 г."
+  "how_ru": "Полезен для эмигрантов после 1917 г. и политических дел до 1917 г.",
+  "mode": "request"
  },
  {
   "id": "gato_tver",
@@ -951,7 +1008,8 @@
   "about": "Catalogue of the Tver archives with paid daily access to scans: parish registers (f. 160, op. 15) and revision lists (f. 312, op. 6) of Tver province.",
   "about_ru": "Каталог архивов Тверской области с платным суточным доступом к сканам: метрические книги (ф. 160, оп. 15) и ревизские сказки (ф. 312, оп. 6) Тверской губернии.",
   "how": "The list of digitised files (paid_access/gato_documents) shows only files with images. Access is paid per archive per day; frame numbers differ from folio numbers. If the viewer is blank or says 'no access' while the account shows paid time, it is a portal fault — record it as unavailable.",
-  "how_ru": "Перечень оцифрованного (paid_access/gato_documents) показывает только дела с образами. Доступ оплачивается по архиву за сутки; номера кадров и листов различаются. Если просмотрщик пуст или пишет «Нет доступа», а в кабинете доступ оплачен — это сбой портала: записать «недоступно»."
+  "how_ru": "Перечень оцифрованного (paid_access/gato_documents) показывает только дела с образами. Доступ оплачивается по архиву за сутки; номера кадров и листов различаются. Если просмотрщик пуст или пишет «Нет доступа», а в кабинете доступ оплачен — это сбой портала: записать «недоступно».",
+  "mode": "link"
  },
  {
   "id": "krasarh",
@@ -974,7 +1032,8 @@
   "about": "Catalogue of the Krasnoyarsk archive (Yenisei province) with a remote-access system: scans through a personal account.",
   "about_ru": "Каталог Государственного архива Красноярского края (Енисейская губерния) с системой удалённого доступа: образы через личный кабинет.",
   "how": "Metric books are in f. 60, registry books of churches 1871–1931 in f. R-2453. Long result lists may be cut at 100 rows — split by years or title words.",
-  "how_ru": "Метрические книги — ф. 60, книги церквей в фонде ЗАГС 1871–1931 — ф. Р-2453. Длинная выдача обрезается примерно на 100 строках — дробите по годам или словам заголовка."
+  "how_ru": "Метрические книги — ф. 60, книги церквей в фонде ЗАГС 1871–1931 — ф. Р-2453. Длинная выдача обрезается примерно на 100 строках — дробите по годам или словам заголовка.",
+  "mode": "link"
  },
  {
   "id": "kuban_archives",
@@ -997,7 +1056,8 @@
   "about": "Catalogue of the Krasnodar archive with name indexes to parish registers; scans are viewed remotely through kubanarchives.ru (paid by 3-hour periods).",
   "about_ru": "Каталог Крайгосархива Краснодарского края с именными указателями к метрическим книгам; образы смотрят удалённо через kubanarchives.ru (платно, периодами по 3 часа).",
   "how": "Parish registers of the Kuban are f. 801 (by church and year); look the file up in the inventory first, then open it remotely or order a copy.",
-  "how_ru": "Метрические книги Кубани — ф. 801 (по церквям и годам); сначала найдите дело в описи, потом откройте удалённо или закажите копию."
+  "how_ru": "Метрические книги Кубани — ф. 801 (по церквям и годам); сначала найдите дело в описи, потом откройте удалённо или закажите копию.",
+  "mode": "link"
  },
  {
   "id": "kubangenealogy",
@@ -1020,7 +1080,8 @@
   "about": "Free Excel databases compiled from GAKK files: residents of Kuban and the Black Sea province (400 000+ rows), settlers enrolled into the Kuban Cossack Host, residents of Yekaterinodar, Temryuk, Yeysk, Anapa, Maykop, Novorossiysk, conscripts, service records.",
   "about_ru": "Бесплатные Excel-базы по документам ГАКК: жители Кубанской области и Черноморской губернии (более 400 тыс. строк), переселенцы в Кубанское войско, жители Екатеринодара, Темрюка, Ейска, Анапы, Майкопа, Новороссийска, призывники, послужные списки.",
   "how": "Rows give surname, name, place and year of the document only; the file reference is given by the compiler on request. Search the surname column only (the place column is also a stanitsa name, e.g. Gubskaya). A row is a lead to a file, not a fact.",
-  "how_ru": "В строке только фамилия, имя, место и год документа; шифр дела составитель сообщает по запросу. Ищите только по столбцу фамилии (в столбце места тоже фамилии станиц, например Губская). Строка — наводка на дело, а не факт."
+  "how_ru": "В строке только фамилия, имя, место и год документа; шифр дела составитель сообщает по запросу. Ищите только по столбцу фамилии (в столбце места тоже фамилии станиц, например Губская). Строка — наводка на дело, а не факт.",
+  "mode": "link"
  },
  {
   "id": "kursk_archive",
@@ -1043,7 +1104,8 @@
   "about": "Kursk regional archive: published inventories of pre-revolutionary fonds (f. 184 revision lists, f. 217 parish registers) and an electronic system (kga.rkursk.ru) with remote access to some files.",
   "about_ru": "Госархив Курской области: опубликованные описи дореволюционных фондов (ф. 184 — ревизские сказки, ф. 217 — метрики) и электронная система (kga.rkursk.ru) с удалённым доступом к части дел.",
   "how": "Find the volost or village in the inventory titles first; files are arranged by district and estate, not by name.",
-  "how_ru": "Сначала найдите волость или село в заголовках описи; дела разложены по уездам и сословиям, а не по фамилиям."
+  "how_ru": "Сначала найдите волость или село в заголовках описи; дела разложены по уездам и сословиям, а не по фамилиям.",
+  "mode": "link"
  },
  {
   "id": "belarchive",
@@ -1065,7 +1127,8 @@
   "about": "Parish registers of the Belgorod area (parts of Kursk and Voronezh provinces), 1753–1925; inventories of church fonds as PDF.",
   "about_ru": "Метрические книги белгородских земель (части Курской и Воронежской губерний) 1753–1925; описи церковных фондов в PDF.",
   "how": "Images are viewed only in the reading room (Elar system); remotely — by request with name, place and year.",
-  "how_ru": "Образы — только в читальном зале (АИС «Элар»); удалённо — запросом с ФИО, местом и годом."
+  "how_ru": "Образы — только в читальном зале (АИС «Элар»); удалённо — запросом с ФИО, местом и годом.",
+  "mode": "request"
  },
  {
   "id": "archives_ua",
@@ -1087,7 +1150,8 @@
   "about": "Portal of Ukrainian state archives; many regional archives publish scans of parish registers and revision lists.",
   "about_ru": "Портал архивов Украины; многие областные архивы выкладывают сканы метрик и ревизских сказок.",
   "how": "Go to the site of the regional archive: scans are usually listed by fonds and inventory.",
-  "how_ru": "Идите на сайт областного архива: сканы обычно разложены по фондам и описям."
+  "how_ru": "Идите на сайт областного архива: сканы обычно разложены по фондам и описям.",
+  "mode": "link"
  },
  {
   "id": "cdiak",
@@ -1108,7 +1172,8 @@
   "about": "Parish registers of Kyiv and other provinces, records of imperial institutions in Ukraine.",
   "about_ru": "Метрические книги Киева и других губерний, фонды учреждений Империи на Украине.",
   "how": "Many registers are also filmed on FamilySearch; the archive site may not open from some countries.",
-  "how_ru": "Многие книги есть и на FamilySearch; сайт архива открывается не из всех стран."
+  "how_ru": "Многие книги есть и на FamilySearch; сайт архива открывается не из всех стран.",
+  "mode": "link"
  },
  {
   "id": "archives_by",
@@ -1130,7 +1195,8 @@
   "about": "Portal of Belarusian state archives with guides and databases.",
   "about_ru": "Портал государственных архивов Беларуси с путеводителями и базами.",
   "how": "Parish registers of Belarus are also widely filmed on FamilySearch.",
-  "how_ru": "Метрики Беларуси также широко есть на FamilySearch."
+  "how_ru": "Метрики Беларуси также широко есть на FamilySearch.",
+  "mode": "link"
  },
  {
   "id": "arhiva_md",
@@ -1153,7 +1219,8 @@
   "about": "Church books of Bessarabia, a database of the repressed and deported, guides to the fonds.",
   "about_ru": "Церковные книги Бессарабии, база репрессированных и депортированных, путеводители по фондам.",
   "how": "Names appear in Russian and Romanian forms (Василий / Vasile, Плешу / Pleșu): search both.",
-  "how_ru": "Имена встречаются по-русски и по-румынски (Василий / Vasile, Плешу / Pleșu): ищите в обоих видах."
+  "how_ru": "Имена встречаются по-русски и по-румынски (Василий / Vasile, Плешу / Pleșu): ищите в обоих видах.",
+  "mode": "link"
  },
  {
   "id": "arhive_ro",
@@ -1176,7 +1243,8 @@
   "about": "Civil and church registers of Romania by county directorates.",
   "about_ru": "Записи актов и церковные книги Румынии по уездным управлениям.",
   "how": "Write to the county directorate; many registers are also on FamilySearch ('Romania, Church Books').",
-  "how_ru": "Пишите в уездное управление; многое есть и на FamilySearch («Romania, Church Books»)."
+  "how_ru": "Пишите в уездное управление; многое есть и на FamilySearch («Romania, Church Books»).",
+  "mode": "request"
  },
  {
   "id": "genealogica_ro",
@@ -1198,7 +1266,8 @@
   "about": "An index of parish and civil registers and censuses of the Old Kingdom of Romania.",
   "about_ru": "Индекс метрических книг, актов гражданского состояния и переписей Старого королевства Румынии.",
   "how": "The default search is fuzzy and by prefix: for one exact spelling set the search options to exact match (in the result URL numTypos=0&prefixSearch=false), narrow by county (judet) and by years (from/until, up to 1945). Searches are limited per hour — plan the name forms first (name_variants) and log what you ran.",
-  "how_ru": "По умолчанию поиск нечёткий и по началу слова: для одного точного написания включите точное совпадение (в адресе результатов numTypos=0&prefixSearch=false), сузьте по уезду (judet) и годам (from/until, не позже 1945). Число поисков в час ограничено — заранее составьте формы имени (name_variants) и записывайте, что уже искали."
+  "how_ru": "По умолчанию поиск нечёткий и по началу слова: для одного точного написания включите точное совпадение (в адресе результатов numTypos=0&prefixSearch=false), сузьте по уезду (judet) и годам (from/until, не позже 1945). Число поисков в час ограничено — заранее составьте формы имени (name_variants) и записывайте, что уже искали.",
+  "mode": "link"
  },
  {
   "id": "bessarabia_genealogy",
@@ -1221,7 +1290,8 @@
   "about": "A private project with indexed parish registers and revision lists, family trees and a separate document collection. Indexing covers selected books, not all of Bessarabia.",
   "about_ru": "Частный проект: индексированные метрики и ревизские сказки, деревья и отдельная коллекция документов. Проиндексированы отдельные книги, а не вся Бессарабия.",
   "how": "Start here to learn which uezd and parish a village belonged to and which fond holds its books; then read the books themselves (FamilySearch catalogue, National Archives of Moldova).",
-  "how_ru": "Начинайте здесь, чтобы узнать уезд и приход села и фонд, где лежат его книги; затем читайте сами книги (каталог FamilySearch, Национальный архив Молдовы)."
+  "how_ru": "Начинайте здесь, чтобы узнать уезд и приход села и фонд, где лежат его книги; затем читайте сами книги (каталог FamilySearch, Национальный архив Молдовы).",
+  "mode": "link"
  },
  {
   "id": "deportari_md",
@@ -1243,7 +1313,8 @@
   "about": "Lists of people deported from Bessarabia and the Moldavian SSR in 1941–1951 (the waves of June 1941, July 1949 and April 1951), arranged by village.",
   "about_ru": "Списки депортированных из Бессарабии и Молдавской ССР в 1941–1951 годах (волны июня 1941, июля 1949 и апреля 1951), по сёлам.",
   "how": "Browse the list of the village, not only the name: whole families were deported together, and names are in Russian and Romanian forms (name_variants). The personal file is in the National Archives of Moldova or the archive of the Information and Security Service.",
-  "how_ru": "Смотрите список села, а не только поиск по имени: депортировали целыми семьями, а имена записаны в русском и румынском виде (name_variants). Личное дело — в Национальном архиве Молдовы или архиве Службы информации и безопасности."
+  "how_ru": "Смотрите список села, а не только поиск по имени: депортировали целыми семьями, а имена записаны в русском и румынском виде (name_variants). Личное дело — в Национальном архиве Молдовы или архиве Службы информации и безопасности.",
+  "mode": "link"
  },
  {
   "id": "cartea_memoriei_md",
@@ -1264,7 +1335,8 @@
   "about": "A printed catalogue in four volumes (Chișinău, 1999–2005, coordinated by Elena Postică) of people from Moldova deported, arrested or killed by the Soviet regime, grouped by place.",
   "about_ru": "Печатный каталог в четырёх томах (Кишинёв, 1999–2005, координатор Елена Постикэ) жителей Молдовы, депортированных, арестованных или погибших при советской власти, по местам.",
   "how": "Look up the village: an entry gives the year, the kind of repression and often the place of exile. Libraries in Moldova and Romania hold it; JewishGen has an index of the Jewish victims from it.",
-  "how_ru": "Ищите по селу: запись даёт год, вид репрессии и часто место ссылки. Есть в библиотеках Молдовы и Румынии; на JewishGen — указатель еврейских жертв по нему."
+  "how_ru": "Ищите по селу: запись даёт год, вид репрессии и часто место ссылки. Есть в библиотеках Молдовы и Румынии; на JewishGen — указатель еврейских жертв по нему.",
+  "mode": "request"
  },
  {
   "id": "dmitriev_1772",
@@ -1287,7 +1359,8 @@
   "about": "P. G. Dmitriev (comp.), «Молдавия в эпоху феодализма», vol. VII, in two parts (Kishinev: Shtiintsa, 1975): the Russian-administered censuses of the Principality of Moldavia of 1772–1773 and 1774, household by household with the heads of households by name, from the originals in RGADA (fond 293).",
   "about_ru": "П. Г. Дмитриев (сост.), «Молдавия в эпоху феодализма», т. VII, в двух частях (Кишинёв: Штиинца, 1975): переписи Молдавского княжества 1772–1773 и 1774 годов, проведённые русской администрацией, — подворно, с именами глав дворов, по подлинникам РГАДА (ф. 293).",
   "how": "The earliest name list for most Moldavian and Bessarabian villages, but with gaps: the 1774 census of Codru ținut has not survived, and for Fălciu only the number of households is given. Villages appear under the ținut of the time; the head of household is often named by a given name and a nickname or father's name rather than a fixed surname.",
-  "how_ru": "Самый ранний поимённый список для большинства сёл Молдавии и Бессарабии, но с пробелами: перепись 1774 года по Кодру не сохранилась, а по Фэлчиу дано только число дворов. Сёла — по тогдашним цинутам; глава двора часто назван по имени и прозвищу или имени отца, а не постоянной фамилией."
+  "how_ru": "Самый ранний поимённый список для большинства сёл Молдавии и Бессарабии, но с пробелами: перепись 1774 года по Кодру не сохранилась, а по Фэлчиу дано только число дворов. Сёла — по тогдашним цинутам; глава двора часто назван по имени и прозвищу или имени отца, а не постоянной фамилией.",
+  "mode": "request"
  },
  {
   "id": "geneteka",
@@ -1312,7 +1385,8 @@
   "about_ru": "Добровольный индекс миллионов польских метрик, включая бывшие западные губернии Российской империи.",
   "how": "Search by surname across a province; the index links to scans on Metryki or Szukajwarchiwach where they exist.",
   "how_ru": "Ищите по фамилии по всему воеводству; индекс ведёт к сканам на Metryki или Szukajwarchiwach, если они есть.",
-  "search": "https://geneteka.genealodzy.pl/index.php?op=gt&lang=eng&search_lastname={surname}&search_name={given}"
+  "search": "https://geneteka.genealodzy.pl/index.php?op=gt&lang=eng&search_lastname={surname}&search_name={given}",
+  "mode": "ask"
  },
  {
   "id": "szukajwarchiwach",
@@ -1336,7 +1410,8 @@
   "about": "Millions of scans from Polish state archives: parish and civil registers, population books.",
   "about_ru": "Миллионы сканов польских госархивов: метрики, акты гражданского состояния, книги населения.",
   "how": "Search by town and record type, then browse the scans.",
-  "how_ru": "Ищите по месту и виду документа, затем листайте сканы."
+  "how_ru": "Ищите по месту и виду документа, затем листайте сканы.",
+  "mode": "link"
  },
  {
   "id": "epaveldas",
@@ -1357,7 +1432,8 @@
   "about": "Digitised Lithuanian heritage including parish registers and revision lists.",
   "about_ru": "Оцифрованное наследие Литвы, включая метрические книги и ревизские сказки.",
   "how": "Registers are in Latin, Polish and Russian: know the parish and the years.",
-  "how_ru": "Книги на латыни, польском и русском: знайте приход и годы."
+  "how_ru": "Книги на латыни, польском и русском: знайте приход и годы.",
+  "mode": "link"
  },
  {
   "id": "raduraksti",
@@ -1379,7 +1455,8 @@
   "about": "Latvian church books, revision lists and censuses as scans.",
   "about_ru": "Церковные книги, ревизии и переписи Латвии — сканами.",
   "how": "Lutheran books are in German; Orthodox in Russian.",
-  "how_ru": "Лютеранские книги на немецком, православные — на русском."
+  "how_ru": "Лютеранские книги на немецком, православные — на русском.",
+  "mode": "link"
  },
  {
   "id": "ra_ee",
@@ -1401,7 +1478,8 @@
   "about": "Digitised church books, revision lists and other records of Estonia.",
   "about_ru": "Оцифрованные церковные книги, ревизии и другие документы Эстонии.",
   "how": "Use the archive's information system to browse by parish.",
-  "how_ru": "Листайте по приходам в информационной системе архива."
+  "how_ru": "Листайте по приходам в информационной системе архива.",
+  "mode": "link"
  },
  {
   "id": "dapo_poltava",
@@ -1425,7 +1503,8 @@
   "about": "Catalogue of the Poltava archive; its parish registers (f. 1011) are filmed by FamilySearch, and the archive publishes Excel tables matching film numbers (DGS) to fond-opis-file.",
   "about_ru": "Каталог Госархива Полтавской области; метрики (ф. 1011) сняты FamilySearch, а архив публикует Excel-таблицы соответствия номеров плёнок (DGS) шифрам фонд-опись-дело.",
   "how": "Find the parish in the archive's 2019 catalogue of metric books, take its file number, map it to a DGS through the tables and read the film; later inventories (f. 1011, op. 6–17) are not in the catalogue — read file covers. Civil registers: f. R-9126, partly on Wikisource/Commons.",
-  "how_ru": "Найдите приход в каталоге метрических книг ДАПО 2019 г., возьмите номер дела, по таблицам найдите DGS и читайте плёнку; поздних описей (ф. 1011, оп. 6–17) в каталоге нет — смотрите обложки дел. Книги ЗАГС: ф. Р-9126, частично на Вікіджерелах/Commons."
+  "how_ru": "Найдите приход в каталоге метрических книг ДАПО 2019 г., возьмите номер дела, по таблицам найдите DGS и читайте плёнку; поздних описей (ф. 1011, оп. 6–17) в каталоге нет — смотрите обложки дел. Книги ЗАГС: ф. Р-9126, частично на Вікіджерелах/Commons.",
+  "mode": "link"
  },
  {
   "id": "daso_sumy",
@@ -1447,7 +1526,8 @@
   "about": "Metric books and confession lists of Sumy region, including parishes of the former Poltava province (Romny spiritual board, f. 960).",
   "about_ru": "Метрические книги и исповедные ведомости Сумщины, в том числе приходов бывшей Полтавской губернии (Роменское духовное правление, ф. 960).",
   "how": "Section 'Документи on-line' → 'Е-архів' → 'Метричні книги'. May answer HTTP 403 from abroad or to scripts — then unavailable, not empty.",
-  "how_ru": "Раздел «Документи on-line» → «Е-архів» → «Метричні книги». Из-за рубежа или скрипту может отвечать 403 — тогда «недоступно», а не «пусто»."
+  "how_ru": "Раздел «Документи on-line» → «Е-архів» → «Метричні книги». Из-за рубежа или скрипту может отвечать 403 — тогда «недоступно», а не «пусто».",
+  "mode": "link"
  },
  {
   "id": "nli_registers",
@@ -1468,7 +1548,8 @@
   "about": "Microfilmed Catholic baptism and marriage registers, mostly up to 1880, by parish.",
   "about_ru": "Микрофильмы католических книг крещений и браков, в основном до 1880 г., по приходам.",
   "how": "Browse by parish; for name indexes use irishgenealogy.ie and FamilySearch.",
-  "how_ru": "Листайте по приходу; именные указатели — на irishgenealogy.ie и FamilySearch."
+  "how_ru": "Листайте по приходу; именные указатели — на irishgenealogy.ie и FamilySearch.",
+  "mode": "link"
  },
  {
   "id": "irishgenealogy",
@@ -1489,7 +1570,8 @@
   "about": "Irish civil records of births, marriages and deaths with images, and some church registers.",
   "about_ru": "Записи гражданской регистрации Ирландии со снимками и часть церковных книг.",
   "how": "Civil registration starts in 1864 (non-Catholic marriages in 1845).",
-  "how_ru": "Гражданская регистрация начинается в 1864 г. (некатолические браки — в 1845 г.)."
+  "how_ru": "Гражданская регистрация начинается в 1864 г. (некатолические браки — в 1845 г.).",
+  "mode": "link"
  },
  {
   "id": "census_ie",
@@ -1509,7 +1591,8 @@
   "about": "Every household of Ireland in 1901 and 1911, searchable by name and townland.",
   "about_ru": "Все хозяйства Ирландии в 1901 и 1911 гг., поиск по имени и местности.",
   "how": "Search by townland, not only by name: the whole household shows who lived together.",
-  "how_ru": "Ищите по местности, а не только по имени: всё хозяйство показывает, кто жил вместе."
+  "how_ru": "Ищите по местности, а не только по имени: всё хозяйство показывает, кто жил вместе.",
+  "mode": "link"
  },
  {
   "id": "freebmd",
@@ -1529,7 +1612,10 @@
   "about": "Index of civil registration births, marriages and deaths in England and Wales.",
   "about_ru": "Указатель гражданской регистрации рождений, браков и смертей Англии и Уэльса.",
   "how": "Gives the quarter, district, volume and page to order the certificate from the GRO.",
-  "how_ru": "Даёт квартал, округ, том и страницу, чтобы заказать свидетельство в GRO."
+  "how_ru": "Даёт квартал, округ, том и страницу, чтобы заказать свидетельство в GRO.",
+  "mode": "manual",
+  "mode_note": "The terms allow only manual use of the search page.",
+  "mode_note_ru": "Условия разрешают только ручной поиск."
  },
  {
   "id": "nara",
@@ -1551,7 +1637,10 @@
   "about": "Federal censuses, military service and pension files, naturalisation and immigration records.",
   "about_ru": "Федеральные переписи, военные дела и пенсии, натурализация и иммиграция.",
   "how": "Census images are free on FamilySearch; NARA guides say which series hold what.",
-  "how_ru": "Снимки переписей бесплатно есть на FamilySearch; путеводители NARA объясняют, что в каких сериях."
+  "how_ru": "Снимки переписей бесплатно есть на FamilySearch; путеводители NARA объясняют, что в каких сериях.",
+  "mode": "api",
+  "mode_note": "Needs a key, 10,000 queries a month; not connected in Poshuk.",
+  "mode_note_ru": "Нужен ключ, 10 000 запросов в месяц; в Poshuk не подключено."
  },
  {
   "id": "ellis_island",
@@ -1572,7 +1661,8 @@
   "about": "Ship manifests of passengers arriving in New York.",
   "about_ru": "Судовые списки пассажиров, прибывших в Нью-Йорк.",
   "how": "Names were written as heard: search by first name, age and town of origin with wildcards.",
-  "how_ru": "Имена писали на слух: ищите по имени, возрасту и месту выезда, со звёздочками."
+  "how_ru": "Имена писали на слух: ищите по имени, возрасту и месту выезда, со звёздочками.",
+  "mode": "link"
  },
  {
   "id": "chronicling_america",
@@ -1592,7 +1682,10 @@
   "about": "Historic American newspapers with full-text search (Library of Congress).",
   "about_ru": "Исторические американские газеты с полнотекстовым поиском (Библиотека Конгресса).",
   "how": "Obituaries and local news name relatives and places of origin.",
-  "how_ru": "Некрологи и местная хроника называют родных и места происхождения."
+  "how_ru": "Некрологи и местная хроника называют родных и места происхождения.",
+  "mode": "api",
+  "mode_note": "At most 20 requests a minute; exceeding it blocks for an hour.",
+  "mode_note_ru": "Не больше 20 запросов в минуту; за превышение блокируют на час."
  },
  {
   "id": "volksbund",
@@ -1614,7 +1707,8 @@
   "about": "German war graves of both world wars, including Soviet and other foreign dead buried in Germany.",
   "about_ru": "Военные захоронения обеих мировых войн в Германии, включая советских и других иностранцев.",
   "how": "Search by surname and date of birth; check spelling variants.",
-  "how_ru": "Ищите по фамилии и дате рождения; пробуйте варианты написания."
+  "how_ru": "Ищите по фамилии и дате рождения; пробуйте варианты написания.",
+  "mode": "link"
  },
  {
   "id": "icrc_pow_1914",
@@ -1640,7 +1734,8 @@
   "about": "Index cards and lists of about two million prisoners of war of 1914–1918 kept by the Red Cross.",
   "about_ru": "Картотека и списки около двух миллионов военнопленных 1914–1918 гг., которые вёл Красный Крест.",
   "how": "Search by surname; the cards point to lists with the camp, unit and home place.",
-  "how_ru": "Ищите по фамилии; карточки ведут к спискам с лагерем, частью и местом жительства."
+  "how_ru": "Ищите по фамилии; карточки ведут к спискам с лагерем, частью и местом жительства.",
+  "mode": "link"
  },
  {
   "id": "cwgc",
@@ -1663,7 +1758,10 @@
   "about": "The dead of the British Commonwealth forces in both world wars and their graves or memorials.",
   "about_ru": "Погибшие в войсках Британского Содружества в обеих мировых войнах и их могилы или мемориалы.",
   "how": "Records often name parents or a widow and their address.",
-  "how_ru": "В записях часто названы родители или вдова и их адрес."
+  "how_ru": "В записях часто названы родители или вдова и их адрес.",
+  "mode": "manual",
+  "mode_note": "Mass automated downloads are not authorised; by hand up to 1,000 records at a time.",
+  "mode_note_ru": "Массовая автоматическая загрузка не разрешена; вручную — до 1000 записей за раз."
  },
  {
   "id": "scotlandspeople",
@@ -1685,7 +1783,8 @@
   "about": "Scottish parish registers, civil registration from 1855 and censuses, with images.",
   "about_ru": "Церковные книги Шотландии, гражданская регистрация с 1855 г. и переписи — со снимками.",
   "how": "Searching is free; viewing images costs credits. Scottish certificates name both parents, including the mother's maiden name.",
-  "how_ru": "Поиск бесплатный, просмотр снимков — за кредиты. В шотландских свидетельствах указаны оба родителя и девичья фамилия матери."
+  "how_ru": "Поиск бесплатный, просмотр снимков — за кредиты. В шотландских свидетельствах указаны оба родителя и девичья фамилия матери.",
+  "mode": "link"
  },
  {
   "id": "archion",
@@ -1706,7 +1805,8 @@
   "about": "Scans of Protestant parish registers from German regional churches, including former eastern provinces.",
   "about_ru": "Сканы евангелических метрических книг немецких земельных церквей, включая бывшие восточные провинции.",
   "how": "No name index: find the parish first (GenWiki, old gazetteers). A pass is bought by the month.",
-  "how_ru": "Именного указателя нет: сначала найдите приход (GenWiki, старые справочники мест). Доступ покупают помесячно."
+  "how_ru": "Именного указателя нет: сначала найдите приход (GenWiki, старые справочники мест). Доступ покупают помесячно.",
+  "mode": "link"
  },
  {
   "id": "genwiki",
@@ -1729,7 +1829,8 @@
   "about": "German genealogy wiki: places with their parishes and registry offices, address books, family-history databases.",
   "about_ru": "Немецкая генеалогическая вики: места с приходами и загсами, адресные книги, базы родословных.",
   "how": "Look up the place to learn which parish and Standesamt it belonged to, and where its books are now.",
-  "how_ru": "По месту узнаете, к какому приходу и загсу (Standesamt) оно относилось и где сейчас его книги."
+  "how_ru": "По месту узнаете, к какому приходу и загсу (Standesamt) оно относилось и где сейчас его книги.",
+  "mode": "link"
  },
  {
   "id": "francearchives",
@@ -1752,7 +1853,8 @@
   "about": "Portal to French archives; each departmental archive publishes parish and civil registers online for free.",
   "about_ru": "Портал архивов Франции; каждый департаментский архив бесплатно выкладывает церковные книги и акты гражданского состояния.",
   "how": "Find the commune, then its departmental archive site; ten-year tables (tables décennales) speed up the search.",
-  "how_ru": "Найдите коммуну, затем сайт архива её департамента; десятилетние указатели (tables décennales) ускоряют поиск."
+  "how_ru": "Найдите коммуну, затем сайт архива её департамента; десятилетние указатели (tables décennales) ускоряют поиск.",
+  "mode": "link"
  },
  {
   "id": "memoire_des_hommes",
@@ -1772,7 +1874,8 @@
   "about": "French military records: soldiers who died in the First World War, service and war records.",
   "about_ru": "Военные документы Франции: погибшие в Первую мировую, послужные и военные записи.",
   "how": "The death card gives the date and place of birth — the way back to the birth register.",
-  "how_ru": "В карточке погибшего есть дата и место рождения — путь к метрике."
+  "how_ru": "В карточке погибшего есть дата и место рождения — путь к метрике.",
+  "mode": "link"
  },
  {
   "id": "antenati",
@@ -1792,7 +1895,8 @@
   "about": "Scans of Italian civil registers from the state archives, with a growing name index.",
   "about_ru": "Сканы итальянских актов гражданского состояния из госархивов, с растущим именным указателем.",
   "how": "Browse by state archive, town and year; registers have annual indexes at the end.",
-  "how_ru": "Листайте по архиву, коммуне и году; в конце каждой книги — годовой указатель."
+  "how_ru": "Листайте по архиву, коммуне и году; в конце каждой книги — годовой указатель.",
+  "mode": "link"
  },
  {
   "id": "pares",
@@ -1818,7 +1922,8 @@
   "about": "Spanish state archives, including the Archive of the Indies and records of emigration to the Americas.",
   "about_ru": "Государственные архивы Испании, включая Архив Индий и документы об эмиграции в Америку.",
   "how": "Search the catalogue by name; passenger and emigration records help trace families to Latin America.",
-  "how_ru": "Ищите в каталоге по имени; списки пассажиров и эмигрантов помогают проследить семьи в Латинской Америке."
+  "how_ru": "Ищите в каталоге по имени; списки пассажиров и эмигрантов помогают проследить семьи в Латинской Америке.",
+  "mode": "link"
  },
  {
   "id": "digitarq",
@@ -1842,7 +1947,8 @@
   "about": "Portuguese national and district archives: parish registers, passports and emigration records.",
   "about_ru": "Национальный и окружные архивы Португалии: метрические книги, паспорта, эмиграция.",
   "how": "Passport registers of the district archives are the key to Portuguese emigrants to Brazil.",
-  "how_ru": "Паспортные книги окружных архивов — ключ к португальским эмигрантам в Бразилию."
+  "how_ru": "Паспортные книги окружных архивов — ключ к португальским эмигрантам в Бразилию.",
+  "mode": "link"
  },
  {
   "id": "openarchieven",
@@ -1865,7 +1971,10 @@
   "about": "Hundreds of millions of indexed Dutch and Belgian records from many archives in one search.",
   "about_ru": "Сотни миллионов проиндексированных записей Нидерландов и Бельгии из многих архивов в одном поиске.",
   "how": "Dutch civil records name the parents of bride and groom: build the family generation by generation.",
-  "how_ru": "В голландских записях о браке названы родители жениха и невесты: стройте семью поколение за поколением."
+  "how_ru": "В голландских записях о браке названы родители жениха и невесты: стройте семью поколение за поколением.",
+  "mode": "api",
+  "mode_note": "At most 4 requests a second.",
+  "mode_note_ru": "Не больше 4 запросов в секунду."
  },
  {
   "id": "arch_be",
@@ -1886,7 +1995,8 @@
   "about": "Parish and civil registers of Belgium, indexed and as scans.",
   "about_ru": "Церковные книги и акты гражданского состояния Бельгии — указатели и сканы.",
   "how": "Search persons by name; open the scan from the result.",
-  "how_ru": "Ищите людей по имени; скан открывается из результата."
+  "how_ru": "Ищите людей по имени; скан открывается из результата.",
+  "mode": "link"
  },
  {
   "id": "riksarkivet",
@@ -1908,7 +2018,8 @@
   "about": "Swedish church books and household examination rolls (husförhörslängder), censuses and more, free online.",
   "about_ru": "Шведские церковные книги и «книги опроса прихожан» (husförhörslängder), переписи и другое — бесплатно.",
   "how": "Household examination rolls follow a family year by year and give the parish of birth of each member.",
-  "how_ru": "Книги опроса прихожан ведут семью год за годом и дают приход рождения каждого."
+  "how_ru": "Книги опроса прихожан ведут семью год за годом и дают приход рождения каждого.",
+  "mode": "link"
  },
  {
   "id": "digitalarkivet",
@@ -1930,7 +2041,8 @@
   "about": "Norwegian church books, censuses and emigration lists, with transcriptions.",
   "about_ru": "Церковные книги, переписи и списки эмигрантов Норвегии с расшифровками.",
   "how": "Farm names change with moves: follow the farm as well as the surname.",
-  "how_ru": "Фамилии по названию хутора меняются при переездах: следите и за хутором, а не только за фамилией."
+  "how_ru": "Фамилии по названию хутора меняются при переездах: следите и за хутором, а не только за фамилией.",
+  "mode": "ask"
  },
  {
   "id": "danishfamilysearch",
@@ -1951,7 +2063,8 @@
   "about": "Danish censuses and church books indexed by volunteers, linked to the scans of the Danish National Archives.",
   "about_ru": "Датские переписи и церковные книги, проиндексированные добровольцами, со ссылками на сканы Госархива Дании.",
   "how": "Censuses every few years show the household; church books confirm births and marriages.",
-  "how_ru": "Переписи каждые несколько лет показывают состав семьи; церковные книги подтверждают рождения и браки."
+  "how_ru": "Переписи каждые несколько лет показывают состав семьи; церковные книги подтверждают рождения и браки.",
+  "mode": "link"
  },
  {
   "id": "hiski",
@@ -1971,7 +2084,8 @@
   "about": "Transcribed Finnish parish registers of baptisms, marriages and burials.",
   "about_ru": "Расшифрованные финские книги крещений, браков и погребений.",
   "how": "Search by parish and name; the originals are in the National Archives' digital archive.",
-  "how_ru": "Ищите по приходу и имени; оригиналы — в цифровом архиве Национального архива."
+  "how_ru": "Ищите по приходу и имени; оригиналы — в цифровом архиве Национального архива.",
+  "mode": "link"
  },
  {
   "id": "hungaricana",
@@ -1997,7 +2111,8 @@
   "about": "Hungarian cultural heritage portal: archival records, directories, newspapers and maps with full-text search.",
   "about_ru": "Портал культурного наследия Венгрии: архивные документы, справочники, газеты и карты с полнотекстовым поиском.",
   "how": "Search names in Hungarian spelling, also for places that are now in Slovakia, Romania, Serbia or Croatia.",
-  "how_ru": "Ищите имена в венгерском написании, в том числе для мест, которые теперь в Словакии, Румынии, Сербии и Хорватии."
+  "how_ru": "Ищите имена в венгерском написании, в том числе для мест, которые теперь в Словакии, Румынии, Сербии и Хорватии.",
+  "mode": "link"
  },
  {
   "id": "familysearch_latam",
@@ -2032,7 +2147,10 @@
   "about": "The largest online body of Latin American parish and civil registers: Mexico, Brazil, Argentina, Chile, Peru and the rest.",
   "about_ru": "Крупнейшее собрание латиноамериканских метрик и актов гражданского состояния в сети: Мексика, Бразилия, Аргентина, Чили, Перу и другие.",
   "how": "Search the catalogue by country → state or province → municipality; Catholic baptisms usually name grandparents and godparents.",
-  "how_ru": "Ищите в каталоге: страна → штат или провинция → муниципалитет; в католических записях о крещении обычно названы деды и крёстные."
+  "how_ru": "Ищите в каталоге: страна → штат или провинция → муниципалитет; в католических записях о крещении обычно названы деды и крёстные.",
+  "mode": "manual",
+  "mode_note": "Harvesting the site with software needs FamilySearch's written permission; its API needs an approved key. Checked 2026-12-27.",
+  "mode_note_ru": "Сбор данных с сайта программой — только с письменного разрешения FamilySearch; для API нужен одобренный ключ. Проверено 27.12.2026."
  },
  {
   "id": "agn_mexico",
@@ -2053,7 +2171,8 @@
   "about": "National archive of Mexico: colonial and national records, immigration registers of foreigners.",
   "about_ru": "Национальный архив Мексики: колониальные и государственные документы, регистрация иностранцев.",
   "how": "Immigration registration cards of foreigners (1926–1951) carry photographs and places of origin.",
-  "how_ru": "Регистрационные карточки иностранцев (1926–1951) — с фотографиями и местом происхождения."
+  "how_ru": "Регистрационные карточки иностранцев (1926–1951) — с фотографиями и местом происхождения.",
+  "mode": "request"
  },
  {
   "id": "arquivo_nacional_br",
@@ -2074,7 +2193,8 @@
   "about": "Brazilian national archive: immigration and naturalisation records, passenger lists of the port of Rio de Janeiro.",
   "about_ru": "Национальный архив Бразилии: иммиграция, натурализация, списки пассажиров порта Рио-де-Жанейро.",
   "how": "Search the SIAN catalogue by name; for São Paulo look at the Museu da Imigração.",
-  "how_ru": "Ищите в каталоге SIAN по имени; по Сан-Паулу — Museu da Imigração."
+  "how_ru": "Ищите в каталоге SIAN по имени; по Сан-Паулу — Museu da Imigração.",
+  "mode": "link"
  },
  {
   "id": "museu_imigracao",
@@ -2094,7 +2214,8 @@
   "about": "Records of the immigrants' hostel of São Paulo: arrivals, families, places of origin and destinations.",
   "about_ru": "Документы приюта иммигрантов Сан-Паулу: прибытие, семьи, места происхождения и назначения.",
   "how": "Families arrived together: the entry gives every member and the plantation they were sent to.",
-  "how_ru": "Семьи приезжали вместе: запись даёт всех членов семьи и фазенду, куда их направили."
+  "how_ru": "Семьи приезжали вместе: запись даёт всех членов семьи и фазенду, куда их направили.",
+  "mode": "link"
  },
  {
   "id": "hemeroteca_br",
@@ -2115,7 +2236,8 @@
   "about": "Brazilian historical newspapers of the National Library with full-text search.",
   "about_ru": "Исторические газеты Бразилии Национальной библиотеки с полнотекстовым поиском.",
   "how": "Ship arrivals, notices and obituaries were printed in the papers; search by name and decade.",
-  "how_ru": "В газетах печатали прибытие судов, объявления и некрологи; ищите по имени и десятилетию."
+  "how_ru": "В газетах печатали прибытие судов, объявления и некрологи; ищите по имени и десятилетию.",
+  "mode": "link"
  },
  {
   "id": "cemla",
@@ -2136,7 +2258,8 @@
   "about": "Passenger arrivals in Buenos Aires compiled by the Centre for Latin American Migration Studies.",
   "about_ru": "Прибытия пассажиров в Буэнос-Айрес, собранные Центром латиноамериканских миграционных исследований.",
   "how": "Spellings vary a lot: try Italian, Spanish, Russian and German forms of the name; a search certificate is paid.",
-  "how_ru": "Написания сильно разнятся: пробуйте итальянскую, испанскую, русскую и немецкую формы; справка о поиске платная."
+  "how_ru": "Написания сильно разнятся: пробуйте итальянскую, испанскую, русскую и немецкую формы; справка о поиске платная.",
+  "mode": "link"
  },
  {
   "id": "agn_argentina",
@@ -2157,7 +2280,8 @@
   "about": "National archive of Argentina: colonial and national censuses, immigration and administrative records.",
   "about_ru": "Национальный архив Аргентины: колониальные и национальные переписи, иммиграция, административные документы.",
   "how": "National censuses of 1869 and 1895 are also on FamilySearch.",
-  "how_ru": "Национальные переписи 1869 и 1895 гг. есть и на FamilySearch."
+  "how_ru": "Национальные переписи 1869 и 1895 гг. есть и на FamilySearch.",
+  "mode": "request"
  },
  {
   "id": "archivo_nacional_cl",
@@ -2178,7 +2302,8 @@
   "about": "National archive of Chile: notarial, judicial and administrative records, civil registry copies.",
   "about_ru": "Национальный архив Чили: нотариальные, судебные и административные документы, копии регистрации.",
   "how": "Notarial records (wills, sales of land) often name several generations.",
-  "how_ru": "Нотариальные документы (завещания, купля земли) часто называют несколько поколений."
+  "how_ru": "Нотариальные документы (завещания, купля земли) часто называют несколько поколений.",
+  "mode": "request"
  },
  {
   "id": "verlustlisten",
@@ -2200,7 +2325,8 @@
   "about": "Indexed Prussian, Bavarian, Saxon and Württemberg casualty lists of the First World War, about 8.5 million entries.",
   "about_ru": "Указатель прусских, баварских, саксонских и вюртембергских списков потерь Первой мировой, около 8,5 млн записей.",
   "how": "Search by surname and place of birth: entries give origin and fate (killed, wounded, captured). Unit details were omitted from late 1916 until late 1918, so not every entry identifies a regiment.",
-  "how_ru": "Ищите по фамилии и месту рождения: в записи — происхождение и судьба (убит, ранен, в плену). С конца 1916 до конца 1918 г. часть не указывали: не каждая запись даёт полк."
+  "how_ru": "Ищите по фамилии и месту рождения: в записи — происхождение и судьба (убит, ранен, в плену). С конца 1916 до конца 1918 г. часть не указывали: не каждая запись даёт полк.",
+  "mode": "ask"
  },
  {
   "id": "gedbas",
@@ -2223,7 +2349,8 @@
   "about": "Family trees uploaded by German genealogists, searchable by name and place.",
   "about_ru": "Родословные, загруженные немецкими генеалогами, поиск по имени и месту.",
   "how": "Other people's trees: take them as leads and check every fact in the parish books.",
-  "how_ru": "Чужие деревья: используйте как наводки и проверяйте каждый факт по церковным книгам."
+  "how_ru": "Чужие деревья: используйте как наводки и проверяйте каждый факт по церковным книгам.",
+  "mode": "link"
  },
  {
   "id": "online_ofb",
@@ -2246,7 +2373,8 @@
   "about": "Ortsfamilienbücher: all families of a parish reconstructed from its registers, place by place.",
   "about_ru": "Ortsfamilienbücher: все семьи прихода, восстановленные по его книгам, по населённым пунктам.",
   "how": "If your village has an OFB, it often goes back to the 1600s; cite the parish register it names, not the book.",
-  "how_ru": "Если для вашей деревни есть OFB, он часто уходит в XVII век; ссылайтесь на названную в нём метрику, а не на книгу."
+  "how_ru": "Если для вашей деревни есть OFB, он часто уходит в XVII век; ссылайтесь на названную в нём метрику, а не на книгу.",
+  "mode": "link"
  },
  {
   "id": "ddb",
@@ -2270,7 +2398,8 @@
   "about_ru": "Единый поиск по библиотекам, архивам и музеям Германии: адресные книги, газеты, описи архивов.",
   "how": "Use the newspaper portal (Deutsches Zeitungsportal) for notices, and finding aids to locate files in state archives.",
   "how_ru": "Газетный портал (Deutsches Zeitungsportal) — для объявлений; описи — чтобы найти дела в земельных архивах.",
-  "search": "https://www.deutsche-digitale-bibliothek.de/searchresults?query={q}"
+  "search": "https://www.deutsche-digitale-bibliothek.de/searchresults?query={q}",
+  "mode": "link"
  },
  {
   "id": "bundesarchiv",
@@ -2291,7 +2420,8 @@
   "about": "German federal records: Wehrmacht personnel (former WASt / Deutsche Dienststelle), GDR records, the 1939 minority census.",
   "about_ru": "Федеральный архив Германии: личные дела вермахта (бывшая WASt), документы ГДР, перепись меньшинств 1939 г.",
   "how": "Wehrmacht soldiers and Soviet POWs registered by Germany: request from the department Deutsches Reich in Berlin-Tegel (responsible since September 2025; former PA/WASt holdings).",
-  "how_ru": "Солдаты вермахта и советские военнопленные в немецком учёте: запрос в отдел Deutsches Reich в Берлине-Тегеле (с сентября 2025 г.; документы бывшего отдела PA/WASt)."
+  "how_ru": "Солдаты вермахта и советские военнопленные в немецком учёте: запрос в отдел Deutsches Reich в Берлине-Тегеле (с сентября 2025 г.; документы бывшего отдела PA/WASt).",
+  "mode": "request"
  },
  {
   "id": "bbld",
@@ -2315,7 +2445,8 @@
   "about": "Biographies of Baltic Germans: nobility, clergy, scholars, officials of Estland, Livland and Courland.",
   "about_ru": "Биографии прибалтийских немцев: дворяне, пасторы, учёные, чиновники Эстляндии, Лифляндии и Курляндии.",
   "how": "Each entry cites its sources — follow them to church books and university registers.",
-  "how_ru": "Каждая статья ссылается на источники — по ним выходите на церковные книги и университетские матрикулы."
+  "how_ru": "Каждая статья ссылается на источники — по ним выходите на церковные книги и университетские матрикулы.",
+  "mode": "link"
  },
  {
   "id": "odessa3",
@@ -2339,7 +2470,8 @@
   "about": "Transcribed records of German colonists in the Black Sea region and Bessarabia: church books, censuses, emigration lists.",
   "about_ru": "Расшифровки документов немецких колонистов Причерноморья и Бессарабии: церковные книги, переписи, списки эмигрантов.",
   "how": "Browse by colony; many transcriptions come from the St Petersburg Lutheran consistory duplicates.",
-  "how_ru": "Смотрите по колонии; многое расшифровано из дубликатов Санкт-Петербургской лютеранской консистории."
+  "how_ru": "Смотрите по колонии; многое расшифровано из дубликатов Санкт-Петербургской лютеранской консистории.",
+  "mode": "link"
  },
  {
   "id": "jri_poland",
@@ -2363,7 +2495,10 @@
   "about": "Index of Jewish births, marriages and deaths from Polish archives — over 6 million records.",
   "about_ru": "Указатель еврейских рождений, браков и смертей из польских архивов — более 6 млн записей.",
   "how": "Search uses Beider–Morse phonetic matching; sign in to a free researcher account to see full results; the index gives the archive, year and act number to order the scan.",
-  "how_ru": "Поиск использует фонетику Beider–Morse; для полных результатов нужен бесплатный аккаунт; указатель даёт архив, год и номер акта, чтобы заказать скан."
+  "how_ru": "Поиск использует фонетику Beider–Morse; для полных результатов нужен бесплатный аккаунт; указатель даёт архив, год и номер акта, чтобы заказать скан.",
+  "mode": "ask",
+  "mode_note": "Personal non-commercial use only; anything else needs written consent.",
+  "mode_note_ru": "Только личное некоммерческое использование; остальное — с письменного согласия."
  },
  {
   "id": "gesher_galicia",
@@ -2386,7 +2521,8 @@
   "about": "Jewish and general records of Galicia: vital records indexes, cadastral maps, school and tax lists.",
   "about_ru": "Документы Галиции, еврейские и общие: указатели метрик, кадастровые карты, школьные и налоговые списки.",
   "how": "The All Galicia Database is free; some other content requires membership. Vital-record projects include 1940–1941. Cadastral maps show house numbers.",
-  "how_ru": "All Galicia Database бесплатна; часть других материалов доступна членам общества. Есть проект метрик 1940–1941 гг. На кадастровых картах — номера домов."
+  "how_ru": "All Galicia Database бесплатна; часть других материалов доступна членам общества. Есть проект метрик 1940–1941 гг. На кадастровых картах — номера домов.",
+  "mode": "link"
  },
  {
   "id": "litvaksig",
@@ -2410,7 +2546,8 @@
   "about": "Lithuanian Jewish records: revision lists, family lists, box tax, vital records, internal passports.",
   "about_ru": "Еврейские документы Литвы: ревизские сказки, посемейные списки, коробочный сбор, метрики, паспорта.",
   "how": "Indexes appear on JewishGen; the newest translations are for donors first, then free.",
-  "how_ru": "Указатели выходят на JewishGen; новейшие переводы сначала для жертвователей, потом бесплатно."
+  "how_ru": "Указатели выходят на JewishGen; новейшие переводы сначала для жертвователей, потом бесплатно.",
+  "mode": "link"
  },
  {
   "id": "stevemorse",
@@ -2435,7 +2572,8 @@
   "about": "Search forms for Ellis Island, Castle Garden, US censuses (1790–1950) and other ports (Philadelphia manifests 1800–1963), plus calendar and alphabet converters. The forms are free; linked databases may require a paid subscription.",
   "about_ru": "Формы поиска по Эллис-Айленду, Касл-Гардену, переписям США (1790–1950), другим портам (Филадельфия 1800–1963), конвертеры календарей и алфавитов. Формы бесплатны; внешние базы могут требовать платную подписку.",
   "how": "Use 'sounds like' (Daitch–Mokotoff) and search by town or ship when the name is mangled.",
-  "how_ru": "Используйте «звучит как» (Daitch–Mokotoff) и ищите по городу или судну, если имя искажено."
+  "how_ru": "Используйте «звучит как» (Daitch–Mokotoff) и ищите по городу или судну, если имя искажено.",
+  "mode": "link"
  },
  {
   "id": "freecen",
@@ -2455,7 +2593,8 @@
   "about": "Volunteer transcriptions of UK censuses 1841–1911 (coverage varies by county).",
   "about_ru": "Расшифровки переписей Великобритании 1841–1911 гг., сделанные добровольцами (охват по графствам разный).",
   "how": "Check the coverage page first; fill gaps with FamilySearch indexes.",
-  "how_ru": "Сначала проверьте страницу охвата; пробелы закрывайте указателями FamilySearch."
+  "how_ru": "Сначала проверьте страницу охвата; пробелы закрывайте указателями FamilySearch.",
+  "mode": "link"
  },
  {
   "id": "freereg",
@@ -2475,7 +2614,8 @@
   "about": "Volunteer transcriptions of English, Welsh and Scottish parish registers: baptisms, marriages, burials.",
   "about_ru": "Расшифровки приходских книг Англии, Уэльса и Шотландии: крещения, браки, погребения.",
   "how": "Before 1837 parish registers are the main source in England; check the original in the county record office.",
-  "how_ru": "До 1837 г. церковные книги — главный источник в Англии; подлинник смотрите в архиве графства."
+  "how_ru": "До 1837 г. церковные книги — главный источник в Англии; подлинник смотрите в архиве графства.",
+  "mode": "link"
  },
  {
   "id": "tna_discovery",
@@ -2499,7 +2639,10 @@
   "about_ru": "Каталог Национального архива Великобритании и 2500 других архивов; многие послужные списки, завещания, списки пассажиров — в сети.",
   "how": "Search the catalogue by name: WWI medal cards, army and navy records and pre-1858 wills are downloadable.",
   "how_ru": "Ищите по имени: наградные карточки Первой мировой, документы армии и флота, завещания до 1858 г. можно скачать.",
-  "search": "https://discovery.nationalarchives.gov.uk/results/r?_q={q}"
+  "search": "https://discovery.nationalarchives.gov.uk/results/r?_q={q}",
+  "mode": "api",
+  "mode_note": "Up to 3,000 calls a day, one a second; not connected in Poshuk.",
+  "mode_note_ru": "До 3000 запросов в день, один в секунду; в Poshuk не подключено."
  },
  {
   "id": "gro",
@@ -2519,7 +2662,8 @@
   "about": "Indexes of births (with mother's maiden name) and deaths (with age) from 1837; certificates and cheap PDF copies.",
   "about_ru": "Указатели рождений (с девичьей фамилией матери) и смертей (с возрастом) с 1837 г.; свидетельства и недорогие PDF-копии.",
   "how": "Online indexes have gaps: births 1837–1934 and from 1984; deaths 1837–1957 and from 1984 (recent indexes end two years ago). Use FreeBMD or other indexes for gaps; certificate/PDF/image orders cost money.",
-  "how_ru": "В онлайн-указателях есть пробелы: рождения 1837–1934 и с 1984 г., смерти 1837–1957 и с 1984 г. (новые данные — до двух лет назад). Пробелы ищите в FreeBMD и других указателях; свидетельства, PDF и снимки платные."
+  "how_ru": "В онлайн-указателях есть пробелы: рождения 1837–1934 и с 1984 г., смерти 1837–1957 и с 1984 г. (новые данные — до двух лет назад). Пробелы ищите в FreeBMD и других указателях; свидетельства, PDF и снимки платные.",
+  "mode": "link"
  },
  {
   "id": "welsh_newspapers",
@@ -2540,7 +2684,8 @@
   "about_ru": "Более миллиона страниц валлийских газет с полнотекстовым поиском.",
   "how": "Search a name in quotes with the town; notices of deaths and marriages are short.",
   "how_ru": "Ищите имя в кавычках вместе с городом; извещения о смертях и браках короткие.",
-  "search": "https://newspapers.library.wales/search?query={q}"
+  "search": "https://newspapers.library.wales/search?query={q}",
+  "mode": "link"
  },
  {
   "id": "lac",
@@ -2562,7 +2707,8 @@
   "about": "Canadian censuses 1825–1931, passenger lists 1865–1935, CEF soldiers of WWI (full files), naturalisations.",
   "about_ru": "Переписи Канады 1825–1931, списки пассажиров 1865–1935, личные дела солдат CEF Первой мировой, натурализации.",
   "how": "CEF personnel files are digitised in full; immigrants from the Russian Empire often appear as 'Galician', 'Austrian' or 'Russian'.",
-  "how_ru": "Личные дела CEF оцифрованы полностью; выходцы из Российской империи часто записаны как «галичане», «австрийцы» или «русские»."
+  "how_ru": "Личные дела CEF оцифрованы полностью; выходцы из Российской империи часто записаны как «галичане», «австрийцы» или «русские».",
+  "mode": "link"
  },
  {
   "id": "banq",
@@ -2585,7 +2731,8 @@
   "about": "Quebec parish registers (civil copies), notarial records, newspapers and judicial archives.",
   "about_ru": "Церковные книги Квебека (гражданские копии), нотариальные акты, газеты и судебные архивы.",
   "how": "Quebec Catholic registers are among the most complete in the world; marriages name both sets of parents.",
-  "how_ru": "Католические книги Квебека — одни из самых полных в мире; записи о браке называют родителей обоих супругов."
+  "how_ru": "Католические книги Квебека — одни из самых полных в мире; записи о браке называют родителей обоих супругов.",
+  "mode": "link"
  },
  {
   "id": "pier21",
@@ -2605,7 +2752,8 @@
   "about": "Help with ship arrivals to Halifax and other Canadian ports; research guides and family-history service.",
   "about_ru": "Помощь по прибытию судов в Галифакс и другие порты Канады; руководства и служба семейной истории.",
   "how": "Canadian arrival records for 1865–1935 are at LAC. The museum cannot access Canadian immigration records after 1935: request IRCC. Some later overseas departure lists are available. Research requests and record copies may incur fees.",
-  "how_ru": "Канадские списки прибытия 1865–1935 гг. — в LAC. Музей не имеет доступа к канадским иммиграционным делам после 1935 г.: обращайтесь в IRCC. Есть отдельные поздние зарубежные списки отправления. За запросы и копии возможна плата."
+  "how_ru": "Канадские списки прибытия 1865–1935 гг. — в LAC. Музей не имеет доступа к канадским иммиграционным делам после 1935 г.: обращайтесь в IRCC. Есть отдельные поздние зарубежные списки отправления. За запросы и копии возможна плата.",
+  "mode": "link"
  },
  {
   "id": "trove",
@@ -2628,7 +2776,10 @@
   "about_ru": "Миллионы страниц австралийских газет с полнотекстовым поиском, ведомости, книги, справочники.",
   "how": "Most digitised newspapers end in 1954; exceptions include The Canberra Times through 1995. Search in quotes by state and decade; correct OCR text to help others.",
   "how_ru": "Большинство оцифрованных газет заканчивается 1954 г.; исключение — The Canberra Times до 1995 г. Ищите в кавычках по штату и десятилетию; исправляйте OCR.",
-  "search": "https://trove.nla.gov.au/search/category/newspapers?keyword={q}"
+  "search": "https://trove.nla.gov.au/search/category/newspapers?keyword={q}",
+  "mode": "api",
+  "mode_note": "Needs a key; not connected in Poshuk.",
+  "mode_note_ru": "Нужен ключ; в Poshuk не подключено."
  },
  {
   "id": "naa",
@@ -2649,7 +2800,8 @@
   "about": "WWI and WWII service records (WWI digitised in full), immigration and naturalisation files, alien registration. Identifiable census forms before 2001 were destroyed after statistical processing.",
   "about_ru": "Послужные дела Первой и Второй мировых (Первая — оцифрована полностью), иммиграция, натурализация, учёт иностранцев. Именные переписные листы до 2001 г. уничтожались после статистической обработки.",
   "how": "Many Russian-Empire migrants came via Harbin and Shanghai: search alien registration and naturalisation files.",
-  "how_ru": "Многие выходцы из Российской империи приезжали через Харбин и Шанхай: ищите учёт иностранцев и натурализацию."
+  "how_ru": "Многие выходцы из Российской империи приезжали через Харбин и Шанхай: ищите учёт иностранцев и натурализацию.",
+  "mode": "link"
  },
  {
   "id": "paperspast",
@@ -2670,7 +2822,8 @@
   "about_ru": "Газеты, журналы и парламентские документы Новой Зеландии с полнотекстовым поиском.",
   "how": "Shipping columns list arriving passengers; search the ship's name as well as the person's.",
   "how_ru": "В морской хронике — списки прибывших; ищите и по названию судна, и по имени.",
-  "search": "https://paperspast.natlib.govt.nz/newspapers?query={q}"
+  "search": "https://paperspast.natlib.govt.nz/newspapers?query={q}",
+  "mode": "link"
  },
  {
   "id": "nz_bdm",
@@ -2690,7 +2843,8 @@
   "about": "New Zealand historical indexes: births of living people at least 100 years ago; births of deceased people if born at least 80 years ago or dead at least 50; stillbirths at least 50; deaths at least 50 or born at least 80 years ago; marriages at least 75 years ago.",
   "about_ru": "Исторические указатели Новой Зеландии: рождения живых — не менее 100 лет назад; умерших — при рождении не менее 80 лет или смерти не менее 50 лет назад; мертворождения — 50 лет; смерти — 50 лет либо рождение не менее 80 лет назад; браки — 75 лет.",
   "how": "Order printouts cheaply: they name parents, which certificates of other countries often omit.",
-  "how_ru": "Распечатки заказываются недорого и называют родителей, чего часто нет в документах других стран."
+  "how_ru": "Распечатки заказываются недорого и называют родителей, чего часто нет в документах других стран.",
+  "mode": "link"
  },
  {
   "id": "usgenweb",
@@ -2713,7 +2867,8 @@
   "about": "Volunteer county pages for every US state: transcribed records, cemetery lists, courthouse addresses.",
   "about_ru": "Добровольческие страницы округов всех штатов США: расшифровки, списки кладбищ, адреса судов.",
   "how": "Find the county first: in the US most records (deeds, probate, marriages) are kept by the county.",
-  "how_ru": "Сначала найдите округ: в США большинство документов (земля, наследство, браки) хранит округ."
+  "how_ru": "Сначала найдите округ: в США большинство документов (земля, наследство, браки) хранит округ.",
+  "mode": "link"
  },
  {
   "id": "actapublica",
@@ -2734,7 +2889,8 @@
   "about": "Scanned parish and civil registers of the Moravian Land Archive in Brno and other Czech archives.",
   "about_ru": "Сканы приходских и гражданских книг Моравского земского архива в Брно и других архивов Чехии.",
   "how": "Czech registers are not indexed: find the parish (Farnost) of the village first, then browse by year; other regional archives run their own viewers.",
-  "how_ru": "Чешские книги не индексированы: найдите приход (farnost) деревни и листайте по годам; другие областные архивы имеют свои просмотрщики."
+  "how_ru": "Чешские книги не индексированы: найдите приход (farnost) деревни и листайте по годам; другие областные архивы имеют свои просмотрщики.",
+  "mode": "link"
  },
  {
   "id": "narc_fi",
@@ -2755,7 +2911,8 @@
   "about": "Astia provides access to digitised Finnish church books (communion books, births, marriages, deaths) and other records; it replaced the former Digital Archive.",
   "about_ru": "Astia: оцифрованные церковные книги Финляндии (причастные книги, рождения, браки, смерти) и другие документы; сервис заменил прежний Digital Archive.",
   "how": "Communion books (rippikirjat) follow families house by house like Russian confession lists; HisKi gives the index.",
-  "how_ru": "Причастные книги (rippikirjat) идут по домам, как исповедные ведомости; указатель — в HisKi."
+  "how_ru": "Причастные книги (rippikirjat) идут по домам, как исповедные ведомости; указатель — в HisKi.",
+  "mode": "link"
  },
  {
   "id": "bg_archives",
@@ -2777,7 +2934,8 @@
   "about": "Bulgarian state archives: parish registers, civil registration, Ottoman-era documents, refugee files.",
   "about_ru": "Государственные архивы Болгарии: метрики, гражданская регистрация, документы османского времени, дела беженцев.",
   "how": "Orthodox registers use the Julian calendar until 1916; many Bessarabian Bulgarians are found in Moldovan and Odesa archives.",
-  "how_ru": "Православные книги — по юлианскому календарю до 1916 г.; бессарабских болгар ищите в архивах Молдовы и Одессы."
+  "how_ru": "Православные книги — по юлианскому календарю до 1916 г.; бессарабских болгар ищите в архивах Молдовы и Одессы.",
+  "mode": "link"
  },
  {
   "id": "metryki",
@@ -2801,7 +2959,8 @@
   "about": "Scans of parish and civil-religious registers from Polish and some Ukrainian and Lithuanian archives, linked from Geneteka.",
   "about_ru": "Сканы приходских и гражданско-церковных книг из польских и некоторых украинских и литовских архивов, связанные с Geneteka.",
   "how": "Open the scan straight from a Geneteka hit; the act number leads to the page.",
-  "how_ru": "Открывайте скан прямо из находки в Geneteka; номер акта ведёт к странице."
+  "how_ru": "Открывайте скан прямо из находки в Geneteka; номер акта ведёт к странице.",
+  "mode": "link"
  },
  {
   "id": "poznan_project",
@@ -2823,7 +2982,8 @@
   "about": "Index of nearly all marriages in the Grand Duchy of Posen in the 19th century, Catholic, Protestant and Jewish.",
   "about_ru": "Указатель почти всех браков Великого княжества Познанского в XIX веке — католических, протестантских, еврейских.",
   "how": "A marriage entry gives ages and the parish — the way back to both births.",
-  "how_ru": "Запись о браке даёт возраст и приход — путь назад к рождению обоих."
+  "how_ru": "Запись о браке даёт возраст и приход — путь назад к рождению обоих.",
+  "mode": "ask"
  },
  {
   "id": "georgia_archives",
@@ -2845,7 +3005,8 @@
   "about": "Parish registers of Orthodox, Armenian, Catholic and Lutheran churches of Georgia, Tiflis governorate records.",
   "about_ru": "Метрические книги православных, армянских, католических и лютеранских церквей Грузии, документы Тифлисской губернии.",
   "how": "Request by church and year; German colonies of the Caucasus are in the Lutheran registers.",
-  "how_ru": "Запрос по церкви и году; немецкие колонии Кавказа — в лютеранских книгах."
+  "how_ru": "Запрос по церкви и году; немецкие колонии Кавказа — в лютеранских книгах.",
+  "mode": "request"
  },
  {
   "id": "armenia_archives",
@@ -2868,7 +3029,8 @@
   "about": "The national archive describes its genealogy and archival reference services in Armenian.",
   "about_ru": "Национальный архив Армении описывает генеалогические услуги и выдачу архивных справок на армянском языке.",
   "how": "Identify the historical district, settlement, parish and approximate date. Check the service terms and ask which inventory covers the parish. The services page has no public name index.",
-  "how_ru": "Установите исторический уезд, селение, приход и примерный год. Сверьте условия услуги и уточните, в какой описи искать приход. На странице услуг нет именного указателя."
+  "how_ru": "Установите исторический уезд, селение, приход и примерный год. Сверьте условия услуги и уточните, в какой описи искать приход. На странице услуг нет именного указателя.",
+  "mode": "request"
  },
  {
   "id": "azerbaijan_archives",
@@ -2889,7 +3051,8 @@
   "about": "Official Azerbaijani directory of state archives and electronic archive services.",
   "about_ru": "Официальный портал Национального архивного управления Азербайджана со сведениями о государственных архивах и электронных услугах.",
   "how": "Start under Elektron arxiv sistemi. Identify the custodian for the place and period, then record the fond, inventory and file. Check image availability per file.",
-  "how_ru": "Откройте раздел «Elektron arxiv sistemi». Уточните архив по месту и периоду, выпишите фонд, опись и дело. Доступ к изображениям проверяйте для конкретного дела."
+  "how_ru": "Откройте раздел «Elektron arxiv sistemi». Уточните архив по месту и периоду, выпишите фонд, опись и дело. Доступ к изображениям проверяйте для конкретного дела.",
+  "mode": "link"
  },
  {
   "id": "kazakhstan_archives",
@@ -2912,7 +3075,8 @@
   "about": "Central State Archive in Almaty: records of imperial and Soviet Kazakhstan, including documents from the early 18th century.",
   "about_ru": "Центральный государственный архив в Алматы: документы дореволюционного и советского Казахстана, в том числе с начала XVIII века.",
   "how": "Identify the province, parish and years in the fond guide; also check regional archives. For deportation and special-settlement files, ask which archive or Interior Ministry office holds the file.",
-  "how_ru": "Найдите губернию/область, приход и годы в путеводителе фондов; проверьте и областные архивы. Для дел о депортации и спецпоселении уточняйте держателя дела в архиве или МВД."
+  "how_ru": "Найдите губернию/область, приход и годы в путеводителе фондов; проверьте и областные архивы. Для дел о депортации и спецпоселении уточняйте держателя дела в архиве или МВД.",
+  "mode": "request"
  },
  {
   "id": "uzbekistan_archives",
@@ -2935,7 +3099,8 @@
   "about": "Uzarchive agency and the National Archive of Uzbekistan (formerly the Central State Archive): a route to Turkestan and Soviet archival fonds.",
   "about_ru": "Агентство «Узархив» и Национальный архив Узбекистана (бывший Центральный государственный архив): поиск фондов Туркестана и советского периода.",
   "how": "Use the agency's archive directory and services to identify the custodian, fond and years before requesting a file; not all records are at the national archive.",
-  "how_ru": "По справочникам и услугам агентства сначала уточните держателя, фонд и годы, затем запрашивайте дело; не все документы находятся в национальном архиве."
+  "how_ru": "По справочникам и услугам агентства сначала уточните держателя, фонд и годы, затем запрашивайте дело; не все документы находятся в национальном архиве.",
+  "mode": "request"
  },
  {
   "id": "kyrgyzstan_archives",
@@ -2958,7 +3123,8 @@
   "about": "Central State Archive in Bishkek; its published fond guide covers 1850–2015, including imperial and Soviet records.",
   "about_ru": "Центральный государственный архив в Бишкеке; опубликованный путеводитель фондов охватывает 1850–2015 гг., включая дореволюционные и советские документы.",
   "how": "Start with the official Central State Archive fond guide; search the historical district and institution as well as the modern village name, and check regional archives.",
-  "how_ru": "Начните с официального путеводителя ЦГА; ищите по историческому уезду и учреждению, а не только современному селу; проверяйте областные архивы."
+  "how_ru": "Начните с официального путеводителя ЦГА; ищите по историческому уезду и учреждению, а не только современному селу; проверяйте областные архивы.",
+  "mode": "request"
  },
  {
   "id": "tajikistan_archives",
@@ -2981,7 +3147,8 @@
   "about": "Official archival administration of Tajikistan: a route to central and regional state archives.",
   "about_ru": "Официальное Главное архивное управление Таджикистана: выход на центральный и областные государственные архивы.",
   "how": "Ask the administration which archive holds records for the place, institution and years. Confirm availability and access before requesting parish, civil or special-settlement files.",
-  "how_ru": "Уточните в управлении архив — держатель документов нужного места, учреждения и лет. Наличие и доступ к метрикам, актам и делам спецпоселенцев подтверждайте до заказа."
+  "how_ru": "Уточните в управлении архив — держатель документов нужного места, учреждения и лет. Наличие и доступ к метрикам, актам и делам спецпоселенцев подтверждайте до заказа.",
+  "mode": "request"
  },
  {
   "id": "turkmenistan_archives",
@@ -3003,7 +3170,8 @@
   "about": "Official directory of the Central State Archive and regional archives of Turkmenistan. Civil-registration records are not deposited with this administration or its subordinate archives.",
   "about_ru": "Официальный справочник Центрального государственного и региональных архивов Туркменистана. Акты гражданского состояния в управление и подведомственные архивы не поступают.",
   "how": "Identify the custodian through the official archive directory; ask about historical holdings and access. Request civil-registration records from the civil registry, not these archives.",
-  "how_ru": "По официальному справочнику уточните держателя, состав исторических фондов и доступ. За актами гражданского состояния обращайтесь в ЗАГС, а не в эти архивы."
+  "how_ru": "По официальному справочнику уточните держателя, состав исторических фондов и доступ. За актами гражданского состояния обращайтесь в ЗАГС, а не в эти архивы.",
+  "mode": "request"
  },
  {
   "id": "gato",
@@ -3028,7 +3196,8 @@
   "about": "Direct archive or municipal portal: find the relevant fond and inventory; dates and online image access depend on the collection.",
   "about_ru": "Государственный архив Тульской области: сайт и справочный аппарат.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
-  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец."
+  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link"
  },
  {
   "id": "gaio",
@@ -3052,7 +3221,8 @@
   "about": "Direct archive or municipal portal: find the relevant fond and inventory; dates and online image access depend on the collection.",
   "about_ru": "Государственный архив Ивановской области: архивный фонд и справочный аппарат.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
-  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец."
+  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link"
  },
  {
   "id": "gako",
@@ -3076,7 +3246,8 @@
   "about": "Direct archive or municipal portal: find the relevant fond and inventory; dates and online image access depend on the collection.",
   "about_ru": "Государственный архив Костромской области: фонды, описи и публикации.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
-  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец."
+  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link"
  },
  {
   "id": "gavo_voronezh",
@@ -3100,7 +3271,8 @@
   "about": "Direct archive or municipal portal: find the relevant fond and inventory; dates and online image access depend on the collection.",
   "about_ru": "Государственный архив Воронежской области: официальный сайт и каталоги.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
-  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец."
+  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link"
  },
  {
   "id": "ganiko",
@@ -3122,7 +3294,8 @@
   "about": "Direct archive or municipal portal: find the relevant fond and inventory; dates and online image access depend on the collection.",
   "about_ru": "Государственный архив новейшей истории Костромской области: поиск фондов учреждений и организаций.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
-  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец."
+  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link"
  },
  {
   "id": "chekhov_archive",
@@ -3144,7 +3317,8 @@
   "about": "Direct archive or municipal portal: find the relevant fond and inventory; dates and online image access depend on the collection.",
   "about_ru": "Архив муниципального округа Чехов: разделы и контакты архива на официальном портале муниципалитета.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
-  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец."
+  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link"
  },
  {
   "id": "niab_grodno",
@@ -3168,7 +3342,8 @@
   "about": "Direct archive or municipal portal: find the relevant fond and inventory; dates and online image access depend on the collection.",
   "about_ru": "НИАБ в Гродно: электронные описи, сгруппированные по номерам фондов.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
-  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец."
+  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link"
  },
  {
   "id": "kyiv_city_archive",
@@ -3189,7 +3364,8 @@
   "about": "Direct archive or municipal portal: find the relevant fond and inventory; dates and online image access depend on the collection.",
   "about_ru": "Государственный архив города Киева: поиск фондов по названию, номеру и датам; в том числе фонды учебных заведений.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
-  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец."
+  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link"
  },
  {
   "id": "khmelnytsky_archive",
@@ -3212,6 +3388,7 @@
   "about_ru": "Государственный архив Хмельницкой области: справочный аппарат и каталоги метрических книг.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
   "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link",
   "availability_note": "2026-10-21: the former PDF URL /pdf/mbv8-b1.pdf returned a hosting suspension page. Recheck the official archive directory; this is not a completed record search.",
   "availability_note_ru": "21.10.2026: прежний PDF /pdf/mbv8-b1.pdf вернул заглушку хостинга. Перепроверьте адрес в официальном справочнике архивов; это не выполненный поиск документов."
  },
@@ -3236,7 +3413,8 @@
   "about": "Direct archive or municipal portal: find the relevant fond and inventory; dates and online image access depend on the collection.",
   "about_ru": "Государственный архив Волгоградской области: указатель фондов и описи.",
   "how": "Search by historical parish, district or institution, then fond, inventory and file. A catalogue entry does not prove that images are online. Check access before a visit; do not send a request unless project policy and the owner allow it.",
-  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец."
+  "how_ru": "Ищите по прежнему приходу, уезду или учреждению, затем по фонду, описи и делу. Наличие описи не означает наличия сканов. Проверяйте доступ; запросы — только если разрешают политика проекта и владелец.",
+  "mode": "link"
  },
  {
   "id": "petrovy",
@@ -3259,7 +3437,8 @@
   "about": "A private family-history site with local-history material. Use relevant transcriptions as pointers to original records, not as a complete district index.",
   "about_ru": "Частный сайт семейной истории и краеведческих материалов. Подходящие расшифровки — наводки к оригиналам, а не полный указатель уезда.",
   "how": "Browse the materials by village and topic; check the original archive reference and image before attaching a person.",
-  "how_ru": "Просматривайте материалы по селу и теме; перед привязкой человека проверьте архивный шифр и оригинальную запись."
+  "how_ru": "Просматривайте материалы по селу и теме; перед привязкой человека проверьте архивный шифр и оригинальную запись.",
+  "mode": "link"
  },
  {
   "id": "soldat",
@@ -3281,7 +3460,8 @@
   "about": "Military reference works, documents and search guidance; not a complete personal service-record database.",
   "about_ru": "Военные справочники, документы и методика поиска; это не полная база личных дел военнослужащих.",
   "how": "Use the reference and documents sections to interpret units and abbreviations, then corroborate with the original military record.",
-  "how_ru": "Справочники и документы помогают разобрать части и сокращения; биографические выводы подтверждайте первичным военным документом."
+  "how_ru": "Справочники и документы помогают разобрать части и сокращения; биографические выводы подтверждайте первичным военным документом.",
+  "mode": "link"
  },
  {
   "id": "pomnim",
@@ -3302,7 +3482,8 @@
   "about": "Burial and cemetery search with separate paid services. Coverage depends on contributions and cemetery data.",
   "about_ru": "Поиск захоронений и кладбищ; отдельно предлагаются платные услуги. Полнота зависит от внесённых сведений.",
   "how": "Search the surname and cemetery; verify the photograph, dates and identity. Do not order paid services automatically.",
-  "how_ru": "Ищите по фамилии и кладбищу; проверяйте фото, даты и личность. Не заказывайте платные услуги автоматически."
+  "how_ru": "Ищите по фамилии и кладбищу; проверяйте фото, даты и личность. Не заказывайте платные услуги автоматически.",
+  "mode": "link"
  },
  {
   "id": "warheroes",
@@ -3324,7 +3505,8 @@
   "about": "Biographies and bibliographic references about decorated people; a secondary source, not proof of kinship.",
   "about_ru": "Биографии награждённых и библиографические ссылки; вторичный источник, не доказательство родства.",
   "how": "Search by name and use cited books and award records to locate originals; distinguish namesakes.",
-  "how_ru": "Ищите по имени, переходите к указанным книгам и наградным документам; различайте однофамильцев."
+  "how_ru": "Ищите по имени, переходите к указанным книгам и наградным документам; различайте однофамильцев.",
+  "mode": "link"
  },
  {
   "id": "ionb",
@@ -3347,7 +3529,8 @@
   "about": "The regional digital library: local publications and reference books; access depends on the item.",
   "about_ru": "Электронная библиотека Ивановской области: краеведческие издания и справочники; доступ зависит от издания.",
   "how": "Search the publication title, place and historical spelling; cite the edition and page, not just a search hit.",
-  "how_ru": "Ищите по названию издания, месту и старому написанию; указывайте издание и страницу, а не только результат поиска."
+  "how_ru": "Ищите по названию издания, месту и старому написанию; указывайте издание и страницу, а не только результат поиска.",
+  "mode": "link"
  },
  {
   "id": "nbuv",
@@ -3370,7 +3553,10 @@
   "about": "Vernadsky Library / NAS library portal and catalogues. A bibliographic entry does not guarantee an online full text.",
   "about_ru": "Библиотечный портал и каталоги НБУВ/НАН Украины. Библиографическая запись не гарантирует доступ к полному тексту.",
   "how": "Search author, title and place; follow the item link to establish image/text availability and cite the original page.",
-  "how_ru": "Ищите по автору, заглавию и месту; по ссылке издания проверяйте доступ к тексту или сканам и цитируйте страницу оригинала."
+  "how_ru": "Ищите по автору, заглавию и месту; по ссылке издания проверяйте доступ к тексту или сканам и цитируйте страницу оригинала.",
+  "mode": "manual",
+  "mode_note": "Shows a robot check: the user passes it, the program does not.",
+  "mode_note_ru": "Показывает проверку на робота: её проходит пользователь, а не программа."
  },
  {
   "id": "goskatalog",
@@ -3392,7 +3578,8 @@
   "about": "Museum object catalogue: photographs, manuscripts, documents and other collection objects, not a comprehensive population register.",
   "about_ru": "Каталог музейных предметов: фотографии, рукописи, документы и другие предметы; не сплошной реестр населения.",
   "how": "Search the name, place and object description; record the museum and inventory number. Check rights separately before reuse.",
-  "how_ru": "Ищите по имени, месту и описанию предмета; запишите музей и инвентарный номер. Права на публикацию проверяйте отдельно."
+  "how_ru": "Ищите по имени, месту и описанию предмета; запишите музей и инвентарный номер. Права на публикацию проверяйте отдельно.",
+  "mode": "link"
  },
  {
   "id": "kounb",
@@ -3415,7 +3602,8 @@
   "about": "The library's electronic local collection of Kostroma publications and book monuments.",
   "about_ru": "Электронная коллекция края Костромской областной библиотеки: местные издания и книжные памятники.",
   "how": "Choose the period and title, then read the scan; OCR or a catalogue title alone does not establish a person's identity.",
-  "how_ru": "Выберите период и заглавие, затем читайте скан; одно OCR-совпадение или название каталога не устанавливает личность."
+  "how_ru": "Выберите период и заглавие, затем читайте скан; одно OCR-совпадение или название каталога не устанавливает личность.",
+  "mode": "link"
  },
  {
   "id": "familio",
@@ -3441,7 +3629,8 @@
   "about": "Settlement reference works and family trees; basic reference access and optional paid features are separate.",
   "about_ru": "Справочники населённых мест и деревья; базовый доступ к справочникам и дополнительные платные возможности различаются.",
   "how": "Use historical place entries to find parish and administrative names. User trees are leads: follow their documents.",
-  "how_ru": "По историческим населённым пунктам уточняйте приход и административное деление. Чужие деревья — наводки: переходите к документам."
+  "how_ru": "По историческим населённым пунктам уточняйте приход и административное деление. Чужие деревья — наводки: переходите к документам.",
+  "mode": "link"
  },
  {
   "id": "genway",
@@ -3464,7 +3653,8 @@
   "about": "User-contributed genealogy service. Visibility and availability must be checked; a surname or tree owner is only a lead.",
   "about_ru": "Пользовательский генеалогический сервис. Доступность и видимость данных нужно проверять; фамилия или хранитель древа — только наводка.",
   "how": "Check whether the service opens and what is visible without an account. Do not infer kinship from a surname match or investigate living people's current lives.",
-  "how_ru": "Сначала проверьте доступность и что видно без входа. Не выводите родство из совпадения фамилии и не исследуйте нынешнюю жизнь живых людей."
+  "how_ru": "Сначала проверьте доступность и что видно без входа. Не выводите родство из совпадения фамилии и не исследуйте нынешнюю жизнь живых людей.",
+  "mode": "link"
  },
  {
   "id": "bessarabia_ru",
@@ -3490,7 +3680,8 @@
   "about": "Historical Bessarabian reference materials and archive guides; a different website from bessarabia.name.",
   "about_ru": "Исторические справочники Бессарабии и архивные путеводители; отдельный сайт, не bessarabia.name.",
   "how": "Check availability and each publication's scope and date. Use institutional and settlement references to locate originals, not as a complete parish index.",
-  "how_ru": "Проверяйте доступность, состав и дату каждого издания. Сведения об учреждениях и селениях помогают найти оригиналы, но не заменяют полный указатель метрик."
+  "how_ru": "Проверяйте доступность, состав и дату каждого издания. Сведения об учреждениях и селениях помогают найти оригиналы, но не заменяют полный указатель метрик.",
+  "mode": "link"
  },
  {
   "id": "familysearch_tree",
@@ -3511,7 +3702,10 @@
   "about": "The collaborative family tree, distinct from the historical-record index and image catalogue.",
   "about_ru": "Общее древо пользователей, отдельное от индекса исторических записей и каталога сканов.",
   "how": "Search the tree for leads; inspect attached sources and independently verify every relationship in the original record.",
-  "how_ru": "Ищите в древе наводки; изучайте прикреплённые источники и независимо проверяйте каждую связь по оригинальной записи."
+  "how_ru": "Ищите в древе наводки; изучайте прикреплённые источники и независимо проверяйте каждую связь по оригинальной записи.",
+  "mode": "manual",
+  "mode_note": "Harvesting the site with software needs FamilySearch's written permission; its API needs an approved key. Checked 2026-12-27.",
+  "mode_note_ru": "Сбор данных с сайта программой — только с письменного разрешения FamilySearch; для API нужен одобренный ключ. Проверено 27.12.2026."
  },
  {
   "id": "hathitrust",
@@ -3534,7 +3728,8 @@
   "about": "Digitised research-library books and full-text discovery; reading and download rights vary by item.",
   "about_ru": "Оцифрованные библиотечные книги и полнотекстовый поиск; чтение и скачивание зависят от прав на издание.",
   "how": "Search historical spellings and titles; distinguish a catalogue/full-text hit from an accessible page.",
-  "how_ru": "Ищите старые написания и заглавия; различайте результат поиска и доступную страницу."
+  "how_ru": "Ищите старые написания и заглавия; различайте результат поиска и доступную страницу.",
+  "mode": "link"
  },
  {
   "id": "google_books",
@@ -3557,7 +3752,8 @@
   "about": "Book discovery with full views, previews or snippets depending on rights.",
   "about_ru": "Поиск книг с полным просмотром, фрагментами или сниппетами в зависимости от прав.",
   "how": "Verify the edition and page in the scan. A snippet or API quota error is not a completed search of the book.",
-  "how_ru": "Проверяйте издание и страницу по скану. Сниппет или ошибка квоты API не означает выполненный поиск по книге."
+  "how_ru": "Проверяйте издание и страницу по скану. Сниппет или ошибка квоты API не означает выполненный поиск по книге.",
+  "mode": "link"
  },
  {
   "id": "gallica",
@@ -3581,7 +3777,8 @@
   "about": "BnF digital library of books, periodicals and other heritage collections.",
   "about_ru": "Цифровая библиотека BnF: книги, периодика и другие исторические коллекции.",
   "how": "Search name variants and dates; compare OCR with the page image and cite its persistent identifier.",
-  "how_ru": "Ищите варианты имени и даты; сверяйте OCR со сканом и указывайте постоянный идентификатор страницы."
+  "how_ru": "Ищите варианты имени и даты; сверяйте OCR со сканом и указывайте постоянный идентификатор страницы.",
+  "mode": "api"
  },
  {
   "id": "limedia",
@@ -3604,7 +3801,8 @@
   "about": "Lorraine heritage collections; Kiosque provides free access to historical newspapers.",
   "about_ru": "Исторические коллекции Лотарингии; Kiosque даёт бесплатный доступ к старым газетам.",
   "how": "Choose Kiosque for press, then title and date; access rules differ between Limédia services.",
-  "how_ru": "Для газет выберите Kiosque, затем издание и дату; условия доступа у сервисов Limédia различаются."
+  "how_ru": "Для газет выберите Kiosque, затем издание и дату; условия доступа у сервисов Limédia различаются.",
+  "mode": "link"
  },
  {
   "id": "retronews",
@@ -3625,7 +3823,8 @@
   "about": "Historical French press. BnF describes free archive consultation and subscription-based advanced features and editorial content.",
   "about_ru": "Историческая французская пресса. По данным BnF, архивы доступны бесплатно, расширенные функции и часть редакционных материалов — по подписке.",
   "how": "Check title and issue dates; distinguish free archive pages from subscription-only search and editorial features.",
-  "how_ru": "Уточняйте издание и дату номера; отличайте бесплатные архивные страницы от платных функций поиска и редакционных материалов."
+  "how_ru": "Уточняйте издание и дату номера; отличайте бесплатные архивные страницы от платных функций поиска и редакционных материалов.",
+  "mode": "link"
  },
  {
   "id": "matchid",
@@ -3646,7 +3845,8 @@
   "about": "Search of INSEE deceased-person files from 1970, including registered deaths in France and abroad.",
   "about_ru": "Поиск по файлам умерших INSEE с 1970 года, включая зарегистрированные смерти во Франции и за рубежом.",
   "how": "Compare birth details and spelling variants. No match does not prove that a person did not die in France.",
-  "how_ru": "Сверяйте сведения о рождении и варианты написания. Отсутствие совпадения не доказывает, что человек не умер во Франции."
+  "how_ru": "Сверяйте сведения о рождении и варианты написания. Отсутствие совпадения не доказывает, что человек не умер во Франции.",
+  "mode": "link"
  },
  {
   "id": "iverieli",
@@ -3669,7 +3869,8 @@
   "about": "Digital collections of the National Parliamentary Library of Georgia.",
   "about_ru": "Цифровые коллекции Национальной парламентской библиотеки Грузии.",
   "how": "Search titles and historical spellings; some collections are restricted to the library network. Inspect the page image.",
-  "how_ru": "Ищите по заглавию и старому написанию; часть коллекций доступна только в сети библиотеки. Проверяйте скан страницы."
+  "how_ru": "Ищите по заглавию и старому написанию; часть коллекций доступна только в сети библиотеки. Проверяйте скан страницы.",
+  "mode": "link"
  },
  {
   "id": "polona",
@@ -3692,7 +3893,8 @@
   "about": "Digital books, periodicals and other collections of the National Library of Poland and partners.",
   "about_ru": "Оцифрованные книги, периодика и другие коллекции Национальной библиотеки Польши и партнёров.",
   "how": "Check OCR against the scan, record the edition and page; item access may depend on rights.",
-  "how_ru": "Сверяйте OCR со сканом, записывайте издание и страницу; доступ к предмету может зависеть от прав."
+  "how_ru": "Сверяйте OCR со сканом, записывайте издание и страницу; доступ к предмету может зависеть от прав.",
+  "mode": "link"
  },
  {
   "id": "spb_archives",
@@ -3716,7 +3918,8 @@
   "about": "Official portal of Saint Petersburg archives, fonds and archival reference services.",
   "about_ru": "Официальный портал архивов Санкт-Петербурга, фондов и архивных справочных сервисов.",
   "how": "Identify the archive, fond, inventory and file. A catalogue entry does not guarantee free online images.",
-  "how_ru": "Уточните архив, фонд, опись и дело. Каталожная запись не гарантирует бесплатные сканы онлайн."
+  "how_ru": "Уточните архив, фонд, опись и дело. Каталожная запись не гарантирует бесплатные сканы онлайн.",
+  "mode": "link"
  },
  {
   "id": "don_archives",
@@ -3740,7 +3943,8 @@
   "about": "Official Rostov-region archival portal with fonds, register references and a virtual reading room.",
   "about_ru": "Официальный архивный портал Ростовской области: фонды, сведения о метриках и виртуальный читальный зал.",
   "how": "Check the holding archive and inventory before opening scans; do not assume all Don records are digitised.",
-  "how_ru": "Проверьте архив-держатель и опись перед просмотром; не считайте все документы Дона оцифрованными."
+  "how_ru": "Проверьте архив-держатель и опись перед просмотром; не считайте все документы Дона оцифрованными.",
+  "mode": "link"
  },
  {
   "id": "dspl",
@@ -3763,7 +3967,8 @@
   "about": "Digital local-history books and periodicals of the Don State Public Library.",
   "about_ru": "Электронные краеведческие книги и периодика Донской государственной публичной библиотеки.",
   "how": "Use the catalogue and its Vivaldi viewer; a book without searchable OCR still needs page-by-page inspection.",
-  "how_ru": "Используйте каталог и связанный просмотрщик Vivaldi; книгу без поиска по OCR нужно просматривать постранично."
+  "how_ru": "Используйте каталог и связанный просмотрщик Vivaldi; книгу без поиска по OCR нужно просматривать постранично.",
+  "mode": "link"
  },
  {
   "id": "pubmed",
@@ -3785,7 +3990,8 @@
   "about_ru": "Библиографический поиск медицинских публикаций, полезный для исторических врачей и авторов; полные тексты есть не всегда.",
   "how": "Disambiguate authors by dates, institution and coauthors. A namesake publication does not establish kinship.",
   "how_ru": "Различайте авторов по датам, учреждению и соавторам. Публикация однофамильца не устанавливает родство.",
-  "search": "https://pubmed.ncbi.nlm.nih.gov/?term={q}"
+  "search": "https://pubmed.ncbi.nlm.nih.gov/?term={q}",
+  "mode": "link"
  },
  {
   "id": "cyberleninka",
@@ -3807,7 +4013,8 @@
   "about": "Open-access scholarly articles, including local history and historical research.",
   "about_ru": "Научные статьи открытого доступа, в том числе по краеведению и истории.",
   "how": "Use references to find originals; separate the author’s interpretation from a transcribed archival record.",
-  "how_ru": "По ссылкам ищите оригиналы; отделяйте интерпретацию автора от выписки из архивного документа."
+  "how_ru": "По ссылкам ищите оригиналы; отделяйте интерпретацию автора от выписки из архивного документа.",
+  "mode": "link"
  },
  {
   "id": "rsl",
@@ -3831,7 +4038,8 @@
   "about": "RSL bibliographic catalogue; an entry may link to a digital copy with its own access conditions.",
   "about_ru": "Библиографический каталог РГБ; запись может вести к цифровой копии со своими условиями доступа.",
   "how": "Search title, author and historical place; distinguish the shelfmark, catalogue description and full-text availability.",
-  "how_ru": "Ищите по заглавию, автору и историческому месту; различайте шифр хранения, описание и доступ к полному тексту."
+  "how_ru": "Ищите по заглавию, автору и историческому месту; различайте шифр хранения, описание и доступ к полному тексту.",
+  "mode": "link"
  },
  {
   "id": "wayback",
@@ -3854,7 +4062,8 @@
   "about": "Historical snapshots of websites, distinct from Internet Archive book full-text search.",
   "about_ru": "Исторические снимки сайтов, отдельные от полнотекстового поиска по книгам Internet Archive.",
   "how": "Use the original URL and snapshot date. An archived page documents what was published then, not current availability.",
-  "how_ru": "Указывайте исходный URL и дату снимка. Архивная страница показывает прежнюю публикацию, а не нынешнюю доступность."
+  "how_ru": "Указывайте исходный URL и дату снимка. Архивная страница показывает прежнюю публикацию, а не нынешнюю доступность.",
+  "mode": "link"
  },
  {
   "id": "ukrfamily",
@@ -3877,7 +4086,8 @@
   "about": "Public archive inventories and genealogy reference pages alongside private research services.",
   "about_ru": "Публичные описи и генеалогические справочные страницы наряду с частными исследовательскими услугами.",
   "how": "Verify archive, fond, opis and file against the official archive; viewing a public index does not authorise ordering services.",
-  "how_ru": "Сверяйте архив, фонд, опис и справу с официальным архивом; просмотр индекса не разрешает заказ услуг."
+  "how_ru": "Сверяйте архив, фонд, опис и справу с официальным архивом; просмотр индекса не разрешает заказ услуг.",
+  "mode": "link"
  },
  {
   "id": "uk_wikisource",
@@ -3900,7 +4110,8 @@
   "about": "Volunteer transcriptions and digitised historical publications, sometimes linked to page scans.",
   "about_ru": "Волонтёрские расшифровки и исторические издания, иногда со связанными сканами страниц.",
   "how": "Verify transcription against the scan and cite the original publication, volume and page.",
-  "how_ru": "Сверяйте расшифровку со сканом, указывайте исходное издание, том и страницу."
+  "how_ru": "Сверяйте расшифровку со сканом, указывайте исходное издание, том и страницу.",
+  "mode": "api"
  },
  {
   "id": "digibuc",
@@ -3923,7 +4134,8 @@
   "about": "Bucharest Metropolitan Library digital collections; the portal redirects to its DigiTool service.",
   "about_ru": "Цифровые коллекции Столичной библиотеки Бухареста; портал перенаправляет в DigiTool.",
   "how": "Check the title and issue, try Romanian diacritics and OCR variants. A timeout on the legacy portal is not a negative record search.",
-  "how_ru": "Уточняйте издание и номер, пробуйте румынские диакритические знаки и варианты OCR. Тайм-аут старого портала не равен отрицательному поиску."
+  "how_ru": "Уточняйте издание и номер, пробуйте румынские диакритические знаки и варианты OCR. Тайм-аут старого портала не равен отрицательному поиску.",
+  "mode": "link"
  },
  {
   "id": "bcu_cluj",
@@ -3946,7 +4158,8 @@
   "about": "Digital books and periodicals of the Cluj university library.",
   "about_ru": "Электронные книги и периодика университетской библиотеки Клужа.",
   "how": "Search titles and name variants; verify that the requested newspaper and year actually belong to this collection.",
-  "how_ru": "Ищите заглавия и варианты имени; проверяйте, есть ли нужная газета и год именно в этой коллекции."
+  "how_ru": "Ищите заглавия и варианты имени; проверяйте, есть ли нужная газета и год именно в этой коллекции.",
+  "mode": "link"
  },
  {
   "id": "moldavica",
@@ -3969,7 +4182,8 @@
   "about": "National Library of Moldova digital heritage collections.",
   "about_ru": "Цифровые исторические коллекции Национальной библиотеки Молдовы.",
   "how": "Inspect scanned issues if OCR is absent; label any locally generated OCR as a derivative, not the original text.",
-  "how_ru": "При отсутствии OCR просматривайте сканы номеров; локальное распознавание помечайте как производный текст, а не оригинал."
+  "how_ru": "При отсутствии OCR просматривайте сканы номеров; локальное распознавание помечайте как производный текст, а не оригинал.",
+  "mode": "link"
  },
  {
   "id": "arcanum",
@@ -3993,7 +4207,8 @@
   "about": "Digitised periodicals and books; access depends on the collection and subscription.",
   "about_ru": "Оцифрованные периодические издания и книги; доступ зависит от коллекции и подписки.",
   "how": "Check the publication and access conditions. A blocked request or paywall is not evidence that a name is absent.",
-  "how_ru": "Проверьте издание и условия доступа. Блокировка запроса или платный доступ не доказывает отсутствие имени."
+  "how_ru": "Проверьте издание и условия доступа. Блокировка запроса или платный доступ не доказывает отсутствие имени.",
+  "mode": "link"
  },
  {
   "id": "asp_moldova",
@@ -4014,7 +4229,8 @@
   "about": "Official civil-status service information of Moldova’s Public Services Agency; not a public person-search database.",
   "about_ru": "Официальные услуги гражданского состояния Агентства государственных услуг Молдовы; не публичная база поиска людей.",
   "how": "Check eligibility and required documents. Record an owner task for restricted certificates; do not submit an application automatically.",
-  "how_ru": "Проверьте право на получение и нужные документы. Для закрытых актов ставьте задачу владельцу; заявление автоматически не отправляйте."
+  "how_ru": "Проверьте право на получение и нужные документы. Для закрытых актов ставьте задачу владельцу; заявление автоматически не отправляйте.",
+  "mode": "request"
  },
  {
   "id": "patronim",
@@ -4035,7 +4251,8 @@
   "about": "Directory of genealogy and local-history websites, not an indexed person database.",
   "about_ru": "Каталог генеалогических и краеведческих сайтов, а не индекс людей.",
   "how": "Use it to discover resources; verify each destination and do not treat directory search as a surname search in records.",
-  "how_ru": "Используйте для поиска ресурсов; проверяйте каждый сайт и не считайте поиск по каталогу поиском фамилии в документах."
+  "how_ru": "Используйте для поиска ресурсов; проверяйте каждый сайт и не считайте поиск по каталогу поиском фамилии в документах.",
+  "mode": "link"
  },
  {
   "id": "famiry",
@@ -4056,7 +4273,8 @@
   "about": "Family-tree service with account-dependent access; public surname articles are not individual records.",
   "about_ru": "Сервис семейных деревьев с доступом через учётную запись; публичные статьи о фамилии не являются записями о человеке.",
   "how": "Inspect attached documents after authorised login; a blocked tree is an incomplete check, not a no-hit result.",
-  "how_ru": "После разрешённого входа изучайте документы; недоступное древо — незавершённая проверка, а не отсутствие совпадений."
+  "how_ru": "После разрешённого входа изучайте документы; недоступное древо — незавершённая проверка, а не отсутствие совпадений.",
+  "mode": "link"
  },
  {
   "id": "familyspace",
@@ -4077,7 +4295,8 @@
   "about": "User-contributed genealogy service; availability and visibility require checking.",
   "about_ru": "Пользовательский генеалогический сервис; доступность и видимость данных нужно проверять.",
   "how": "Use public material only as leads; account requirements or an unavailable site must be logged separately from no matches.",
-  "how_ru": "Публичные материалы используйте только как наводки; требование входа и недоступность записывайте отдельно от отсутствия находок."
+  "how_ru": "Публичные материалы используйте только как наводки; требование входа и недоступность записывайте отдельно от отсутствия находок.",
+  "mode": "link"
  },
  {
   "id": "compgen_forum",
@@ -4098,7 +4317,8 @@
   "about": "Regional discussion boards on German genealogy, place names and documents.",
   "about_ru": "Немецкоязычные региональные форумы о родословных, названиях мест и документах.",
   "how": "Search the historical place name in the regional board. Follow references to the original register.",
-  "how_ru": "Ищите историческое название места в региональном разделе. Найденный шифр проверьте по книге."
+  "how_ru": "Ищите историческое название места в региональном разделе. Найденный шифр проверьте по книге.",
+  "mode": "link"
  },
  {
   "id": "jewishgen_discussion",
@@ -4119,7 +4339,8 @@
   "about": "Searchable archive of discussions about Jewish family history.",
   "about_ru": "Архив обсуждений по истории еврейских семей.",
   "how": "Try alternate town names and surname spellings. Cite the message as a lead and check the archive it mentions.",
-  "how_ru": "Проверьте варианты названия местечка и написания фамилии. Сохраните ссылку на сообщение и проверьте упомянутый документ."
+  "how_ru": "Проверьте варианты названия местечка и написания фамилии. Сохраните ссылку на сообщение и проверьте упомянутый документ.",
+  "mode": "link"
  },
  {
   "id": "e_rara",
@@ -4140,7 +4361,8 @@
   "about": "Digitised printed works from Swiss libraries, with bibliographic and full-text search.",
   "about_ru": "Оцифрованные печатные издания швейцарских библиотек с поиском по каталогу и тексту.",
   "how": "Search the title or place, then inspect the page. OCR coverage varies by date and typeface.",
-  "how_ru": "Начните с заглавия или места и откройте страницу. Охват распознавания зависит от года и шрифта."
+  "how_ru": "Начните с заглавия или места и откройте страницу. Охват распознавания зависит от года и шрифта.",
+  "mode": "link"
  },
  {
   "id": "kostroma_diocesan_press",
@@ -4162,7 +4384,8 @@
   "about": "Kostroma Diocesan Gazette, with electronic issues and annual contents indexes.",
   "about_ru": "«Костромские епархиальные ведомости» с электронными выпусками и годовыми указателями содержания.",
   "how": "Look up the parish or appointment in the annual index. Record the issue, official or unofficial section, and page.",
-  "how_ru": "Найдите приход или назначение по годовому указателю. Выпишите номер, отдел журнала и печатную страницу."
+  "how_ru": "Найдите приход или назначение по годовому указателю. Выпишите номер, отдел журнала и печатную страницу.",
+  "mode": "link"
  },
  {
   "id": "tula_commemorative_books",
@@ -4185,7 +4408,8 @@
   "about": "Collection of digitised provincial reference books for Tula Governorate.",
   "about_ru": "Собрание памятных книжек Тульской губернии.",
   "how": "Choose the volume for the required year. Record the volume title and printed page alongside the image link.",
-  "how_ru": "Выберите том за нужный год. Сохраните заглавие, печатную страницу и ссылку на изображение."
+  "how_ru": "Выберите том за нужный год. Сохраните заглавие, печатную страницу и ссылку на изображение.",
+  "mode": "link"
  },
  {
   "id": "caucasus_calendar_1906",
@@ -4210,6 +4434,266 @@
   "about": "Digitised 1906 edition of the Caucasus Calendar, a regional directory.",
   "about_ru": "«Кавказский календарь» на 1906 год — оцифрованный выпуск регионального справочника.",
   "how": "Browse the administrative division and institution. Cite the printed page and verify the spelling in the scan.",
-  "how_ru": "Найдите губернию и учреждение. Проверьте написание фамилии на скане и выпишите печатную страницу."
+  "how_ru": "Найдите губернию и учреждение. Проверьте написание фамилии на скане и выпишите печатную страницу.",
+  "mode": "link"
+ },
+ {
+  "id": "archival_name",
+  "name": "archival.name",
+  "url": "https://archival.name",
+  "countries": [
+   "UA",
+   "PL",
+   "BY",
+   "LT",
+   "MD"
+  ],
+  "years": [
+   1795,
+   1943
+  ],
+  "records": [
+   "vital",
+   "census",
+   "church",
+   "repression"
+  ],
+  "access": "free_account",
+  "about": "Indexes of metrical books, civil registers, censuses and police files, each record linked to its scan on Wikimedia Commons.",
+  "about_ru": "Указатели метрических книг, ЗАГС, переписей и полицейских дел; каждая запись ведёт к скану на Викискладе.",
+  "how": "Search the surname in Latin letters and in several spellings. An index entry is a lead: open the scan and cite the fond, opis and delo.",
+  "how_ru": "Ищите фамилию латиницей и в разных написаниях. Запись указателя — наводка: откройте скан и сошлитесь на фонд, опись и дело.",
+  "mode": "ask",
+  "mode_note": "The page with the terms is closed to robots: write to the owner.",
+  "mode_note_ru": "Страница с условиями закрыта для роботов: напишите владельцу."
+ },
+ {
+  "id": "igra",
+  "name": "IGRA — Israel Genealogy Research Association",
+  "url": "https://genealogy.org.il/AID/",
+  "countries": [
+   "IL"
+  ],
+  "years": [
+   1838,
+   1974
+  ],
+  "records": [
+   "emigration",
+   "census",
+   "military",
+   "vital"
+  ],
+  "access": "free_account",
+  "about": "Millions of records of the Ottoman, Mandate and Israeli periods: immigration lists, voters, military and community lists.",
+  "about_ru": "Миллионы записей османского, мандатного и израильского времени: списки иммигрантов, избирателей, военные и общинные списки.",
+  "how": "Register for free, then search in Latin and Hebrew letters: a surname was often changed after arrival.",
+  "how_ru": "Зарегистрируйтесь бесплатно и ищите латиницей и на иврите: после приезда фамилию часто меняли.",
+  "mode": "link"
+ },
+ {
+  "id": "babynyar",
+  "name": "Babyn Yar Memorial Center — archive",
+  "url": "https://babynyar.org/archive/",
+  "countries": [
+   "UA"
+  ],
+  "years": [
+   1941,
+   1943
+  ],
+  "records": [
+   "census",
+   "holocaust",
+   "scans"
+  ],
+  "access": "free",
+  "about": "Scanned card files of Kyiv residents of 1942 and other documents of the occupation.",
+  "about_ru": "Сканы картотек жителей Киева 1942 года и другие документы оккупации.",
+  "how": "The boxes are arranged by the first letters of surnames and are not indexed: open the box and leaf through the cards.",
+  "how_ru": "Ящики разложены по первым буквам фамилий, поиска по именам нет: откройте ящик и листайте карточки.",
+  "mode": "link"
+ },
+ {
+  "id": "nowosci_w_archiwach",
+  "name": "New scans in the archives (daily list)",
+  "url": "https://github.com/zrodla-sweep/nowosci-w-archiwach",
+  "countries": [
+   "UA",
+   "PL",
+   "DE",
+   "LT",
+   "BY"
+  ],
+  "years": [
+   1500,
+   1950
+  ],
+  "records": [
+   "catalogs",
+   "scans"
+  ],
+  "access": "free",
+  "about": "An open JSON list of newly published archive scans with places, years and references, refreshed twice a day.",
+  "about_ru": "Открытый список JSON с новыми сканами архивов: места, годы, шифры; обновляется дважды в день.",
+  "how": "Read docs/items.json and filter it by your towns and years; then open the linked page.",
+  "how_ru": "Читайте docs/items.json, отберите свои города и годы и откройте страницу по ссылке.",
+  "mode": "api"
+ },
+ {
+  "id": "basia",
+  "name": "BaSIA — Greater Poland index",
+  "url": "https://www.basia.famula.pl",
+  "countries": [
+   "PL"
+  ],
+  "years": [
+   1500,
+   1950
+  ],
+  "records": [
+   "church",
+   "vital"
+  ],
+  "access": "free",
+  "about": "A volunteer index of Greater Poland records linked to scans in Szukaj w Archiwach.",
+  "about_ru": "Волонтёрский указатель записей Великой Польши со ссылками на сканы в Szukaj w Archiwach.",
+  "how": "Search the surname with a place and radius; open the linked scan.",
+  "how_ru": "Ищите фамилию с местом и радиусом; откройте скан по ссылке.",
+  "mode": "ask"
+ },
+ {
+  "id": "archives_portal_europe",
+  "name": "Archives Portal Europe",
+  "url": "https://www.archivesportaleurope.net",
+  "countries": [
+   "*"
+  ],
+  "years": [
+   1000,
+   2000
+  ],
+  "records": [
+   "catalogs"
+  ],
+  "access": "free",
+  "about": "One catalogue for the finding aids of archives across Europe.",
+  "about_ru": "Единый каталог описей архивов Европы.",
+  "how": "Search the place or the institution, not the person; then go to the archive that holds the file.",
+  "how_ru": "Ищите место или учреждение, а не человека; затем переходите в архив, где лежит дело.",
+  "mode": "link"
+ },
+ {
+  "id": "familysearch_wiki",
+  "name": "FamilySearch Research Wiki — records by country",
+  "url": "https://www.familysearch.org/en/wiki/Online_Genealogy_Records_by_Location",
+  "countries": [
+   "*"
+  ],
+  "years": [
+   1500,
+   2025
+  ],
+  "records": [
+   "catalogs"
+  ],
+  "access": "free",
+  "about": "Lists of online records for each country, Africa and Asia included.",
+  "about_ru": "Списки онлайн-записей по странам, включая Африку и Азию.",
+  "how": "Open the page of the country, then of the province; start here where this catalogue has no local source.",
+  "how_ru": "Откройте страницу страны, затем провинции; начинайте отсюда, если местного источника в каталоге нет.",
+  "mode": "link"
+ },
+ {
+  "id": "jacar",
+  "name": "JACAR — Japan Center for Asian Historical Records",
+  "url": "https://www.jacar.go.jp/english/",
+  "countries": [
+   "JP"
+  ],
+  "years": [
+   1868,
+   1945
+  ],
+  "records": [
+   "catalogs",
+   "military",
+   "scans"
+  ],
+  "access": "free",
+  "about": "Digitised state records of Japan: cabinet, foreign ministry, army and navy.",
+  "about_ru": "Оцифрованные государственные документы Японии: кабинет, МИД, армия и флот.",
+  "how": "Search in Japanese as well as English. Family registers (koseki) are not here: relatives request them from the municipality.",
+  "how_ru": "Ищите и по-японски. Семейных реестров (косэки) здесь нет: их запрашивают родственники в муниципалитете.",
+  "mode": "link"
+ },
+ {
+  "id": "shanghai_jiapu",
+  "name": "Shanghai Library — genealogies (jiapu)",
+  "url": "https://jiapu.library.sh.cn",
+  "countries": [
+   "CN"
+  ],
+  "years": [
+   1400,
+   1950
+  ],
+  "records": [
+   "trees",
+   "books"
+  ],
+  "access": "mixed",
+  "about": "A catalogue of Chinese clan genealogies, partly digitised.",
+  "about_ru": "Каталог китайских родовых книг (цзяпу), частично оцифрованных.",
+  "how": "Search the surname in characters together with the ancestral place; a book describes a whole clan.",
+  "how_ru": "Ищите фамилию иероглифами вместе с родовым местом; книга описывает целый клан.",
+  "mode": "link"
+ },
+ {
+  "id": "eggsa",
+  "name": "eGGSA — Genealogical Society of South Africa",
+  "url": "https://www.eggsa.org",
+  "countries": [
+   "ZA"
+  ],
+  "years": [
+   1650,
+   2020
+  ],
+  "records": [
+   "graves",
+   "newspapers",
+   "church"
+  ],
+  "access": "free",
+  "about": "Gravestone photographs, newspaper extracts and church record transcriptions of South Africa.",
+  "about_ru": "Фотографии надгробий, выписки из газет и расшифровки церковных записей Южной Африки.",
+  "how": "Search the gravestones by surname, then the newspaper extracts for the same years.",
+  "how_ru": "Ищите фамилию среди надгробий, затем в газетных выписках за те же годы.",
+  "mode": "link"
+ },
+ {
+  "id": "istmat",
+  "name": "Istmat — historical directories and statistics",
+  "url": "https://istmat.org",
+  "countries": [
+   "RU",
+   "UA"
+  ],
+  "years": [
+   1850,
+   1940
+  ],
+  "records": [
+   "directories",
+   "books",
+   "scans"
+  ],
+  "access": "free",
+  "about": "Scanned directories, property lists and statistics of the Russian Empire and the USSR.",
+  "about_ru": "Сканы справочников, списков домовладельцев и статистики Российской империи и СССР.",
+  "how": "The files are large PDF scans without a name search: find the city and year, then recognise the text yourself.",
+  "how_ru": "Это большие PDF-сканы без поиска по именам: найдите город и год, текст придётся распознать самим.",
+  "mode": "link"
  }
 ]

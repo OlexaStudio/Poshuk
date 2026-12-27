@@ -373,7 +373,7 @@ LANGS = ("en", "ru", "uk", "es", "pt", "pl", "de", "be")
 
 
 def _extra(lang):
-    """Translations beyond English and Russian: genealogy_mcp/i18n/guides_<lang>.py."""
+    """Translations beyond English and Russian: poshuk/i18n/guides_<lang>.py."""
     if lang not in LANGS[2:]:
         return {}
     import importlib

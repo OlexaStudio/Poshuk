@@ -14,8 +14,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-CAT = Path(__file__).resolve().parent.parent / "src" / "genealogy_mcp" / "data" / "sources.json"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 genealogy-mcp-linkcheck"
+CAT = Path(__file__).resolve().parent.parent / "src" / "poshuk" / "data" / "sources.json"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 poshuk-linkcheck"
 
 
 def check(url):

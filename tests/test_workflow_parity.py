@@ -1,7 +1,7 @@
 """Regressions from research practice, using invented people and temporary projects only."""
 import unittest
 
-from genealogy_mcp import evidence
+from poshuk import evidence
 
 
 class EvidenceSafety(unittest.TestCase):
@@ -42,7 +42,7 @@ class ResearchWorkflow(unittest.TestCase):
         import tempfile
         from unittest.mock import patch
         self.tmp = tempfile.TemporaryDirectory()
-        self.env = patch.dict(os.environ, {'GENEALOGY_MCP_HOME': self.tmp.name})
+        self.env = patch.dict(os.environ, {'POSHUK_HOME': self.tmp.name})
         self.env.start()
 
     def tearDown(self):
@@ -50,7 +50,7 @@ class ResearchWorkflow(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_next_active_limit_and_owner_wait(self):
-        from genealogy_mcp import project
+        from poshuk import project
         with self.assertRaisesRegex(ValueError, 'needs next'):
             project.upsert('test', 'lead', {'title': 'Unclear'})
         project.configure('test', {'max_active_questions': 1})
@@ -66,7 +66,7 @@ class ResearchWorkflow(unittest.TestCase):
         self.assertEqual(len(project.research_context('test')['active_questions']), 1)
 
     def test_stage_gate_and_network_error_is_not_negative_search(self):
-        from genealogy_mcp import project
+        from poshuk import project
         r = project.upsert('test', 'lead', {'title': 'Question', 'next': 'Read documents', 'expected_sources': ['archive_org']})['saved']
         change = {'id': r['id'], 'stage': 'civil_registry', 'checked': '2026-10-21', 'stage_result': 'Home archive examined'}
         with self.assertRaisesRegex(ValueError, 'sources still unchecked'):
@@ -78,7 +78,7 @@ class ResearchWorkflow(unittest.TestCase):
         self.assertEqual(project.upsert('test', 'lead', change)['saved']['stage'], 'civil_registry')
 
     def test_checks_do_not_complete_a_later_stage(self):
-        from genealogy_mcp import project
+        from poshuk import project
         r = project.upsert('test', 'lead', {'title': 'Question', 'next': 'Read', 'expected_sources': ['familysearch']})['saved']
         project.log('test', 'Search', 'nothing', lead_id=r['id'], source_id='familysearch')
         project.upsert('test', 'lead', {'id': r['id'], 'stage': 'civil_registry', 'checked': '2026-10-21', 'stage_result': 'family completed'})
@@ -86,7 +86,7 @@ class ResearchWorkflow(unittest.TestCase):
             project.upsert('test', 'lead', {'id': r['id'], 'stage': 'existing_documents', 'checked': '2026-10-21', 'stage_result': 'attempt reuse of old check'})
 
     def test_latest_check_controls_stage_gate_and_plan_includes_books(self):
-        from genealogy_mcp import plan, project
+        from poshuk import plan, project
         r = project.upsert('test', 'lead', {'title': 'Question', 'next': 'Read', 'expected_sources': ['familysearch']})['saved']
         project.log('test', 'Search', 'nothing', lead_id=r['id'], source_id='familysearch')
         project.log('test', 'Repeat search', '503', lead_id=r['id'], source_id='familysearch', outcome='unavailable')
@@ -96,7 +96,7 @@ class ResearchWorkflow(unittest.TestCase):
         self.assertIn('iverieli', {x['id'] for x in p['source_checklist']})
 
     def test_edit_logs_and_dry_run(self):
-        from genealogy_mcp import project
+        from poshuk import project
         r = project.upsert('test', 'person', {'given_names': 'Example', 'birth': {'date': '1900'}})['saved']
         project.upsert('test', 'person', {'id': r['id'], 'birth': {'date': '1901'}}, dry_run=True)
         self.assertEqual(len(project.load('test')['corrections']), 0)
@@ -108,7 +108,7 @@ class ResearchWorkflow(unittest.TestCase):
     def test_custom_archive_is_readable_and_never_written(self):
         import json
         from pathlib import Path
-        from genealogy_mcp import project
+        from poshuk import project
         folder = Path(self.tmp.name) / 'custom'
         folder.mkdir()
         path = folder / 'family_tree.json'
@@ -131,7 +131,7 @@ class ResearchWorkflow(unittest.TestCase):
         self.assertFalse((folder / 'site.json').exists())
 
     def test_project_policy_changes_plan_and_prevents_draft(self):
-        from genealogy_mcp import plan, project, server
+        from poshuk import plan, project, server
         project.configure('test', {'allow_archive_requests': False, 'owner_tasks': [{'id': 'cert', 'next': 'Get certificate', 'due': '2000-01-01'}]})
         r = project.upsert('test', 'lead', {'title': 'Question', 'next': 'Waiting for certificate', 'status': 'waiting_owner', 'blocked_by': 'cert'})['saved']
         p = plan.plan('RU', 1958, 1958, context=project.research_context('test'), lead_id=r['id'])
@@ -142,7 +142,7 @@ class ResearchWorkflow(unittest.TestCase):
         self.assertNotIn('error', server.draft_archive_request('zags', project='test'))
 
     def test_moldova_revision_and_current_year(self):
-        from genealogy_mcp import plan
+        from poshuk import plan
         self.assertIn('revision_list', plan.plan('MD', 1816, 1816)['guides'])
         self.assertIn('household_book', plan.plan('RU', 2026, 2026)['guides'])
         for lang in ('en', 'ru'):
@@ -153,7 +153,7 @@ class ResearchWorkflow(unittest.TestCase):
     def test_policy_review_precedes_plan_for_custom_instructions(self):
         import json
         from pathlib import Path
-        from genealogy_mcp import project, server
+        from poshuk import project, server
         folder = Path(self.tmp.name) / 'custom-policy'
         folder.mkdir()
         (folder / 'family_tree.json').write_text(json.dumps(project.empty()))
@@ -170,7 +170,7 @@ class ResearchWorkflow(unittest.TestCase):
     def test_gedcom_policy_and_logs_survive_reopening(self):
         import shutil
         from pathlib import Path
-        from genealogy_mcp import project
+        from poshuk import project
         ged = Path(self.tmp.name) / 'test.ged'
         shutil.copy(Path(__file__).parent / 'sample.ged', ged)
         before = ged.read_bytes()
@@ -184,7 +184,7 @@ class ResearchWorkflow(unittest.TestCase):
 
 class CatalogueParity(unittest.TestCase):
     def test_direct_sources_and_honest_coverage(self):
-        from genealogy_mcp import server, sources
+        from poshuk import server, sources
         cat = {s['id']: s for s in sources.catalogue()}
         for key in ('gato', 'gaio', 'gako', 'gavo_voronezh', 'gavo_volgograd', 'ganiko', 'chekhov_archive',
                     'niab_grodno', 'kyiv_city_archive', 'khmelnytsky_archive', 'soldat', 'petrovy', 'pomnim',
@@ -198,7 +198,7 @@ class CatalogueParity(unittest.TestCase):
         self.assertIn('hosting suspension', sources.describe(cat['khmelnytsky_archive']))
 
     def test_recent_public_resources_are_in_catalogue(self):
-        from genealogy_mcp import sources
+        from poshuk import sources
         cat = {s['id']: s for s in sources.catalogue()}
         expected = ('hathitrust', 'google_books', 'gallica', 'limedia', 'retronews', 'matchid',
                     'iverieli', 'polona', 'spb_archives', 'don_archives', 'dspl', 'pubmed',
@@ -213,7 +213,7 @@ class CatalogueParity(unittest.TestCase):
         self.assertNotIn('fstanitsa', cat)  # current domain no longer represents the cited historical resource
 
     def test_shipped_workflow_and_entry_prompts(self):
-        from genealogy_mcp import server
+        from poshuk import server
         self.assertIn('waiting_owner', server.res_workflow())
         self.assertIn('source_id', server.start_research('An invented ancestor'))
         self.assertIn('policy', server.archive_request('Invented', 'birth record'))

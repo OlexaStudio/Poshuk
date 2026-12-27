@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-from genealogy_mcp.project import relatives
-from genealogy_mcp.server import convert_calendar, project_relatives
+from poshuk.project import relatives
+from poshuk.server import convert_calendar, project_relatives
 
 
 class RecordedFamilyLinks(unittest.TestCase):

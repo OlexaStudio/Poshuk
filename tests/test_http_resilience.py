@@ -3,7 +3,7 @@ import unittest
 import urllib.error
 from unittest.mock import MagicMock, patch
 
-from genealogy_mcp import online, sources
+from poshuk import online, sources
 from tools import check_links
 
 

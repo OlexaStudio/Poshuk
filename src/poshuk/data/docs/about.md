@@ -1,4 +1,4 @@
-# genealogy-mcp
+# poshuk
 
 ## Русский
 

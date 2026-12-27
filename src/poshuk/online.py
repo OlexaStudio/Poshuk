@@ -13,7 +13,7 @@ import urllib.request
 
 from . import __version__, books
 
-UA = f"genealogy-mcp/{__version__} (+https://github.com/igormel81/genealogy-mcp)"
+UA = f"poshuk/{__version__} (+https://github.com/OlexaStudio/Poshuk)"
 TIMEOUT = 25
 
 

@@ -4,7 +4,7 @@ Gramps, RootsMagic, Family Historian, webtrees…), read and changed in place.
 Nothing the server does not understand is touched: every line of a record that was not changed is written back byte
 for byte — other programs' own tags, media links, notes, the header. A changed record keeps its other lines too; only
 the fields that changed are rewritten. Before every write the previous file is kept as <file>.bak, and before the
-first one the original as <name>.before-genealogy-mcp.ged.
+first one the original as <name>.before-poshuk.ged.
 
 GEDCOM has no place for a research log, open leads, the corrections log or what was read (coverage), so those live
 next to the file in
@@ -41,7 +41,7 @@ def sidecar(path):
 
 def original_copy(path):
     p = Path(path)
-    return p.with_name(p.stem + ".before-genealogy-mcp" + p.suffix)
+    return p.with_name(p.stem + ".before-poshuk" + p.suffix)
 
 
 # ---------------------------------------------------------------- a lossless tree of lines

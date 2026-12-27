@@ -1,4 +1,4 @@
-"""The benchmark: the same genealogy questions to a Claude model without tools and with genealogy-mcp.
+"""The benchmark: the same genealogy questions to a Claude model without tools and with poshuk.
 
     pip install anthropic .
     python evals/run.py                       # both modes, every task, claude-opus-5-5
@@ -26,13 +26,13 @@ SKIP_TOOLS = {"project_save", "project_log", "project_transfer", "project_view"}
 
 
 def mcp_tools():
-    from genealogy_mcp.server import server
+    from poshuk.server import server
     tools = asyncio.run(server.list_tools())
     return [{"name": t.name, "description": t.description or "", "input_schema": t.input_schema} for t in tools if t.name not in SKIP_TOOLS]
 
 
 def call_tool(name, args):
-    from genealogy_mcp.server import server
+    from poshuk.server import server
     r = asyncio.run(server.call_tool(name, args))
     data = r.structured_content if r.structured_content is not None else [getattr(c, "text", "") for c in r.content]
     text = json.dumps(data, ensure_ascii=False)
@@ -82,7 +82,7 @@ def main():
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     tasks = [t for t in TASKS if not a.only or t["id"] in a.only.split(",")]
-    os.environ.setdefault("GENEALOGY_MCP_HOME", tempfile.mkdtemp())
+    os.environ.setdefault("POSHUK_HOME", tempfile.mkdtemp())
     tools = mcp_tools()
     if a.dry:
         print(f"{len(tasks)} tasks, {len(tools)} tools: {', '.join(t['name'] for t in tools)}")

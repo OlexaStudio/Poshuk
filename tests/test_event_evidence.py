@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from genealogy_mcp import event_evidence, project, server
+from poshuk import event_evidence, project, server
 
 
 class EventEvidence(unittest.TestCase):

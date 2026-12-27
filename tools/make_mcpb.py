@@ -1,4 +1,4 @@
-"""Builds dist-mcpb/genealogy-mcp-<version>.mcpb — a Claude Desktop extension (double-click to install).
+"""Builds dist-mcpb/poshuk-<version>.mcpb — a Claude Desktop extension (double-click to install).
 
     python3 tools/make_mcpb.py            # writes mcpb/manifest.json and the .mcpb archive
     npx -y @anthropic-ai/mcpb validate mcpb/manifest.json
@@ -15,8 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from genealogy_mcp import __version__  # noqa: E402
-from genealogy_mcp.server import server  # noqa: E402
+from poshuk import __version__  # noqa: E402
+from poshuk.server import server  # noqa: E402
 
 
 def first_sentence(text):
@@ -28,25 +28,25 @@ def manifest():
     tools = asyncio.run(server.list_tools())
     return {
         "manifest_version": "0.4",
-        "name": "genealogy-mcp",
-        "display_name": "Genealogy research toolkit",
+        "name": "poshuk",
+        "display_name": "Poshuk — пошук родини",
         "version": __version__,
-        "description": "Find your family history with Claude: 187 archives and databases, name variants, old calendars, kinship, DNA, evidence checks, a research project that remembers, edits to your own GEDCOM tree.",
+        "description": "Find your family history with Claude: 198 archives and databases, name variants, old calendars, kinship, DNA, evidence checks, a research project that remembers, edits to your own GEDCOM tree.",
         "long_description": (ROOT / "mcpb" / "long_description.md").read_text(encoding="utf-8"),
         "author": {"name": "Igor Melnikov", "url": "https://github.com/igormel81"},
-        "repository": {"type": "git", "url": "https://github.com/igormel81/genealogy-mcp"},
-        "homepage": "https://github.com/igormel81/genealogy-mcp",
-        "documentation": "https://github.com/igormel81/genealogy-mcp#readme",
-        "support": "https://github.com/igormel81/genealogy-mcp/issues",
+        "repository": {"type": "git", "url": "https://github.com/OlexaStudio/Poshuk"},
+        "homepage": "https://github.com/OlexaStudio/Poshuk",
+        "documentation": "https://github.com/OlexaStudio/Poshuk#readme",
+        "support": "https://github.com/OlexaStudio/Poshuk/issues",
         "icon": "icon.png",
         "server": {
             "type": "uv",
-            "entry_point": "src/genealogy_mcp/server.py",
+            "entry_point": "src/poshuk/server.py",
             "mcp_config": {
                 "command": "uv",
-                "args": ["run", "--directory", "${__dirname}", "genealogy-mcp"],
-                "env": {"GENEALOGY_MCP_HOME": "${user_config.projects_folder}",
-                        "GENEALOGY_MCP_SITES": "${user_config.site_folder}"},
+                "args": ["run", "--directory", "${__dirname}", "poshuk"],
+                "env": {"POSHUK_HOME": "${user_config.projects_folder}",
+                        "POSHUK_SITES": "${user_config.site_folder}"},
             },
         },
         "user_config": {
@@ -54,7 +54,7 @@ def manifest():
                 "type": "directory",
                 "title": "Research projects folder",
                 "description": "Where the research projects (people, sources, search log) are kept between conversations.",
-                "default": "${DOCUMENTS}/genealogy-mcp",
+                "default": "${DOCUMENTS}/poshuk",
                 "required": False,
             },
             "site_folder": {
@@ -77,7 +77,7 @@ def manifest():
 def build():
     m = manifest()
     (ROOT / "mcpb" / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    out = ROOT / "dist-mcpb" / f"genealogy-mcp-{__version__}.mcpb"   # not dist/: PyPI uploads everything there
+    out = ROOT / "dist-mcpb" / f"poshuk-{__version__}.mcpb"   # not dist/: PyPI uploads everything there
     out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(ROOT / "mcpb" / "manifest.json", "manifest.json")

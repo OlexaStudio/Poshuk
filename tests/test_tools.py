@@ -4,7 +4,7 @@ import re
 import unittest
 from pathlib import Path
 
-from genealogy_mcp import audit, dates, evidence, guides, kinship, letters, names, plan, sources
+from poshuk import audit, dates, evidence, guides, kinship, letters, names, plan, sources
 
 GED = Path(__file__).parent / "sample.ged"
 
@@ -186,7 +186,7 @@ class Texts(unittest.TestCase):
 
 class Server(unittest.TestCase):
     def test_server(self):
-        from genealogy_mcp.server import server
+        from poshuk.server import server
 
         async def go():
             tools = {t.name for t in await server.list_tools()}

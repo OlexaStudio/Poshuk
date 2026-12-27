@@ -48,6 +48,10 @@ REGIONS = {   # names people use → ISO country codes
     "british_isles": "GB IE",
 }
 COUNTRY_NAMES = {
+    "україна": "UA", "росія": "RU", "польща": "PL", "білорусь": "BY", "молдова": "MD", "румунія": "RO", "естонія": "EE",
+    "німеччина": "DE", "австрія": "AT", "франція": "FR", "італія": "IT", "іспанія": "ES", "ізраїль": "IL", "китай": "CN",
+    "японія": "JP", "південна африка": "ZA", "china": "CN", "japan": "JP", "япония": "JP", "south africa": "ZA", "юар": "ZA",
+    "російська імперія": "russian_empire", "срср": "ussr", "європа": "europe",
     "russia": "RU", "россия": "RU", "рф": "RU", "ukraine": "UA", "украина": "UA", "belarus": "BY", "беларусь": "BY", "белоруссия": "BY",
     "moldova": "MD", "молдова": "MD", "молдавия": "MD", "бессарабия": "MD", "bessarabia": "MD", "romania": "RO", "румыния": "RO",
     "poland": "PL", "польша": "PL", "lithuania": "LT", "литва": "LT", "latvia": "LV", "латвия": "LV", "estonia": "EE", "эстония": "EE",
@@ -72,13 +76,20 @@ COUNTRY_NAMES = {
     "европа": "europe", "латинская америка": "latin_america", "south america": "latin_america", "южная америка": "latin_america",
     "российская империя": "russian_empire", "ссср": "ussr", "soviet union": "ussr",
 }
+MODES = {   # who may search the site
+    "api": ("the program may query it", "программа ищет сама"),
+    "ask": ("the program only with the owner's consent; until then open it for the user", "программа — только с согласия владельца; до этого откройте страницу пользователю"),
+    "link": ("open the page for the user: its terms on automation were not read", "откройте страницу пользователю: условия для программ не прочитаны"),
+    "manual": ("a person only: programs are forbidden or blocked", "только человек: программам запрещено или закрыто"),
+    "request": ("a letter or a visit", "письмо или визит"),
+}
 ACCESS = {"free": ("free", "бесплатно"), "free_account": ("free, sign-in needed", "бесплатно, нужен вход"), "paid": ("paid", "платно"),
           "request": ("by request (letter, visit)", "по запросу (письмо, визит)"), "mixed": ("partly free", "частично бесплатно")}
 
 
 @lru_cache(maxsize=1)
 def catalogue():
-    return json.loads(resources.files("genealogy_mcp").joinpath("data/sources.json").read_text(encoding="utf-8"))
+    return json.loads(resources.files("poshuk").joinpath("data/sources.json").read_text(encoding="utf-8"))
 
 
 def countries(where):
@@ -96,7 +107,7 @@ def countries(where):
     return out
 
 
-def find(country="", year_from=None, year_to=None, records=None, text="", include_worldwide=True):
+def find(country="", year_from=None, year_to=None, records=None, text="", include_worldwide=True, mode=""):
     """Sources that cover the country (or region), overlap the years and hold the kinds of records."""
     codes = countries(country)
     kinds = set(records or [])
@@ -108,6 +119,8 @@ def find(country="", year_from=None, year_to=None, records=None, text="", includ
         if year_from and s["years"][1] < int(year_from):
             continue
         if year_to and s["years"][0] > int(year_to):
+            continue
+        if mode and s["mode"] != mode:
             continue
         if kinds and not kinds & set(s["records"]):
             continue
@@ -146,6 +159,7 @@ def describe(s, lang="en"):
              f"{'Что' if ru else 'What'}: {s['about_ru' if ru else 'about']}",
              f"{'Записи' if ru else 'Records'}: {kinds}; {years}; {where}; {access}.",
              f"{'Как искать' if ru else 'How to search'}: {s['how_ru' if ru else 'how']}"]
+    lines.append(f"{'Кто ищет' if ru else 'Who searches'}: {MODES[s['mode']][1 if ru else 0]}." + (" " + s["mode_note_ru" if ru else "mode_note"] if s.get("mode_note") else ""))
     if s.get('availability_note'):
         lines.append(s['availability_note_ru' if ru else 'availability_note'])
     return "\n".join(lines)

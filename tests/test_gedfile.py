@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from genealogy_mcp import gedfile
-from genealogy_mcp import project as proj
+from poshuk import gedfile
+from poshuk import project as proj
 
 TREE = """0 HEAD
 1 SOUR MYHERITAGE
@@ -60,7 +60,7 @@ class GedcomProject(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.env = dict(os.environ)
-        os.environ["GENEALOGY_MCP_HOME"] = str(Path(self.tmp.name) / "home")
+        os.environ["POSHUK_HOME"] = str(Path(self.tmp.name) / "home")
         self.path = Path(self.tmp.name) / "tree.ged"
         self.raw = ("﻿" + TREE.replace("\n", "\r\n") + "\r\n").encode("utf-8")
         self.path.write_bytes(self.raw)
@@ -163,7 +163,7 @@ class GedcomProject(unittest.TestCase):
             proj.import_gedcom(self.p, self.p)
 
     def test_listed_from_env(self):
-        os.environ["GENEALOGY_MCP_SITES"] = self.p
+        os.environ["POSHUK_SITES"] = self.p
         self.assertIn(str(self.path.resolve()), proj.list_projects())
 
     def test_dates(self):

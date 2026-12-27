@@ -39,7 +39,7 @@ def _xml(path, params):
             return _CACHE[url][1], _CACHE[url][2], True
         time.sleep(max(0, 1 - (now - _LAST)))
         _LAST = time.monotonic()
-        req = urllib.request.Request(url, headers={'User-Agent': f'genealogy-mcp/{__version__} (+https://github.com/igormel81/genealogy-mcp)', 'Accept': 'application/xml'})
+        req = urllib.request.Request(url, headers={'User-Agent': f'poshuk/{__version__} (+https://github.com/OlexaStudio/Poshuk)', 'Accept': 'application/xml'})
         with urllib.request.urlopen(req, timeout=25) as response:
             raw = response.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:

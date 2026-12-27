@@ -62,7 +62,7 @@ for each already authorized reversible edit. The server has no letter-sending to
 
 JSON projects store policy in their file; GEDCOM projects in the research sidecar;
 gene-archive sites in `genealogy-policy.json`. For custom read-only archive folders,
-policy is stored separately under `GENEALOGY_MCP_HOME/policies`, never in the folder.
+policy is stored separately under `POSHUK_HOME/policies`, never in the folder.
 If a folder has AGENTS.md and no configured policy, the plan stops for policy review and
 archive drafts are disabled until the policy has been set; the server does not guess
 permissions from natural-language text. An archive-request ban does not prohibit an eligible registry-office action by the owner.
@@ -184,5 +184,5 @@ Excluded from active recommendations:
   Keep the failed attempts in local source checks until the correct provider is known.
 - Software infrastructure and one-off files are not extra genealogy databases.
 
-Most of these entries remain catalogue references. The later Gallica adapter uses the documented SRU/ContentSearch APIs; see https://github.com/igormel81/genealogy-mcp/blob/main/docs/books-and-event-evidence.md for limits and live-check status. A useful next
-step is [the MCP comparison and prioritized backlog](https://github.com/igormel81/genealogy-mcp/blob/main/docs/mcp-comparison-2026-10-21.md).
+Most of these entries remain catalogue references. The later Gallica adapter uses the documented SRU/ContentSearch APIs; see https://github.com/OlexaStudio/Poshuk/blob/main/docs/books-and-event-evidence.md for limits and live-check status. A useful next
+step is [the MCP comparison and prioritized backlog](https://github.com/OlexaStudio/Poshuk/blob/main/docs/mcp-comparison-2026-10-21.md).

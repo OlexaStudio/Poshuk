@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-from genealogy_mcp.server import server
+from poshuk.server import server
 
 TASKS = json.loads((Path(__file__).parent / "tasks.json").read_text(encoding="utf-8"))
 

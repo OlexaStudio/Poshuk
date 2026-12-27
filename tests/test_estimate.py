@@ -1,8 +1,8 @@
 import asyncio
 import unittest
 
-from genealogy_mcp import estimate
-from genealogy_mcp.server import server
+from poshuk import estimate
+from poshuk.server import server
 
 
 class EstimateBirthYear(unittest.TestCase):

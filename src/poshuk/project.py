@@ -2,14 +2,14 @@
 searches (negative results too), stored as a JSON file in the format of the gene_archive engine
 (https://github.com/igormel81/gene_archive), so a project can grow into a family website.
 
-Files live in $GENEALOGY_MCP_HOME, else ~/Documents/genealogy-mcp (or ~/genealogy-mcp).
+Files live in $POSHUK_HOME, else ~/Documents/poshuk (or ~/poshuk).
 
 A project can also be the folder of a gene-archive site (a path instead of a name, or one of the folders in
-$GENEALOGY_MCP_SITES). Then it is read straight from its family_tree.json and every change goes through
+$POSHUK_SITES). Then it is read straight from its family_tree.json and every change goes through
 `gene apply` — the same checks, corrections and research logs and git commit as the site's online editor — and the
-site is rebuilt (GENEALOGY_MCP_SITE_BUILD=0 turns the rebuild off).
+site is rebuilt (POSHUK_SITE_BUILD=0 turns the rebuild off).
 
-A project can also be a GEDCOM file (its path, or a file named in $GENEALOGY_MCP_SITES): the tree the user keeps in
+A project can also be a GEDCOM file (its path, or a file named in $POSHUK_SITES): the tree the user keeps in
 their own program, read and changed in place without losing anything else in it (see gedfile.py).
 """
 import datetime
@@ -31,11 +31,11 @@ NAME_RE = re.compile(r"[\w][\w .-]{0,59}")
 
 
 def home():
-    env = os.environ.get("GENEALOGY_MCP_HOME")
+    env = os.environ.get("POSHUK_HOME")
     if env:
         return Path(env).expanduser()
     docs = Path.home() / "Documents"
-    return (docs if docs.is_dir() else Path.home()) / "genealogy-mcp"
+    return (docs if docs.is_dir() else Path.home()) / "poshuk"
 
 
 # ---------------------------------------------------------------- gene-archive site folders
@@ -44,9 +44,9 @@ GENE_KINDS = {"person": "people", "family": "families", "source": "sources", "le
 
 
 def site_folders():
-    """Site folders the user named in $GENEALOGY_MCP_SITES (separated like PATH)."""
+    """Site folders the user named in $POSHUK_SITES (separated like PATH)."""
     out = []
-    for part in os.environ.get("GENEALOGY_MCP_SITES", "").split(os.pathsep):
+    for part in os.environ.get("POSHUK_SITES", "").split(os.pathsep):
         if part.strip() and (is_site(part.strip()) or gedfile.is_ged(part.strip())):
             out.append(str(Path(part.strip()).expanduser().resolve()))
     return out
@@ -147,7 +147,7 @@ def gene_command():
     for name in ("gene", "gene.exe"):
         if (here / name).is_file():
             return [str(here / name)]
-    raise ValueError("gene-archive is not installed: pip install \"genealogy-mcp[site]\" "
+    raise ValueError("gene-archive is not installed: pip install \"poshuk[site] @ git+https://github.com/OlexaStudio/Poshuk\" "
                      "(or set GENE_CMD, e.g. 'uvx --from gene-archive gene')")
 
 
@@ -157,17 +157,17 @@ def _author(folder):
         return env
     try:
         r = subprocess.run(["git", "config", "user.name"], cwd=folder, capture_output=True, text=True, timeout=10)
-        return r.stdout.strip() or "genealogy-mcp"
+        return r.stdout.strip() or "poshuk"
     except (OSError, subprocess.SubprocessError):
-        return "genealogy-mcp"
+        return "poshuk"
 
 
 def gene_apply(folder, requests, dry_run=False):
     """Runs `gene apply` on a site folder; returns its answers (one per request) and the build result."""
-    cmd = gene_command() + ["apply", str(folder), "--author", _author(folder), "--login", "genealogy-mcp"]
+    cmd = gene_command() + ["apply", str(folder), "--author", _author(folder), "--login", "poshuk"]
     if dry_run:
         cmd.append("--dry-run")
-    elif os.environ.get("GENEALOGY_MCP_SITE_BUILD", "1") != "0":
+    elif os.environ.get("POSHUK_SITE_BUILD", "1") != "0":
         cmd.append("--build")
     try:
         r = subprocess.run(cmd, input=json.dumps(requests, ensure_ascii=False), capture_output=True, text=True,
@@ -563,7 +563,7 @@ def _cont(level, tag, text):
 
 
 def to_gedcom(data):
-    out = ["0 HEAD", "1 SOUR genealogy-mcp", "1 GEDC", "2 VERS 5.5.1", "2 FORM LINEAGE-LINKED", "1 CHAR UTF-8"]
+    out = ["0 HEAD", "1 SOUR poshuk", "1 GEDC", "2 VERS 5.5.1", "2 FORM LINEAGE-LINKED", "1 CHAR UTF-8"]
     fams_of = {}
     for f in data["families"]:
         for x in f.get("partners", []):

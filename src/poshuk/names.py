@@ -42,7 +42,7 @@ GIVEN = [   # equivalents of one given name across languages and church forms
     "Матвей Матфей Матвій Mateusz Matthäus Matthew Mathieu Mateo Matteo Matei Matvii",
     "Даниил Данила Данило Daniel Daniele Danylo Danielius",
     # Jewish given names: Hebrew / Yiddish forms, how Russian and Polish records wrote them, and later official forms
-    "Моисей Мовша Мойша Моше Мозес Moshe Moishe Movsha Mowsza Mojżesz Moses Moise Moisei",
+    "Моисей Мойсей Мовша Мойша Моше Мозес Moshe Moishe Movsha Mowsza Mojżesz Moses Moise Moisei",
     "Исаак Ицка Ицко Ицхак Ицик Isaak Isaac Icek Icko Itzik Yitzchak Itzhak Izaak",
     "Авраам Абрам Аврум Абрамка Avraham Abraham Abram Avrum Abrom",
     "Янкель Янкиель Яков Иаков Yankel Jankiel Jankel Yaakov Jacob Jakob",
@@ -76,6 +76,32 @@ GIVEN = [   # equivalents of one given name across languages and church forms
     "Ольга Ольга Olga Olha Olga",
     "Евфросиния Ефросинья Фрося Єфросинія Eufrozyna Euphrosyne Eufrosina",
     "Параскева Прасковья Параска Paraskewa Paraschiva Parascovia",
+    "Елена Олена Єлена Алёна Helena Helene Hélène Elena Olena Yelena Ilona Elene",
+    "Дмитрий Димитрій Дмитро Dymitr Demetrius Dmitri Dmitrii Dmytro Dumitru",
+    "Владимир Володимир Włodzimierz Vladimir Volodymyr",
+    "Виктор Віктор Wiktor Victor Viktor Vittorio Víctor",
+    "Леонид Леонід Leonid Leonidas",
+    "Сергей Сергій Sergiusz Sergei Serge Sergio Serhii",
+    "Семён Семен Симеон Szymon Simon Simeon Semyon Semen",
+    "Евгений Євген Eugeniusz Eugene Eugen Eugenio Evgenii Yevhen",
+    "Анатолий Анатолій Anatol Anatole Anatolii",
+    "Игорь Ігор Igor Ihor",
+    "Любовь Любов Liubov Lubov Lyubov",
+    "Людмила Lyudmila Ludmila Ludmiła Liudmyla",
+    "Надежда Надія Nadieżda Nadezhda Nadia Nadiia",
+    "Вера Віра Wiera Vera Vira",
+    "Ирина Ірина Ярина Орина Irena Irene Irina Iryna",
+    "Лидия Лідія Lidia Lydia Lidiia",
+    "Дарья Дарія Одарка Daria Darya Dariia",
+    "Анастасия Настасья Анастасія Настя Anastazja Anastasia Anastasiia",
+    "Матрёна Матрена Мотря Matrona Matryona",
+    "Агриппина Аграфена Горпина Agrypina Agrippina",
+    "Акулина Акилина Килина Akulina Aquilina",
+    "Тимофей Тимофій Tymoteusz Timothy Timothée Timofei",
+    "Кирилл Кирило Cyryl Cyril Kirill Kyrylo",
+    "Мордехай Мордко Мордух Мордка Mordechai Mordko Mordka Mordecai",
+    "Тевель Тевье Тевья Тевя Туве Tewel Tevel Tevye Tuvia",
+    "Перля Перль Перла Perla Perl Pearl Perle",
 ]
 GIVEN_INDEX = {}
 for i, row in enumerate(GIVEN):
@@ -84,7 +110,7 @@ for i, row in enumerate(GIVEN):
 
 # Russian surname endings: male → female (and back)
 SURNAME_FORMS = [("ский", "ская"), ("цкий", "цкая"), ("ской", "ская"), ("ый", "ая"), ("ов", "ова"), ("ев", "ева"),
-                 ("ёв", "ёва"), ("ин", "ина"), ("ын", "ына"), ("ой", "ая")]
+                 ("ёв", "ёва"), ("ський", "ська"), ("цький", "цька"), ("зький", "зька"), ("єв", "єва"), ("ін", "іна"), ("їн", "їна"), ("ин", "ина"), ("ын", "ына"), ("ой", "ая")]
 LATIN_FORMS = [("dzki", "dzka"), ("ski", "ska"), ("cki", "cka"), ("ský", "ská"), ("ý", "á"),   # Polish, Czech, Slovak
                ("as", "ienė"), ("as", "aitė"), ("is", "ienė"), ("is", "ytė"), ("us", "ienė"), ("us", "ūtė"),   # Lithuanian
                ("š", "a"), ("s", "a")]                                           # Latvian (Bērziņš → Bērziņa)
@@ -108,6 +134,42 @@ def translit(text, system="passport"):
     if system in ("german", "french"):   # one s between vowels reads as z there
         res = re.sub(r"(?<=[aeiouyAEIOUY])s(?=[aeiouy])", "ss", res)
     return res
+
+
+UKRAINIAN = re.compile(r"[іїєґ]|ськ|цьк|зьк", re.I)
+
+
+def fold(word):
+    """A comparison key that is the same for the Ukrainian, Russian and pre-1918 spelling of one name: Бєляєв, Беляев and
+    Бѣляевъ → беляев; Савицький and Савицкий → савицкии. Never show it to people: it is not a spelling."""
+    w = word.lower()
+    w = re.sub(r"ська$", "ская", w)
+    w = re.sub(r"цька$", "цкая", w)
+    w = re.sub(r"зька$", "зкая", w)
+    w = re.sub(r"(?<=.)[йь]о", "е", w)   # Воробйов = Воробьёв
+    w = w.translate(str.maketrans({"і": "и", "ї": "и", "й": "и", "ы": "и", "ѵ": "и", "є": "е", "ё": "е", "ѣ": "е", "э": "е", "ґ": "г", "ѳ": "ф",
+                                   "ъ": None, "ь": None, "'": None, "’": None, "ʼ": None}))
+    return re.sub(r"([бвгджзклмнпрстфхцчшщ])\1", r"\1", w)
+
+
+def to_russian(word):
+    """The Russian spelling of a Ukrainian surname: Бєляєв → Беляев, Савицький → Савицкий."""
+    w = word
+    for a, b in (("ський", "ский"), ("цький", "цкий"), ("зький", "зкий"), ("ська", "ская"), ("цька", "цкая"), ("зька", "зкая")):
+        w = re.sub(a + "$", b, w)
+    return w.translate(str.maketrans("іїєґІЇЄҐ", "ииегИИЕГ"))
+
+
+def to_ukrainian(word):
+    """Ukrainian spellings of a Russian surname: Беляев → Бєляев, Бєляєв. Both е and є are met in documents."""
+    w = word
+    for a, b in (("ский", "ський"), ("цкий", "цький"), ("зкий", "зький"), ("ская", "ська"), ("цкая", "цька"), ("зкая", "зька")):
+        w = re.sub(a + "$", b, w)
+    w = re.sub(r"[ыЫ]", lambda m: "и" if m[0] == "ы" else "И", w.replace("ё", "ьо").replace("Ё", "Йо").replace("э", "е").replace("Э", "Е"))
+    head, tail = (w[:-4], w[-4:]) if re.search(r"(ький|ська|цька|зька)$", w) else (w, "")   # the ending keeps its и
+    i = head.replace("и", "і").replace("И", "І") + tail
+    ye = i[0] + i[1:].replace("е", "є", 1) if i else i
+    return [x for x in dict.fromkeys((i, ye, i[:1] + i[1:].replace("е", "є"), w[:1] + w[1:].replace("е", "є", 1))) if x and x != word]
 
 
 def old_orthography(word):
@@ -212,12 +274,17 @@ def variants(name, kind="surname", origin="auto"):
         out["forms"] = patronymic_forms(name)
     else:
         out["gendered"] = gendered(name)
+        if _cyr(name) and UKRAINIAN.search(name):
+            ru = to_russian(name)
+            out["russian"] = [ru] + gendered(ru)[:1]
+        elif _cyr(name):
+            out["ukrainian"] = to_ukrainian(name)
         if _cyr(name):
             out["spelling"] = spelling(name)
     if _cyr(name):
         out["old_orthography"] = " ".join(old_orthography(w) for w in words)
         latin = {}
-        forms = [name] + out.get("gendered", [])[:1]
+        forms = [name] + out.get("gendered", [])[:1] + out.get("russian", [])[:1]
         for system in ("passport", "bgn", "german", "french", "polish", "romanian", "spanish", "ukrainian", "scholarly"):
             latin[system] = " / ".join(dict.fromkeys(translit(f, system) for f in forms))
         out["latin"] = latin
@@ -238,7 +305,7 @@ def all_forms(name, kind="surname", limit=30, origin="auto"):
     out = [v["input"]]
     if v.get("moldovan"):
         out += _moldovan_forms(v["moldovan"])
-    for k in ("gendered", "spelling", "equivalents", "forms"):
+    for k in ("gendered", "russian", "ukrainian", "spelling", "equivalents", "forms"):
         out += v.get(k, [])
     if v.get("old_orthography"):
         out.append(v["old_orthography"])
@@ -247,4 +314,5 @@ def all_forms(name, kind="surname", limit=30, origin="auto"):
     return list(dict.fromkeys(out))[:limit]
 
 
-__all__ = ["variants", "all_forms", "translit", "old_orthography", "gendered", "spelling", "given_equivalents", "patronymic_forms"]
+__all__ = ["variants", "all_forms", "translit", "old_orthography", "gendered", "spelling", "given_equivalents", "patronymic_forms",
+           "fold", "to_russian", "to_ukrainian"]

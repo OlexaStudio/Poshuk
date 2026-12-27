@@ -1,8 +1,8 @@
 import asyncio
 import unittest
 
-from genealogy_mcp import evidence, moldovan, names
-from genealogy_mcp.server import server
+from poshuk import evidence, moldovan, names
+from poshuk.server import server
 
 
 class MoldovanSurnames(unittest.TestCase):
@@ -44,7 +44,8 @@ class MoldovanSurnames(unittest.TestCase):
     def test_check_match_across_alphabets(self):
         r = evidence.check_match({"surname": "Călugăreanu", "father_given": "Vasile", "birth_year": 1880},
                                  {"surname": "Калугарян", "father_given": "Василий", "birth_year": 1881})
-        self.assertEqual(r["verdict"], "confirmed")
+        self.assertEqual(r["conflicts"], [])   # the alphabets do not get in the way
+        self.assertEqual(r["verdict"], "probable")   # a father's name and a year are not proof
 
     def test_tool(self):
         r = asyncio.run(server.call_tool("name_variants", {"name": "Калугарян"})).structured_content
