@@ -9,6 +9,11 @@ Versions up to 0.8.2 are the history of [genealogy-mcp](https://github.com/igorm
 - Places: a village is a strong fact, a provincial capital a weak one, a country, province or uezd alone does not count. Years 4–7 apart need an explanation, further apart they contradict (`year_limit`).
 - `search_online` returns the `state` of the database: answered, too_many_requests, captcha, login or unavailable. A refused query (429) is not repeated. WikiTree answers again (it asks for an `appId`). Python from python.org on a Mac finds the root certificates.
 - Recorded answers of the six databases to an invented surname, a private control set outside the repository and a check for real surnames before every commit (`tools/check_private.py`).
+- Ukrainian answers: every tool that takes `lang="uk"` now answers in Ukrainian — the 198 sources, plans, tree checks, coverage, DNA, estimates, hypotheses, places and the glossary. `tests/test_ukrainian.py` fails when a text stays English or Russian, or when a source changes and its translation (`i18n/sources_uk.py`) does not.
+- `kinship` returns `uk` («двоюрідний дід») and reads Ukrainian steps («син брата батька»).
+- `draft_archive_request`: letters in Ukrainian to the civil registry (`dracs_ua`), a state archive (`state_archive_ua`) and the SBU archive (`sbu_ua`), with notes checked against the laws in force.
+- `where_are_records` finds a province by its Ukrainian name («Катеринославська губернія»); the history of southern Bessarabia is also in Russian and Ukrainian.
+- `parent_hypothesis` no longer reads its own wording to decide that a candidate is impossible.
 
 ## 0.9.0 — the first version of Poshuk
 
