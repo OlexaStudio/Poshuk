@@ -11,7 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from . import __version__, books
+from . import __version__, books, net
 
 UA = f"poshuk/{__version__} (+https://github.com/OlexaStudio/Poshuk)"
 TIMEOUT = 25
@@ -22,14 +22,14 @@ def _get(url, params=None, data=None):
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode({k: v for k, v in params.items() if v not in (None, "")}, doseq=True)
     body = urllib.parse.urlencode(data).encode() if data else None
     req = urllib.request.Request(url, data=body, headers={"User-Agent": UA, "Accept": "application/json"})
-    # These are read-only search queries. Retry one transient network failure;
+    # These are read-only search queries. Retry one transient network failure, never a refusal (429);
     # missing endpoints and malformed responses must still reach the caller.
     for attempt in range(2):
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            with urllib.request.urlopen(req, timeout=TIMEOUT, context=net.context()) as r:
                 return json.loads(r.read().decode("utf-8", errors="replace"))
         except (urllib.error.URLError, TimeoutError, OSError) as error:
-            if attempt or (isinstance(error, urllib.error.HTTPError) and error.code not in (408, 429, 500, 502, 503, 504)):
+            if attempt or (isinstance(error, urllib.error.HTTPError) and error.code not in (408, 500, 502, 503, 504)):
                 raise
             time.sleep(1)
 
@@ -82,7 +82,7 @@ def wikitree(surname="", given="", year_from=None, year_to=None, place="", query
     """The WikiTree single collaborative tree (free; profiles cite their sources)."""
     if not surname:
         raise ValueError("WikiTree search needs a surname")
-    data = {"action": "searchPerson", "LastName": surname, "FirstName": given, "BirthLocation": place, "limit": limit,
+    data = {"action": "searchPerson", "appId": "Poshuk", "LastName": surname, "FirstName": given, "BirthLocation": place, "limit": limit,
             "fields": "Name,FirstName,LastNameAtBirth,LastNameCurrent,BirthDate,DeathDate,BirthLocation,DeathLocation"}
     if year_from or year_to:
         data["BirthDate"] = str(year_from or year_to)
@@ -147,7 +147,12 @@ SOURCES = {
 }
 
 
-def search(source, **kw):
+def search(source, lang="en", **kw):
+    """Results or an error, always with the state of the database: a refusal is never "nothing found"."""
+    return net.with_state(_search(source, **kw), lang)
+
+
+def _search(source, **kw):
     if source not in SOURCES:
         return {'source': source, 'error': 'unknown source'}
     if source == 'gallica':
@@ -170,7 +175,7 @@ def search(source, **kw):
         if e.code in (403, 429, 503):
             msg += (" — it may refuse requests from this network (some sites block data centres or other countries). "
                     "Give the user the link from search_links to open in a browser.")
-        return {"source": source, "error": msg}
+        return {"source": source, "error": msg, "http_status": e.code, "state": net.http_state(e)}
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         return {"source": source, "error": f"the site did not answer: {getattr(e, 'reason', e)}", "error_kind": "network"}
     except (ValueError, KeyError, IndexError, AttributeError) as e:

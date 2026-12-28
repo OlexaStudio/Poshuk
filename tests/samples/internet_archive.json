@@ -1,0 +1,15 @@
+{
+ "surname": "Vyhadanenko",
+ "state": "answered",
+ "count": 0,
+ "exchanges": [
+  {
+   "status": 200,
+   "body": "{\"version\": \"1x7o\", \"caching\": {\"search\": {\"name\": \"PPS-1x7o-J:XX-RT:s~std-T:sr-Q:1efdd3d3-H:3-B:fts-RS:sta~CS::P:0+CS:some+BR:1\", \"acceptable_names\": [], \"configuration\": {\"requested\": {\"ttl_s\": 1200}, \"finalized\": {\"bypass\": false, \"recompute\": false, \"no_compute\": false, \"ttl_s\": 1200, \"max_age_s\": 0, \"miss_policy\": \"none\"}}, \"utilization\": {\"went_to_cache\": true, \"alternates_allowed\": true, \"hit_alternate\": false, \"hit_canonical\": false, \"hit\": false, \"miss\": true, \"recomputed\": true, \"stored\": true, \"elapsed_s\": 13.699060916900635}, \"statsd_bucket\": \"search.pps.cache.fts.search_results\"}, \"summary\": {\"fetched\": [], \"computed\": [\"PPS-1x7o-J:XX-RT:s~std-T:sr-Q:1efdd3d3-H:3-B:fts-RS:sta~CS::P:0+CS:some+BR:1\"], \"stored\": [\"PPS-1x7o-J:XX-RT:s~std-T:sr-Q:1efdd3d3-H:3-B:fts-RS:sta~CS::P:0+CS:some+BR:1\"], \"missed\": [\"PPS-1x7o-J:XX-RT:s~std-T:sr-Q:1efdd3d3-H:3-B:fts-RS:sta~CS::P:0+CS:some+BR:1\"], \"bypassed\": []}}, \"elapsed_secs\": 13.710355997085571, \"response\": {\"header\": {\"succeeded\": true, \"query_time\": 334, \"forensics\": {\"version\": \"v3.21.0\", \"commit\": \"feature/es8-py313 - 6a30e6a3\", \"host\": \"search-text.us.archive.org\", \"cached\": false, \"auth\": {\"type\": \"None\", \"email\": \"\", \"context_scope\": \"standard\"}, \"query_type\": \"dsl\", \"translation_elapsed_secs\": 7.700920104980469e-05, \"backend_request_elapsed_secs\": {\"search\": 13.699060916900635}}, \"elapsed_secs_for_backend_requests\": 13.699060916900635}, \"body\": {\"hits\": {\"total\": 0, \"returned\": 0, \"hits\": []}, \"aggregations\": {\"collection\": {\"doc_count_error_upper_bound\": 0, \"sum_other_doc_count\": 0, \"buckets\": []}, \"mediatype\": {\"doc_count_error_upper_bound\": 0, \"sum_other_doc_count\": 0, \"buckets\": []}, \"year\": {\"doc_count_error_upper_bound\": 0, \"sum_other_doc_count\": 0, \"buckets\": []}, \"creator\": {\"doc_count_error_upper_bound\": 0, \"sum_other_doc_count\": 0, \"buckets\": []}, \"subject\": {\"doc_count_error_upper_bound\": 0, \"sum_other_doc_count\": 0, \"buckets\": []}, \"year_histogram\": {\"buckets\": []}, \"language\": {\"doc_count_error_upper_bound\": 0, \"sum_other_doc_count\": 0, \"buckets\": []}}}, \"hit_schema\": []}}"
+  },
+  {
+   "status": 200,
+   "body": "{\"responseHeader\": {\"status\": 0, \"QTime\": 20, \"params\": {\"query\": \"(text:Vyhadanenko OR text:Vyhadanenko OR text__reviews:Vyhadanenko) AND mediatype:texts\", \"qin\": \"(&quot;Vyhadanenko&quot;) AND mediatype:texts\", \"fields\": \"identifier,title,date\", \"wt\": \"json\", \"rows\": 3, \"start\": 0}}, \"response\": {\"numFound\": 0, \"start\": 0, \"docs\": []}}"
+  }
+ ]
+}

@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from . import __version__
+from . import __version__, net
 
 BASE = 'https://gallica.bnf.fr'
 MAX_BYTES = 2 * 1024 * 1024
@@ -40,7 +40,7 @@ def _xml(path, params):
         time.sleep(max(0, 1 - (now - _LAST)))
         _LAST = time.monotonic()
         req = urllib.request.Request(url, headers={'User-Agent': f'poshuk/{__version__} (+https://github.com/OlexaStudio/Poshuk)', 'Accept': 'application/xml'})
-        with urllib.request.urlopen(req, timeout=25) as response:
+        with urllib.request.urlopen(req, timeout=25, context=net.context()) as response:
             raw = response.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:
             raise ValueError('Gallica response too large; narrow the query')
@@ -77,7 +77,7 @@ def _error_call(fn, **kw):
         return fn(**kw)
     except urllib.error.HTTPError as error:
         return {'source': 'gallica', 'error': f'Gallica HTTP {error.code}; the search is incomplete. Open Gallica in your browser.',
-                'error_kind': 'http', 'http_status': error.code, 'retry_after': error.headers.get('Retry-After') if error.headers else None}
+                'error_kind': 'http', 'http_status': error.code, 'state': net.http_state(error), 'retry_after': error.headers.get('Retry-After') if error.headers else None}
     except (urllib.error.URLError, TimeoutError, OSError) as error:
         return {'source': 'gallica', 'error': str(error), 'error_kind': 'network'}
     except (ValueError, ET.ParseError) as error:

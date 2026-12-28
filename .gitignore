@@ -5,3 +5,4 @@ dist/
 *.egg-info/
 .venv/
 dist-mcpb/
+.poshuk-local.json

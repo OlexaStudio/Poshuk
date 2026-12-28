@@ -124,7 +124,7 @@
     },
     {
       "name": "check_match",
-      "description": "Is the person in a found record ours? Compares fact by fact (with name variants and Julian/rounded-age tolerance) and gives a verdict: confirmed (2+ independent facts beyond the name, one of them strong), probable, insufficient, conflict or different_person."
+      "description": "Is the person in a found record ours? Compares fact by fact (with name variants and Julian/rounded-age tolerance) and gives a level: confirmed (the scan was read, 2+ independent facts beyond the name, one of them strong, nothing differs), probable, version (only the name agrees, or contradiction is true), disproved or different_person."
     },
     {
       "name": "parent_hypothesis",

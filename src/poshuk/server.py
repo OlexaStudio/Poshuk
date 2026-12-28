@@ -32,8 +32,9 @@ INSTRUCTIONS = """You help people research their family history. Work like a car
    log source_id, lead_id and outcome for each: checked, unavailable, or not_relevant. A 403/503 or login barrier
    is unavailable, never 'nothing found'. Say what is still unchecked; honour source_checklist pagination/counts.
 5. A name is not a person: before linking a found record, run check_match — two independent facts beyond the name.
-   One of them must be strong: mother, spouse, children, exact place or exact date. A father's name with a year is only
-   'probable'. Look at to_check: another wife or another day needs a document that explains it. If the person used
+   One of them must be strong: mother, spouse, children, the village of birth or an exact date. A father's name with a
+   year is only 'probable', and so is everything without a scan that was read (scan_read) or from somebody's tree.
+   One person is one fact: the mother's given name and maiden name are a single match. Look at to_check: another wife or another day needs a document that explains it. If the person used
    another surname (Silberg / Зільберг), pass it in surname_variants.
    A patronymic gives the father's name, not the father: weigh candidates with parent_hypothesis and keep the result
    as a lead or 'probably' until a record names him.
@@ -74,13 +75,13 @@ INSTRUCTIONS = """You help people research their family history. Work like a car
 13. Every source has a mode. Query a site yourself only when it is "api" (search_online). For "ask", "link" and "manual"
     give the user the link, say what to look for and wait for what they find; never drive a browser, a script or a login
     through a "manual" site, even in the user's own account. For "request" draft a letter.
-Answer in the user's language; tools take lang="ru" for Russian texts."""
+Answer in the user's language; tools take lang="uk" for Ukrainian and lang="ru" for Russian texts."""
 
 server = MCPServer("poshuk", title="Genealogy research toolkit", instructions=INSTRUCTIONS, version=__version__,
                    website_url="https://github.com/OlexaStudio/Poshuk")
 ALLOW_FILES = True   # off in HTTP mode
 RO = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
-Lang = Literal["en", "ru"]
+Lang = Literal["en", "ru", "uk"]
 
 
 def _source_brief(s, lang):
@@ -237,11 +238,13 @@ def search_online(
     query: Annotated[str, Field(description="Free text instead of the name fields (e.g. a phrase for the full-text search)")] = "",
     start: Annotated[int, Field(ge=1, description="Gallica only: one-based record offset; other providers require 1")] = 1,
     limit: Annotated[int, Field(ge=1, le=50)] = 15,
+    lang: Lang = "en",
 ) -> dict[str, Any]:
     """Search an open database live and get the matching records back (title, date, place, link, snippet).
+    state says what the database did: only "answered" with no results is a negative search; do not repeat a refused query.
     Sends the query to that one site only. Run it for each name form from name_variants; for FamilySearch, Geneteka,
     Find a Grave and other sites without an open API use search_links."""
-    return online.search(source, surname=surname, given=given, year_from=year_from, year_to=year_to, place=place, query=query, start=start, limit=limit)
+    return online.search(source, lang, surname=surname, given=given, year_from=year_from, year_to=year_to, place=place, query=query, start=start, limit=limit)
 
 
 @server.tool(annotations=NET)
@@ -475,14 +478,19 @@ def kinship_tool(
 
 @server.tool(annotations=RO)
 def check_match(
-    known: Annotated[dict[str, Any], Field(description="What we know about our person: given, surname, surname_variants (list of other surnames used), patronymic, father_given, mother_given, mother_surname, spouse_given, spouse_surname, birth_year (a full date if known: 15.08.1870), birth_place, residence, death_year, children (list), occupation")],
-    found: Annotated[dict[str, Any], Field(description="The same fields from the found record")],
-    year_tolerance: int = 3,
+    known: Annotated[dict[str, Any], Field(description="What we know about our person: given, surname, surname_variants (list of other surnames used), patronymic, father_given, mother_given, mother_surname, spouse_given, spouse_surname, birth_year (a full date if known: 15.08.1870), birth_place, residence, death_year, children (list, with years of birth if known: «Олена 1918»), occupation")],
+    found: Annotated[dict[str, Any], Field(description="The same fields from the found record, and record_year")],
+    year_tolerance: int = evidence.YEAR_TOLERANCE,
     lang: Lang = "en",
+    year_limit: Annotated[int, Field(description="Years further apart than this contradict each other")] = evidence.YEAR_LIMIT,
+    scan_read: Annotated[bool, Field(description="True only if the image of the record itself was read; an index line is not a scan")] = False,
+    source_kind: Annotated[Literal["document", "index", "tree"], Field(description="tree: somebody's family tree, WikiTree included — never more than probable")] = "document",
+    rejected: Annotated[str, Field(description="The user's own reason for turning the record down; never fill it in yourself")] = "",
 ) -> dict[str, Any]:
     """Is the person in a found record ours? Compares fact by fact (with name variants and Julian/rounded-age tolerance)
-    and gives a verdict: confirmed (2+ independent facts beyond the name, one of them strong), probable, insufficient, conflict or different_person."""
-    return evidence.check_match(known, found, year_tolerance, lang)
+    and gives a level: confirmed (the scan was read, 2+ independent facts beyond the name, one of them strong, nothing differs),
+    probable, version (only the name agrees, or contradiction is true), disproved or different_person."""
+    return evidence.check_match(known, found, year_tolerance, lang, year_limit, scan_read, source_kind, rejected)
 
 
 @server.tool(annotations=RO)

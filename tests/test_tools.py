@@ -132,10 +132,10 @@ class Evidence(unittest.TestCase):
     def test_verdicts(self):
         k = {"given": "Иван", "surname": "Колодин", "father_given": "Пётр", "birth_year": 1885, "spouse_given": "Анна"}
         f = {"given": "Іоаннъ", "surname": "Колодинъ", "father_given": "Петр", "birth_year": "ABT 1887", "spouse_given": "Ганна"}
-        self.assertEqual(evidence.check_match(k, f)["verdict"], "confirmed")
-        self.assertEqual(evidence.check_match({"given": "Ivan", "surname": "Kolodin"}, {"given": "Иван", "surname": "Колодин"})["verdict"], "insufficient")
+        self.assertEqual(evidence.check_match(k, f, scan_read=True)["verdict"], "confirmed")
+        self.assertEqual(evidence.check_match({"given": "Ivan", "surname": "Kolodin"}, {"given": "Иван", "surname": "Колодин"})["verdict"], "version")
         self.assertEqual(evidence.check_match({"surname": "Kolodin", "birth_year": 1885}, {"surname": "Колодина", "birth_year": 1886})["verdict"], "probable")
-        self.assertEqual(evidence.check_match({"surname": "Kolodin", "father_given": "Peter"}, {"surname": "Колодин", "father_given": "Николай"})["verdict"], "conflict")
+        self.assertEqual(evidence.check_match({"surname": "Kolodin", "father_given": "Peter"}, {"surname": "Колодин", "father_given": "Николай"})["contradiction"], True)
         self.assertEqual(evidence.check_match({"surname": "Kolodin"}, {"surname": "Smirnov"})["verdict"], "different_person")
 
 

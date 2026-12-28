@@ -8,17 +8,20 @@ class EvidenceSafety(unittest.TestCase):
     def test_different_given_name_is_not_confirmed(self):
         a = dict(given='Иван', surname='Петров', birth_year=1880, birth_place='Тула')
         b = dict(a, given='Алексей')
-        self.assertEqual(evidence.check_match(a, b)['verdict'], 'conflict')
+        r = evidence.check_match(a, b, scan_read=True)
+        self.assertEqual((r['verdict'], r['contradiction']), ('version', True))
 
     def test_different_villages_are_not_same_place(self):
         a = dict(given='Иван', surname='Петров', birth_year=1880, birth_place='Сынково Тульская губерния')
         b = dict(a, birth_place='Черняевка Тульская губерния')
-        self.assertEqual(evidence.check_match(a, b)['verdict'], 'conflict')
+        r = evidence.check_match(a, b, scan_read=True)
+        self.assertEqual((r['verdict'], r['contradiction']), ('version', True))
 
     def test_same_named_village_in_different_provinces(self):
         a = dict(given='Иван', surname='Петров', birth_year=1880, birth_place='Сынково Тульская губерния')
         b = dict(a, birth_place='Сынково Московская губерния')
-        self.assertEqual(evidence.check_match(a, b)['verdict'], 'conflict')
+        r = evidence.check_match(a, b, scan_read=True)
+        self.assertEqual((r['verdict'], r['contradiction']), ('version', True))
 
     def test_one_place_is_only_one_fact(self):
         a = dict(given='Иван', surname='Петров', birth_place='Тула', residence='Тула')
@@ -27,13 +30,13 @@ class EvidenceSafety(unittest.TestCase):
         self.assertEqual(len(r['independent_matches']), 1)
 
     def test_distinct_birth_and_residence_are_two_facts(self):
-        a = dict(given='Иван', surname='Петров', birth_place='Тула', residence='Москва')
-        self.assertEqual(evidence.check_match(a, a)['verdict'], 'confirmed')
+        a = dict(given='Иван', surname='Петров', birth_place='Сынково', residence='Москва')
+        self.assertEqual(evidence.check_match(a, a, scan_read=True)['verdict'], 'confirmed')
 
     def test_village_without_province_and_given_equivalent(self):
         a = dict(given='Иван', surname='Петров', birth_year=1880, birth_place='село Сынково, Тульская губерния')
         b = dict(a, given='Іоаннъ', birth_place='Сынково')
-        self.assertEqual(evidence.check_match(a, b)['verdict'], 'confirmed')
+        self.assertEqual(evidence.check_match(a, b, scan_read=True)['verdict'], 'confirmed')
 
 
 class ResearchWorkflow(unittest.TestCase):

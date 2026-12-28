@@ -2,6 +2,14 @@
 
 Versions up to 0.8.2 are the history of [genealogy-mcp](https://github.com/igormel81/genealogy-mcp) by Igor Melnikov, from which Poshuk was made.
 
+## Unreleased
+
+- `check_match` gives the levels of trust: confirmed, probable, version, disproved, and `different_person` when the surname does not match. It replaces `insufficient` and `conflict`: both are now `version`, the second with `contradiction: true`. "Confirmed" also needs `scan_read`; a record from somebody's tree (`source_kind="tree"`) is never more than "probable". `missing` says what is still lacking. Texts in Ukrainian with `lang="uk"`.
+- One person is one fact: the mother's given name and maiden name are a single match, the same for the spouse. A patronymic is compared with the father's name. Children are strong when two agree, or one with the year of birth. Initials neither prove nor contradict unless the letter differs.
+- Places: a village is a strong fact, a provincial capital a weak one, a country, province or uezd alone does not count. Years 4–7 apart need an explanation, further apart they contradict (`year_limit`).
+- `search_online` returns the `state` of the database: answered, too_many_requests, captcha, login or unavailable. A refused query (429) is not repeated. WikiTree answers again (it asks for an `appId`). Python from python.org on a Mac finds the root certificates.
+- Recorded answers of the six databases to an invented surname, a private control set outside the repository and a check for real surnames before every commit (`tools/check_private.py`).
+
 ## 0.9.0 — the first version of Poshuk
 
 - `check_match`: "confirmed" needs a strong fact (mother, spouse, children, exact place or exact date). A father's name with a year of birth is only "probable". Full dates are compared day by day, Julian and Gregorian. Another spouse or another day goes to `to_check`. `surname_variants` takes other surnames of the same person.

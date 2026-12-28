@@ -4,8 +4,8 @@ import unittest
 from poshuk import audit, evidence, names, online, sources
 
 
-def verdict(a, b):
-    return evidence.check_match(a, b)["verdict"]
+def verdict(a, b, **kw):
+    return evidence.check_match(a, b, scan_read=True, **kw)["verdict"]
 
 
 class Matching(unittest.TestCase):
@@ -19,7 +19,7 @@ class Matching(unittest.TestCase):
         self.assertEqual((r["verdict"], r["to_check"]), ("probable", ["birth_year"]))
 
     def test_julian_and_gregorian_day_are_one_day(self):
-        r = evidence.check_match(self.A, dict(self.A, birth_year="27 AUG 1870"))
+        r = evidence.check_match(self.A, dict(self.A, birth_year="27 AUG 1870"), scan_read=True)
         self.assertEqual(r["verdict"], "confirmed")
         self.assertEqual(r["strong_matches"], ["birth_date"])
 
@@ -40,7 +40,7 @@ class Matching(unittest.TestCase):
 
     def test_surname_variants_from_the_caller(self):
         self.assertEqual(verdict({"surname": "Зальберг"}, {"surname": "Silberg"}), "different_person")
-        self.assertEqual(verdict({"surname": "Зальберг", "surname_variants": ["Silberg"]}, {"surname": "Silberg"}), "insufficient")
+        self.assertEqual(verdict({"surname": "Зальберг", "surname_variants": ["Silberg"]}, {"surname": "Silberg"}), "version")
 
 
 class Ukrainian(unittest.TestCase):

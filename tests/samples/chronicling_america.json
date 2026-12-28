@@ -1,0 +1,13 @@
+{
+ "surname": "Vyhadanenko",
+ "state": "captcha",
+ "count": null,
+ "exchanges": [
+  {
+   "status": 403,
+   "headers": {
+    "cf-mitigated": "challenge"
+   }
+  }
+ ]
+}
