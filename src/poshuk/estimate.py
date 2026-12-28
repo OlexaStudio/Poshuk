@@ -7,6 +7,8 @@ parents are 18–45; a first marriage at about 22 (16–35). Ages in records dri
 """
 import re
 
+from .lang import idx, pick
+
 SPAN = {   # relative → (low, centre, high) offsets from the relative's year to the person's birth
     "eldest_child": (-45, -27, -18),
     "spouse": (-8, 0, 8),
@@ -15,14 +17,14 @@ SPAN = {   # relative → (low, centre, high) offsets from the relative's year t
     "mother": (18, 27, 45),
     "first_marriage": (-35, -22, -16),
 }
-LABEL = {
-    "eldest_child": ("the eldest child (born {y}, −27)", "году рождения старшего ребёнка ({y} − 27)"),
-    "spouse": ("the spouse (born {y}, ±8)", "году рождения супруга(и) ({y} ± 8)"),
-    "sibling": ("a sibling (born {y}, ±8)", "году рождения брата или сестры ({y} ± 8)"),
-    "father": ("the father (born {y}, +18…+45)", "году рождения отца ({y} + 18…45)"),
-    "mother": ("the mother (born {y}, +18…+45)", "году рождения матери ({y} + 18…45)"),
-    "first_marriage": ("the first marriage ({y}, at about 22)", "году первого брака ({y}, около 22 лет)"),
-    "age": ("age {a} in {y}{src}", "возрасту в записи {y} г. ({a}{src})"),
+LABEL = {   # what the estimate rests on → (en, ru, uk)
+    "eldest_child": ("the eldest child (born {y}, −27)", "году рождения старшего ребёнка ({y} − 27)", "роком народження старшої дитини ({y} − 27)"),
+    "spouse": ("the spouse (born {y}, ±8)", "году рождения супруга(и) ({y} ± 8)", "роком народження чоловіка чи дружини ({y} ± 8)"),
+    "sibling": ("a sibling (born {y}, ±8)", "году рождения брата или сестры ({y} ± 8)", "роком народження брата чи сестри ({y} ± 8)"),
+    "father": ("the father (born {y}, +18…+45)", "году рождения отца ({y} + 18…45)", "роком народження батька ({y} + 18…45)"),
+    "mother": ("the mother (born {y}, +18…+45)", "году рождения матери ({y} + 18…45)", "роком народження матері ({y} + 18…45)"),
+    "first_marriage": ("the first marriage ({y}, at about 22)", "году первого брака ({y}, около 22 лет)", "роком першого шлюбу ({y}, близько 22 років)"),
+    "age": ("age {a} in {y}{src}", "возрасту в записи {y} г. ({a}{src})", "віком у записі {y} р. ({a}{src})"),
 }
 
 
@@ -38,7 +40,6 @@ def _age_range(age, year):
 
 def check_ages(ages, lang="en"):
     """[{age, date, source}] → the birth year each implies and the pairs that cannot be one person."""
-    ru = lang == "ru"
     rows = []
     for x in ages or []:
         y = _year(x.get("date") or x.get("year"))
@@ -53,28 +54,36 @@ def check_ages(ages, lang="en"):
             if d <= 5:
                 continue
             level = "two_people_likely" if d > 10 else "doubtful"
-            what = (f"{a['age']} in {a['year']} → about {a['birth']}; {b['age']} in {b['year']} → about {b['birth']}: {d} years apart"
-                    if not ru else
-                    f"{a['age']} лет в {a['year']} г. → около {a['birth']}; {b['age']} лет в {b['year']} г. → около {b['birth']}: разница {d} лет")
-            why = ((("Too far apart for age drift: most likely two people with the same name (a namesake, a cousin, a father and "
-                     "son). Do not merge them: compare parents, spouse and household in each record (check_match).")
-                    if level == "two_people_likely" else
-                    "More than the usual drift of 2–5 years: check the reading of the age and the other facts before treating "
-                    "them as one person.")
-                   if not ru else
-                   (("Слишком далеко для «плавающего» возраста: скорее всего, это два разных человека с одним именем "
-                     "(однофамилец, двоюродный брат, отец и сын). Не объединяйте: сравните родителей, супруга и двор в каждой "
-                     "записи (check_match).")
-                    if level == "two_people_likely" else
-                    "Больше обычного расхождения в 2–5 лет: перепроверьте прочтение возраста и другие факты, прежде чем "
-                    "считать это одним человеком."))
+            what = pick(
+                lang,
+                f"{a['age']} in {a['year']} → about {a['birth']}; {b['age']} in {b['year']} → about {b['birth']}: {d} years apart",
+                f"{a['age']} лет в {a['year']} г. → около {a['birth']}; {b['age']} лет в {b['year']} г. → около {b['birth']}: разница {d} лет",
+                f"вік {a['age']} у {a['year']} р. → близько {a['birth']}; вік {b['age']} у {b['year']} р. → близько {b['birth']}: "
+                f"різниця в роках — {d}")
+            why = pick(
+                lang,
+                "Too far apart for age drift: most likely two people with the same name (a namesake, a cousin, a father and "
+                "son). Do not merge them: compare parents, spouse and household in each record (check_match).",
+                "Слишком далеко для «плавающего» возраста: скорее всего, это два разных человека с одним именем "
+                "(однофамилец, двоюродный брат, отец и сын). Не объединяйте: сравните родителей, супруга и двор в каждой "
+                "записи (check_match).",
+                "Задалеко для «плаваючого» віку: найімовірніше, це двоє різних людей з одним ім'ям "
+                "(однофамілець, двоюрідний брат, батько і син). Не об'єднуйте: порівняйте батьків, подружжя та двір у кожному "
+                "записі (check_match).",
+            ) if level == "two_people_likely" else pick(
+                lang,
+                "More than the usual drift of 2–5 years: check the reading of the age and the other facts before treating "
+                "them as one person.",
+                "Больше обычного расхождения в 2–5 лет: перепроверьте прочтение возраста и другие факты, прежде чем "
+                "считать это одним человеком.",
+                "Більше за звичайну розбіжність у 2–5 років: перевірте прочитання віку та інші факти, перш ніж "
+                "вважати це однією людиною.")
             flags.append({"level": level, "records": [a, b], "difference": d, "what": what, "why": why})
     return rows, flags
 
 
 def estimate(sex="U", eldest_child=None, spouse=None, siblings=None, father=None, mother=None, first_marriage=None,
              ages=None, lang="en"):
-    ru = lang == "ru"
     sex = str(sex or "U").upper()[:1].replace("М", "M").replace("Ж", "F")
     basis = []   # (kind, low, centre, high, label)
 
@@ -85,7 +94,7 @@ def estimate(sex="U", eldest_child=None, spouse=None, siblings=None, father=None
         lo, c, hi = SPAN[kind]
         if kind == "spouse":   # husbands were usually a few years older
             c = 3 if sex == "F" else -3 if sex == "M" else 0
-        basis.append((kind, y + lo, y + c, y + hi, LABEL[kind][1 if ru else 0].format(y=y)))
+        basis.append((kind, y + lo, y + c, y + hi, LABEL[kind][idx(lang)].format(y=y)))
 
     add("eldest_child", eldest_child)
     add("spouse", spouse)
@@ -97,7 +106,7 @@ def estimate(sex="U", eldest_child=None, spouse=None, siblings=None, father=None
     rows, flags = check_ages(ages, lang)
     for r in rows:
         src = f", {r['source']}" if r["source"] else ""
-        basis.append(("age", r["range"][0], r["birth"], r["range"][1], LABEL["age"][1 if ru else 0].format(a=r["age"], y=r["year"], src=src)))
+        basis.append(("age", r["range"][0], r["birth"], r["range"][1], LABEL["age"][idx(lang)].format(a=r["age"], y=r["year"], src=src)))
     if not basis:
         raise ValueError("give at least one relative's birth year, a first marriage year or an age in a record")
 
@@ -106,9 +115,11 @@ def estimate(sex="U", eldest_child=None, spouse=None, siblings=None, father=None
     if lo > hi:   # the relatives do not agree: keep the most direct evidence
         order = ["age", "father", "mother", "sibling", "eldest_child", "spouse", "first_marriage"]
         best = sorted(basis, key=lambda b: order.index(b[0]))[0]
-        conflict = (("These dates do not fit one person: " if not ru else "Эти даты не сходятся на одном человеке: ")
+        conflict = (pick(lang, "These dates do not fit one person: ", "Эти даты не сходятся на одном человеке: ",
+                         "Ці дати не сходяться на одній людині: ")
                     + "; ".join(f"{b[4]} → {b[1]}–{b[3]}" for b in basis)
-                    + (". The estimate keeps only the most direct one." if not ru else ". В оценке оставлена только самая прямая."))
+                    + pick(lang, ". The estimate keeps only the most direct one.", ". В оценке оставлена только самая прямая.",
+                           ". В оцінці залишено тільки найпряміше свідчення."))
         lo, hi = best[1], best[3]
         basis_used = [best]
     else:
@@ -118,18 +129,20 @@ def estimate(sex="U", eldest_child=None, spouse=None, siblings=None, father=None
     centre = centres[len(centres) // 2]
     gedcom = f"BET {lo} AND {hi}" if hi - lo <= 15 else f"ABT {centre}"
     words = ("; ".join(b[4] for b in basis))
-    if ru:
-        when = f"между {lo} и {hi} гг." if gedcom.startswith("BET") else f"около {centre} г. (возможно {lo}–{hi})"
-        explanation = f"Оценка по {words}: {when}"
+    if gedcom.startswith("BET"):
+        when = pick(lang, f"between {lo} and {hi}.", f"между {lo} и {hi} гг.", f"між {lo} і {hi} рр.")
     else:
-        when = f"between {lo} and {hi}" if gedcom.startswith("BET") else f"about {centre} (possibly {lo}–{hi})"
-        explanation = f"Estimated from {words}: {when}."
+        when = pick(lang, f"about {centre} (possibly {lo}–{hi}).", f"около {centre} г. (возможно {lo}–{hi})", f"близько {centre} р. (можливо {lo}–{hi})")
+    explanation = pick(lang, f"Estimated from {words}: {when}", f"Оценка по {words}: {when}", f"Оцінка за {words}: {when}")
     out = {"gedcom": gedcom, "range": [lo, hi], "most_likely": centre, "explanation": explanation,
            "basis": [{"from": b[0], "range": [b[1], b[3]], "centre": b[2], "used": b in basis} for b in basis_all],
-           "note": ("An estimate, not a fact: save it as the person's birth date only with this explanation, and replace it "
-                    "when a record of birth or baptism is found." if not ru else
+           "note": pick(
+                    lang, "An estimate, not a fact: save it as the person's birth date only with this explanation, and replace it "
+                    "when a record of birth or baptism is found.",
                     "Это оценка, а не факт: записывайте её как дату рождения только с этим пояснением и заменяйте, когда "
-                    "найдётся запись о рождении или крещении.")}
+                    "найдётся запись о рождении или крещении.",
+                    "Це оцінка, а не факт: записуйте її як дату народження лише з цим поясненням і замініть, коли "
+                    "знайдеться запис про народження або хрещення.")}
     if conflict:
         out["conflict"] = conflict
     if flags:

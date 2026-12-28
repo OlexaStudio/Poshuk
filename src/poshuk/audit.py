@@ -11,32 +11,82 @@ from pathlib import Path
 from . import names
 from .dates import _jdn_greg, normalize_date
 from .evidence import _exact
+from .lang import idx
 
 CODES = ("death_before_birth", "born_after_mother_death", "born_after_father_death", "born_after_divorce", "siblings_too_close", "parent_young", "parent_old", "married_young",
          "long_life", "possible_duplicate", "bad_date", "unconnected", "no_documents", "event_no_source", "no_dates",
          "family_no_source", "no_sex")
-TEXT = {   # code → (English, Russian)
-    "death_before_birth": ("{name}: death ({other}) before birth", "{name}: смерть ({other}) раньше рождения"),
-    "born_after_mother_death": ("{name} was born after the death of the mother, {other}", "{name} родился(ась) после смерти матери — {other}"),
-    "born_after_father_death": ("{name} was born more than a year after the death of the father, {other}", "{name} родился(ась) больше чем через год после смерти отца — {other}"),
-    "born_after_divorce": ("{name} was born after the divorce of {other} — the mother or the father may be someone else",
-                           "{name} родился(ась) после развода: {other} — возможно, мать или отец другие"),
-    "siblings_too_close": ("{name} and {other} were born {age} days apart — they cannot both be children of one mother",
-                           "{name} и {other}: между рождениями {age} дн. — оба не могут быть детьми одной матери"),
-    "parent_young": ("{other} was {age} at the birth of {name}", "{other} — {age} лет при рождении ребёнка: {name}"),
-    "parent_old": ("{other} was {age} at the birth of {name}", "{other} — {age} лет при рождении ребёнка: {name}"),
-    "married_young": ("{name} married at {age}", "{name}: брак в {age} лет"),
-    "long_life": ("{name} lived {age} years — check the dates", "{name}: прожил(а) {age} лет — проверьте даты"),
-    "possible_duplicate": ("{name} and {other} may be the same person", "{name} и {other} — возможно, один человек"),
-    "bad_date": ("{name}: unreadable date «{other}»", "{name}: непонятная дата «{other}»"),
-    "unconnected": ("{name} is not connected to the main tree", "{name} не связан(а) с основным древом"),
-    "no_documents": ("{name}: not a single source", "{name}: нет ни одного источника"),
-    "event_no_source": ("{name}: {event} date without a source", "{name}: дата события «{event}» без источника"),
-    "no_dates": ("{name}: no dates of birth or death", "{name}: нет дат рождения и смерти"),
-    "family_no_source": ("{name}: the family has no source", "{name}: у семьи нет источника"),
-    "no_sex": ("{name}: sex not set", "{name}: не указан пол"),
+TEXT = {   # code → (en, ru, uk)
+    "death_before_birth": (
+        "{name}: death ({other}) before birth",
+        "{name}: смерть ({other}) раньше рождения",
+        "{name}: смерть ({other}) раніше за народження"),
+    "born_after_mother_death": (
+        "{name} was born after the death of the mother, {other}",
+        "{name} родился(ась) после смерти матери — {other}",
+        "{name}: народження після смерті матері — {other}"),
+    "born_after_father_death": (
+        "{name} was born more than a year after the death of the father, {other}",
+        "{name} родился(ась) больше чем через год после смерти отца — {other}",
+        "{name}: народження більш ніж через рік після смерті батька — {other}"),
+    "born_after_divorce": (
+        "{name} was born after the divorce of {other} — the mother or the father may be someone else",
+        "{name} родился(ась) после развода: {other} — возможно, мать или отец другие",
+        "{name}: народження після розлучення: {other} — можливо, мати або батько інші"),
+    "siblings_too_close": (
+        "{name} and {other} were born {age} days apart — they cannot both be children of one mother",
+        "{name} и {other}: между рождениями {age} дн. — оба не могут быть детьми одной матери",
+        "{name} і {other}: між народженнями {age} дн. — обоє не можуть бути дітьми однієї матері"),
+    "parent_young": (
+        "{other} was {age} at the birth of {name}",
+        "{other} — {age} лет при рождении ребёнка: {name}",
+        "{other}: вік при народженні дитини ({name}) — {age}"),
+    "parent_old": (
+        "{other} was {age} at the birth of {name}",
+        "{other} — {age} лет при рождении ребёнка: {name}",
+        "{other}: вік при народженні дитини ({name}) — {age}"),
+    "married_young": (
+        "{name} married at {age}",
+        "{name}: брак в {age} лет",
+        "{name}: вік при шлюбі — {age}"),
+    "long_life": (
+        "{name} lived {age} years — check the dates",
+        "{name}: прожил(а) {age} лет — проверьте даты",
+        "{name}: тривалість життя (років) — {age}; перевірте дати"),
+    "possible_duplicate": (
+        "{name} and {other} may be the same person",
+        "{name} и {other} — возможно, один человек",
+        "{name} і {other} — можливо, одна людина"),
+    "bad_date": (
+        "{name}: unreadable date «{other}»",
+        "{name}: непонятная дата «{other}»",
+        "{name}: незрозуміла дата «{other}»"),
+    "unconnected": (
+        "{name} is not connected to the main tree",
+        "{name} не связан(а) с основным древом",
+        "{name}: немає зв'язку з основним деревом"),
+    "no_documents": (
+        "{name}: not a single source",
+        "{name}: нет ни одного источника",
+        "{name}: немає жодного джерела"),
+    "event_no_source": (
+        "{name}: {event} date without a source",
+        "{name}: дата события «{event}» без источника",
+        "{name}: дата події «{event}» без джерела"),
+    "no_dates": (
+        "{name}: no dates of birth or death",
+        "{name}: нет дат рождения и смерти",
+        "{name}: немає дат народження і смерті"),
+    "family_no_source": (
+        "{name}: the family has no source",
+        "{name}: у семьи нет источника",
+        "{name}: у родини немає джерела"),
+    "no_sex": (
+        "{name}: sex not set",
+        "{name}: не указан пол",
+        "{name}: не вказано стать"),
 }
-EVENTS = {"birth": ("birth", "рождение"), "death": ("death", "смерть"), "marriage": ("marriage", "брак")}
+EVENTS = {"birth": ("birth", "рождение", "народження"), "death": ("death", "смерть", "смерть"), "marriage": ("marriage", "брак", "шлюб")}
 SRC = re.compile(r"\bS\d+\b")
 
 
@@ -317,11 +367,10 @@ def audit(data):
 
 
 def text(h, lang="en"):
-    en, ru = TEXT[h["code"]]
     params = dict(h["params"])
     if "event" in params:
-        params["event"] = EVENTS[params["event"]][1 if lang == "ru" else 0]
-    return (ru if lang == "ru" else en).format(**params)
+        params["event"] = EVENTS[params["event"]][idx(lang)]
+    return TEXT[h["code"]][idx(lang)].format(**params)
 
 
 def report(path_or_text, lang="en", limit=200, codes=None, allow_paths=True):

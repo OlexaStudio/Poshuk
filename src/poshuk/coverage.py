@@ -15,16 +15,21 @@ import re
 
 from . import gedfile
 from . import project as proj
+from .lang import pick
 
-PARTS = {   # part → (en, ru)
-    "births": ("births / baptisms", "родившиеся"), "marriages": ("marriages", "бракосочетавшиеся"),
-    "deaths": ("deaths / burials", "умершие"), "confession": ("confession list", "исповедная ведомость"),
-    "revision": ("revision list", "ревизская сказка"), "census": ("census", "перепись"), "other": ("other", "другое"),
+PARTS = {   # part → (en, ru, uk)
+    "births": ("births / baptisms", "родившиеся", "народжені"), "marriages": ("marriages", "бракосочетавшиеся", "шлюби"),
+    "deaths": ("deaths / burials", "умершие", "померлі"), "confession": ("confession list", "исповедная ведомость", "сповідна відомість"),
+    "revision": ("revision list", "ревизская сказка", "ревізька казка"), "census": ("census", "перепись", "перепис"),
+    "other": ("other", "другое", "інше"),
 }
 PART_ALIASES = {"birth": "births", "baptisms": "births", "baptism": "births", "рождения": "births", "родившиеся": "births",
                 "крещения": "births", "marriage": "marriages", "браки": "marriages", "бракосочетавшиеся": "marriages",
                 "death": "deaths", "burials": "deaths", "смерти": "deaths", "умершие": "deaths", "погребения": "deaths",
-                "исповедные": "confession", "исповедь": "confession", "ревизия": "revision", "ревизские": "revision"}
+                "исповедные": "confession", "исповедь": "confession", "ревизия": "revision", "ревизские": "revision",
+                "народження": "births", "народжені": "births", "хрещення": "births", "шлюби": "marriages", "шлюб": "marriages",
+                "смерті": "deaths", "померлі": "deaths", "поховання": "deaths", "сповідні": "confession", "сповідь": "confession",
+                "ревізія": "revision", "ревізькі": "revision", "перепис": "census"}
 STATUSES = ("complete", "partial", "not_found")
 REGISTER_PARTS = ("births", "marriages", "deaths")
 
@@ -118,7 +123,7 @@ def _same(a, b):
             and str(a.get("film", "")).strip() == str(b.get("film", "")).strip())
 
 
-def mark(name, entries, dry_run=False):
+def mark(name, entries, dry_run=False, lang="en"):
     """Adds or replaces entries (one per parish, year, part and film). Returns what changed."""
     new = [_clean(e) for e in (entries if isinstance(entries, list) else [entries])]
     if gedfile.is_ged(name) or not proj.is_site(name):
@@ -140,8 +145,14 @@ def mark(name, entries, dry_run=False):
             changed.append({"entry": e, "previous": None})
     out = {"saved": changed, "file": str(where(name)), "dry_run": dry_run}
     if proj.is_site(name):
-        out["note"] = ("Kept next to the site, not in family_tree.json: gene apply does not take coverage yet. "
-                       "It is read together with the site's own coverage section.")
+        out["note"] = pick(
+            lang,
+            "Kept next to the site, not in family_tree.json: gene apply does not take coverage yet. "
+            "It is read together with the site's own coverage section.",
+            "Хранится рядом с сайтом, а не в family_tree.json: gene apply пока не принимает отметки о прочитанном. "
+            "Читается вместе с разделом coverage самого сайта.",
+            "Зберігається поруч із сайтом, а не у family_tree.json: gene apply поки не приймає позначок про прочитане. "
+            "Читається разом із розділом coverage самого сайту.")
     if dry_run:
         return out
     if gedfile.is_ged(name):
@@ -193,14 +204,14 @@ def _of_place(entries, place):
 
 def unread(name, places, year_from=None, year_to=None, parts=None, lang="en", entries=None):
     """For each place (a parish or a village): which years of which parts are read, partly read, not found or unread."""
-    ru = lang == "ru"
     entries = load(name) if entries is None else entries
     places = [p for p in (places if isinstance(places, list) else re.split(r"[,;]", places or "")) if str(p).strip()]
     want = [part(p) for p in (parts or REGISTER_PARTS)]
     if not places:
         places = list(dict.fromkeys(e["parish"] for e in entries if e.get("parish")))
         if not places:
-            return {"places": [], "note": "Nothing is recorded as read yet." if not ru else "Пока ничего не отмечено как прочитанное."}
+            return {"places": [], "note": pick(lang, "Nothing is recorded as read yet.", "Пока ничего не отмечено как прочитанное.",
+                                             "Поки що нічого не позначено як прочитане.")}
     out = []
     for place in places:
         mine = _of_place(entries, place)
@@ -224,15 +235,21 @@ def unread(name, places, year_from=None, year_to=None, parts=None, lang="en", en
                     todo.append(y)
             res["parts"][p] = {"read": _ranges(done), "partial": partial, "not_found": missing, "unread": _ranges(todo)}
         if not mine:
-            res["note"] = ("Nothing read yet for this place. If it is a village, find its parish first (where_are_records with "
-                           "village=…): the books are kept by the church, often in a neighbouring village."
-                           if not ru else "По этому месту ещё ничего не прочитано. Если это село — сначала найдите его приход "
-                           "(where_are_records с village=…): книги ведёт церковь, часто в соседнем селе.")
+            res["note"] = pick(
+                           lang, "Nothing read yet for this place. If it is a village, find its parish first (where_are_records with "
+                           "village=…): the books are kept by the church, often in a neighbouring village.",
+                           "По этому месту ещё ничего не прочитано. Если это село — сначала найдите его приход "
+                           "(where_are_records с village=…): книги ведёт церковь, часто в соседнем селе.",
+                           "За цим місцем ще нічого не прочитано. Якщо це село — спершу знайдіть його парафію "
+                           "(where_are_records з village=…): книги веде церква, часто в сусідньому селі.")
         out.append(res)
-    tip = ("Read the 'unread' years first and finish the 'partial' ones from where they stop; 'not_found' means the book was "
-           "not on that film — look for another copy (the second copy in the consistory fond, another film, the archive)."
-           if not ru else "Сначала читайте годы из «unread», «partial» дочитывайте с места остановки; «not_found» — книги на этой "
-           "плёнке нет: ищите другой экземпляр (второй экземпляр в фонде консистории, другую плёнку, архив).")
+    tip = pick(
+           lang, "Read the 'unread' years first and finish the 'partial' ones from where they stop; 'not_found' means the book was "
+           "not on that film — look for another copy (the second copy in the consistory fond, another film, the archive).",
+           "Сначала читайте годы из «unread», «partial» дочитывайте с места остановки; «not_found» — книги на этой "
+           "плёнке нет: ищите другой экземпляр (второй экземпляр в фонде консистории, другую плёнку, архив).",
+           "Спершу читайте роки з «unread», «partial» дочитуйте з місця зупинки; «not_found» — книги на цій "
+           "плівці немає: шукайте інший примірник (другий примірник у фонді консисторії, іншу плівку, архів).")
     return {"places": out, "tip": tip}
 
 
