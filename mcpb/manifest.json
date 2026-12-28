@@ -120,7 +120,7 @@
     },
     {
       "name": "kinship",
-      "description": "What B is to A, named in Russian, English and Romanian (троюродный брат / second cousin / văr de gradul 2, двоюродный дед / great-uncle), with the expected share of DNA."
+      "description": "What B is to A, named in Russian, English, Ukrainian and Romanian (троюродный брат / second cousin / троюрідний брат / văr de gradul 2), with the expected share of DNA."
     },
     {
       "name": "check_match",
@@ -136,7 +136,7 @@
     },
     {
       "name": "draft_archive_request",
-      "description": "A draft letter to a registry office or an archive (Russian ZAGS, state, military and FSB archives; any archive in English, Spanish or Portuguese), with what to attach."
+      "description": "A draft letter to a registry office or an archive (Ukrainian civil registry, state and SBU archives, in Ukrainian; Russian ZAGS, state, military and FSB archives; any archive in English, Spanish or Portuguese), with what to attach."
     },
     {
       "name": "record_guide",
