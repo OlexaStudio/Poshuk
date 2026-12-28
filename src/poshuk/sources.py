@@ -5,32 +5,35 @@ from functools import lru_cache
 from importlib import resources
 from urllib.parse import quote
 
-RECORD_KINDS = {
-    "forums": ("genealogy discussion forums", "генеалогические форумы"),
-    "scans": ("collections with document or printed page images", "коллекции со сканами документов и печатных страниц"),
-    "church": ("parish registers: baptisms, marriages, burials", "метрические книги: крещения, браки, погребения"),
-    "vital": ("civil registration: births, marriages, deaths", "гражданская регистрация: рождения, браки, смерти"),
-    "census": ("censuses and population lists", "переписи и списки населения"),
-    "revision": ("revision lists (tax censuses of the Russian Empire)", "ревизские сказки"),
-    "confession": ("confession lists (annual parish rolls)", "исповедные ведомости"),
-    "household": ("household books and cards", "похозяйственные книги и подворные карточки"),
-    "military": ("military records", "военные документы"),
-    "repression": ("victims of political repression", "жертвы политических репрессий"),
-    "deportation": ("deportations", "депортации"),
-    "holocaust": ("victims of the Holocaust", "жертвы Холокоста"),
-    "forced_labour": ("forced labour", "принудительный труд"),
-    "displaced": ("displaced persons", "перемещённые лица"),
-    "emigration": ("emigration and immigration, passenger lists", "эмиграция и иммиграция, списки пассажиров"),
-    "newspapers": ("newspapers", "газеты"),
-    "directories": ("directories, address calendars, memorial books", "справочники, адрес-календари, памятные книжки"),
-    "books": ("digitised books", "оцифрованные книги"),
-    "graves": ("graves and cemeteries", "захоронения и кладбища"),
-    "trees": ("family trees of other researchers", "чужие семейные деревья"),
-    "catalogs": ("archive catalogues and guides", "каталоги и путеводители архивов"),
-    "places": ("places: history, gazetteers", "места: история, справочники"),
-    "maps": ("old maps", "старые карты"),
-    "clergy": ("clergy", "духовенство"),
-    "nobility": ("nobility and officials", "дворянство и чиновники"),
+from .i18n import sources_uk
+from .lang import idx, pick
+
+RECORD_KINDS = {   # kind → (en, ru, uk)
+    "forums": ("genealogy discussion forums", "генеалогические форумы", "генеалогічні форуми"),
+    "scans": ("collections with document or printed page images", "коллекции со сканами документов и печатных страниц", "колекції зі сканами документів і друкованих сторінок"),
+    "church": ("parish registers: baptisms, marriages, burials", "метрические книги: крещения, браки, погребения", "метричні книги: хрещення, шлюби, поховання"),
+    "vital": ("civil registration: births, marriages, deaths", "гражданская регистрация: рождения, браки, смерти", "цивільна реєстрація: народження, шлюби, смерті"),
+    "census": ("censuses and population lists", "переписи и списки населения", "переписи та списки населення"),
+    "revision": ("revision lists (tax censuses of the Russian Empire)", "ревизские сказки", "ревізькі казки"),
+    "confession": ("confession lists (annual parish rolls)", "исповедные ведомости", "сповідні відомості"),
+    "household": ("household books and cards", "похозяйственные книги и подворные карточки", "погосподарські книги та подвірні картки"),
+    "military": ("military records", "военные документы", "військові документи"),
+    "repression": ("victims of political repression", "жертвы политических репрессий", "жертви політичних репресій"),
+    "deportation": ("deportations", "депортации", "депортації"),
+    "holocaust": ("victims of the Holocaust", "жертвы Холокоста", "жертви Голокосту"),
+    "forced_labour": ("forced labour", "принудительный труд", "примусова праця"),
+    "displaced": ("displaced persons", "перемещённые лица", "переміщені особи"),
+    "emigration": ("emigration and immigration, passenger lists", "эмиграция и иммиграция, списки пассажиров", "еміграція та імміграція, списки пасажирів"),
+    "newspapers": ("newspapers", "газеты", "газети"),
+    "directories": ("directories, address calendars, memorial books", "справочники, адрес-календари, памятные книжки", "довідники, адрес-календарі, пам'ятні книжки"),
+    "books": ("digitised books", "оцифрованные книги", "оцифровані книги"),
+    "graves": ("graves and cemeteries", "захоронения и кладбища", "поховання та кладовища"),
+    "trees": ("family trees of other researchers", "чужие семейные деревья", "чужі родинні дерева"),
+    "catalogs": ("archive catalogues and guides", "каталоги и путеводители архивов", "каталоги та путівники архівів"),
+    "places": ("places: history, gazetteers", "места: история, справочники", "місця: історія, довідники"),
+    "maps": ("old maps", "старые карты", "старі мапи"),
+    "clergy": ("clergy", "духовенство", "духовенство"),
+    "nobility": ("nobility and officials", "дворянство и чиновники", "дворянство та чиновники"),
 }
 REGIONS = {   # names people use → ISO country codes
     "europe": "AT BE BG BY CH CZ DE DK EE ES FI FR GB GR HR HU IE IT LT LV MD NL NO PL PT RO RS RU SE SI SK UA",
@@ -76,15 +79,16 @@ COUNTRY_NAMES = {
     "европа": "europe", "латинская америка": "latin_america", "south america": "latin_america", "южная америка": "latin_america",
     "российская империя": "russian_empire", "ссср": "ussr", "soviet union": "ussr",
 }
-MODES = {   # who may search the site
-    "api": ("the program may query it", "программа ищет сама"),
-    "ask": ("the program only with the owner's consent; until then open it for the user", "программа — только с согласия владельца; до этого откройте страницу пользователю"),
-    "link": ("open the page for the user: its terms on automation were not read", "откройте страницу пользователю: условия для программ не прочитаны"),
-    "manual": ("a person only: programs are forbidden or blocked", "только человек: программам запрещено или закрыто"),
-    "request": ("a letter or a visit", "письмо или визит"),
+MODES = {   # who may search the site → (en, ru, uk)
+    "api": ("the program may query it", "программа ищет сама", "програма шукає сама"),
+    "ask": ("the program only with the owner's consent; until then open it for the user", "программа — только с согласия владельца; до этого откройте страницу пользователю", "програма — лише за згодою власника; до того відкрийте сторінку користувачеві"),
+    "link": ("open the page for the user: its terms on automation were not read", "откройте страницу пользователю: условия для программ не прочитаны", "відкрийте сторінку користувачеві: умови для програм не прочитано"),
+    "manual": ("a person only: programs are forbidden or blocked", "только человек: программам запрещено или закрыто", "лише людина: програмам заборонено або закрито"),
+    "request": ("a letter or a visit", "письмо или визит", "лист або візит"),
 }
-ACCESS = {"free": ("free", "бесплатно"), "free_account": ("free, sign-in needed", "бесплатно, нужен вход"), "paid": ("paid", "платно"),
-          "request": ("by request (letter, visit)", "по запросу (письмо, визит)"), "mixed": ("partly free", "частично бесплатно")}
+ACCESS = {"free": ("free", "бесплатно", "безкоштовно"), "free_account": ("free, sign-in needed", "бесплатно, нужен вход", "безкоштовно, потрібен вхід"),
+          "paid": ("paid", "платно", "платно"), "request": ("by request (letter, visit)", "по запросу (письмо, визит)", "на запит (лист, візит)"),
+          "mixed": ("partly free", "частично бесплатно", "частково безкоштовно")}
 
 
 @lru_cache(maxsize=1)
@@ -124,7 +128,7 @@ def find(country="", year_from=None, year_to=None, records=None, text="", includ
             continue
         if kinds and not kinds & set(s["records"]):
             continue
-        if text and text.lower() not in json.dumps(s, ensure_ascii=False).lower():
+        if text and text.lower() not in json.dumps([s, sources_uk.SOURCES.get(s["id"])], ensure_ascii=False).lower():
             continue
         out.append(s)
     # sources of the country itself first, worldwide ones after
@@ -148,18 +152,28 @@ def link(s, given="", surname="", year_from=None, year_to=None, place="", q=""):
     return url
 
 
+def text(s, field, lang="en"):
+    """A text of the catalogue (about, how, mode_note, availability_note) in the language. English and Russian come
+    with the generated sources.json, Ukrainian is kept in i18n/sources_uk.py."""
+    if lang == "uk":
+        return sources_uk.text(s, field)
+    return s[field + "_ru" if lang == "ru" else field]
+
+
 def describe(s, lang="en"):
-    ru = lang == "ru"
-    kinds = ", ".join(RECORD_KINDS.get(k, (k, k))[1 if ru else 0] for k in s["records"])
-    access = ACCESS.get(s["access"], (s["access"], s["access"]))[1 if ru else 0]
-    years = (f"{s['years'][0]}–{s['years'][1]}" if s.get('coverage_known', True) else
-             "годы не установлены: проверьте опись" if ru else "date coverage unspecified: check the inventory")
-    where = ", ".join("весь мир" if c == "*" and ru else "worldwide" if c == "*" else c for c in s["countries"])
-    lines = [f"**{s['name']}** — {s['url'] or ('без сайта' if ru else 'no website')}",
-             f"{'Что' if ru else 'What'}: {s['about_ru' if ru else 'about']}",
-             f"{'Записи' if ru else 'Records'}: {kinds}; {years}; {where}; {access}.",
-             f"{'Как искать' if ru else 'How to search'}: {s['how_ru' if ru else 'how']}"]
-    lines.append(f"{'Кто ищет' if ru else 'Who searches'}: {MODES[s['mode']][1 if ru else 0]}." + (" " + s["mode_note_ru" if ru else "mode_note"] if s.get("mode_note") else ""))
-    if s.get('availability_note'):
-        lines.append(s['availability_note_ru' if ru else 'availability_note'])
+    i = idx(lang)
+    kinds = ", ".join(RECORD_KINDS.get(k, (k,) * 3)[i] for k in s["records"])
+    access = ACCESS.get(s["access"], (s["access"],) * 3)[i]
+    years = (f"{s['years'][0]}–{s['years'][1]}" if s.get("coverage_known", True) else
+             pick(lang, "date coverage unspecified: check the inventory", "годы не установлены: проверьте опись",
+                  "роки не встановлено: перевірте опис"))
+    where = ", ".join(pick(lang, "worldwide", "весь мир", "увесь світ") if c == "*" else c for c in s["countries"])
+    lines = [f"**{s['name']}** — {s['url'] or pick(lang, 'no website', 'без сайта', 'без сайту')}",
+             f"{pick(lang, 'What', 'Что', 'Що')}: {text(s, 'about', lang)}",
+             f"{pick(lang, 'Records', 'Записи', 'Записи')}: {kinds}; {years}; {where}; {access}.",
+             f"{pick(lang, 'How to search', 'Как искать', 'Як шукати')}: {text(s, 'how', lang)}"]
+    lines.append(f"{pick(lang, 'Who searches', 'Кто ищет', 'Хто шукає')}: {MODES[s['mode']][i]}."
+                 + (" " + text(s, "mode_note", lang) if s.get("mode_note") else ""))
+    if s.get("availability_note"):
+        lines.append(text(s, "availability_note", lang))
     return "\n".join(lines)

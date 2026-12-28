@@ -25,6 +25,7 @@ from pathlib import Path
 
 from . import audit, gedfile, workflow
 from .dates import GED_MONTHS, normalize_date
+from .lang import pick
 
 KINDS = {"person": ("people", "I"), "family": ("families", "F"), "source": ("sources", "S"), "lead": ("research_leads", "L")}
 NAME_RE = re.compile(r"[\w][\w .-]{0,59}")
@@ -516,7 +517,8 @@ def view(name, what="summary", rid="", query="", lang="en"):
                 "open_leads": open_leads[:30], "recent_log": data["research_log"][-15:],
                 **({"coverage_entries": len(data["coverage"])} if data.get("coverage") else {}),
                 'workflow': research_context(name, data),
-                **({'read_only': 'custom archive folder: no writes or builds'} if is_archive_folder(name) and not is_site(name) else {}),
+                **({'read_only': pick(lang, 'custom archive folder: no writes or builds', 'своя папка архива: без записи и сборки',
+                                          'власна тека архіву: без запису та збірки')} if is_archive_folder(name) and not is_site(name) else {}),
                 "checks": audit.report(json.dumps(data), lang=lang, limit=15)["items"]}
     if what == "record":
         coll, rec = _find(data, rid)

@@ -5,6 +5,7 @@ import math
 import re
 
 from . import coverage
+from .lang import pick
 
 # rough full frames per year of a rural parish register (a frame is usually one opening: two pages)
 FRAMES_PER_YEAR = {"births": 8, "marriages": 3, "deaths": 6, "confession": 15, "revision": 30, "census": 30, "other": 10}
@@ -26,7 +27,6 @@ def _span(v):
 
 
 def plan(parish, year_from, year_to, parts=None, films=None, project_entries=None, order="newest_first", lang="en"):
-    ru = lang == "ru"
     if not str(parish or "").strip():
         raise ValueError("name the parish (its church and village) — books are kept by the church")
     y1, y2 = int(year_from), int(year_to or year_from)
@@ -53,14 +53,17 @@ def plan(parish, year_from, year_to, parts=None, films=None, project_entries=Non
     steps, budget_thumbs, budget_full = [], 0, 0
     films = [f if isinstance(f, dict) else {"film": str(f)} for f in (films or [])]
     if not films:
-        steps.append({"step": 1, "do": (
+        steps.append({"step": 1, "do": pick(
+            lang,
             "Find the films: FamilySearch Catalog → search by place (country → province → district → village or parish), "
             "open the entry with the church's registers (метрические книги) and note each film number (DGS) with its years "
-            "and item. Then call film_reading_plan again with films=[{film, years, frames}]."
-            if not ru else
+            "and item. Then call film_reading_plan again with films=[{film, years, frames}].",
             "Найдите плёнки: каталог FamilySearch → поиск по месту (страна → губерния → уезд → село или приход), откройте "
             "запись с метрическими книгами церкви и выпишите каждую плёнку (номер DGS) с годами и пунктом (item). Потом "
-            "вызовите film_reading_plan снова с films=[{film, years, frames}]."),
+            "вызовите film_reading_plan снова с films=[{film, years, frames}].",
+            "Знайдіть плівки: каталог FamilySearch → пошук за місцем (країна → губернія → повіт → село або парафія), відкрийте "
+            "запис із метричними книгами церкви й випишіть кожну плівку (номер DGS) з роками та пунктом (item). Потім "
+            "викличте film_reading_plan знову з films=[{film, years, frames}]."),
             "url": "https://www.familysearch.org/search/catalog"})
         uncovered = sorted({y for y, _ in todo})
     else:
@@ -92,13 +95,17 @@ def plan(parish, year_from, year_to, parts=None, films=None, project_entries=Non
             steps.append({
                 "step": n, "film": f.get("film"), **({"item": f["item"]} if f.get("item") else {}), "film_years": f"{sp[0]}–{sp[1]}" if sp else None,
                 "read_years": ys, "parts": want,
-                "do": ((f"Thumbnails first (up to ~{frames}): find the title page of the {parish} book for each year, its parts "
+                "do": pick(
+                       lang,
+                       (f"Thumbnails first (up to ~{frames}): find the title page of the {parish} book for each year, its parts "
                         "and the end-of-year summary that names the church. Note the frame range of each year. Then open full "
-                        f"frames only for the record pages (~{full}).")
-                       if not ru else
+                        f"frames only for the record pages (~{full})."),
                        (f"Сначала миниатюры (до ~{frames}): найдите титульный лист книги {parish} за каждый год, её части и "
                         "итоговую ведомость в конце года, где назван храм. Запишите диапазон кадров каждого года. Потом крупно "
-                        f"открывайте только страницы с записями (~{full}).")),
+                        f"открывайте только страницы с записями (~{full})."),
+                       (f"Спершу мініатюри (до ~{frames}): знайдіть титульний аркуш книги {parish} за кожен рік, її частини й "
+                        "підсумкову відомість наприкінці року, де названо храм. Запишіть діапазон кадрів кожного року. Потім на повний "
+                        f"розмір відкривайте лише сторінки із записами (~{full}).")),
                 **({"resume_from": resume} if resume else {}),
                 **({"note": f["note"]} if f.get("note") else {})})
         uncovered = sorted({y for y, _ in todo} - covered)
@@ -111,35 +118,49 @@ def plan(parish, year_from, year_to, parts=None, films=None, project_entries=Non
         "not_on_listed_films": uncovered if films else None,
         "budget": {
             "thumbnails": budget_thumbs, "full_frames": budget_full, "sessions": sessions,
-            "assumes": ("Full frames per year of a rural parish: " + ", ".join(f"{p} {FRAMES_PER_YEAR[p]}" for p in want) +
+            "assumes": pick(
+                        lang, "Full frames per year of a rural parish: " + ", ".join(f"{p} {FRAMES_PER_YEAR[p]}" for p in want) +
                         f", plus one summary page; a film of {FILM_FRAMES} frames when its size is not given. A large town "
-                        "parish needs several times more." if not ru else
+                        "parish needs several times more.",
                         "Полных кадров в год у сельского прихода: " + ", ".join(f"{p} {FRAMES_PER_YEAR[p]}" for p in want) +
                         f", плюс итоговая ведомость; плёнка — {FILM_FRAMES} кадров, если её размер не указан. Городскому "
-                        "приходу нужно в разы больше.")} if films else None,
-        "rules": ([
+                        "приходу нужно в разы больше.",
+                        "Повних кадрів на рік у сільської парафії: " + ", ".join(f"{p} {FRAMES_PER_YEAR[p]}" for p in want) +
+                        f", плюс підсумкова відомість; плівка — {FILM_FRAMES} кадрів, якщо її розмір не вказано. Міській "
+                        "парафії потрібно в рази більше.")} if films else None,
+        "rules": pick(lang, [
             "The limit is not fixed: from a few thousand thumbnails to about 250 full frames after a recent refusal. Keep "
             f"a session to about {SAFE_FULL_FRAMES} full frames.",
             "After HTTP 429 (too many requests) stop for at least an hour; do not retry at once.",
             "One session at a time: parallel tabs or scripts share the limit and lengthen the block.",
             "Trust the title page and table of contents of the volume, not the file number of the inventory or the catalogue.",
-        ] if not ru else [
+        ], [
             "Лимит не постоянный: от нескольких тысяч миниатюр до примерно 250 полных кадров после недавнего отказа. "
             f"Держите сессию в пределах ~{SAFE_FULL_FRAMES} полных кадров.",
             "После HTTP 429 (слишком много запросов) — пауза не меньше часа, без немедленных повторов.",
             "Одна сессия за раз: параллельные вкладки и скрипты делят лимит и продлевают блокировку.",
             "Верьте титулу и оглавлению тома, а не номеру дела в описи или каталоге.",
+        ], [
+            "Ліміт не сталий: від кількох тисяч мініатюр до приблизно 250 повних кадрів після недавньої відмови. "
+            f"Тримайте сесію в межах ~{SAFE_FULL_FRAMES} повних кадрів.",
+            "Після HTTP 429 (забагато запитів) — пауза щонайменше година, без негайних повторів.",
+            "Одна сесія за раз: паралельні вкладки та скрипти ділять ліміт і подовжують блокування.",
+            "Вірте титулу та змісту тому, а не номеру справи в описі чи каталозі.",
         ]),
         "log": {
-            "how": ("After each book, save what was read with project_coverage (action='mark') — complete, partial with "
+            "how": pick(
+                    lang, "After each book, save what was read with project_coverage (action='mark') — complete, partial with "
                     "up_to (the last record number read) or not_found — and cite the film and frames. Save each record "
-                    "found as a source (film, image, archive, fond, opis, delo, folio)." if not ru else
+                    "found as a source (film, image, archive, fond, opis, delo, folio).",
                     "После каждой книги отметьте прочитанное в project_coverage (action='mark') — complete, partial с up_to "
                     "(последний прочитанный номер записи) или not_found — с плёнкой и кадрами. Каждую найденную запись "
-                    "сохраните как источник (плёнка, кадр, архив, фонд, опись, дело, лист)."),
+                    "сохраните как источник (плёнка, кадр, архив, фонд, опись, дело, лист).",
+                    "Після кожної книги позначте прочитане в project_coverage (action='mark') — complete, partial з up_to "
+                    "(останній прочитаний номер запису) або not_found — з плівкою та кадрами. Кожен знайдений запис "
+                    "збережіть як джерело (плівка, кадр, архів, фонд, опис, справа, аркуш)."),
             "entry": {"parish": parish, "villages": ["…"], "year": y2 if years_desc else y1, "part": want[0],
                       "film": (films[0].get("film") if films else "…"), "frames": "…–…", "status": "complete | partial | not_found",
-                      "up_to": "No. … (for partial)", "source_ids": []},
+                      "up_to": pick(lang, "No. … (for partial)", "№ … (для partial)", "№ … (для partial)"), "source_ids": []},
         },
     }
     return {k: v for k, v in out.items() if v is not None}

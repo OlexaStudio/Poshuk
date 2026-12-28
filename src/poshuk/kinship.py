@@ -1,4 +1,4 @@
-"""What one relative is to another, in Russian, English and Romanian: «троюродный брат», "first cousin twice removed".
+"""What one relative is to another, in Russian, English, Ukrainian and Romanian: «троюродный брат», "first cousin twice removed".
 
 A relation is counted by generations: `up` from person A to the nearest common ancestor and `down` from it to B.
 `path` lets you give it as steps instead: "father mother brother son" / «отец матери брат сын».
@@ -18,11 +18,22 @@ STEPS = {   # word → (kind, sex)
     "nephew": ("nephew", "M"), "niece": ("nephew", "F"), "племянник": ("nephew", "M"), "племянница": ("nephew", "F"),
     "cousin": ("cousin", "U"), "husband": ("spouse", "M"), "wife": ("spouse", "F"), "spouse": ("spouse", "U"),
     "муж": ("spouse", "M"), "жена": ("spouse", "F"), "супруг": ("spouse", "M"), "супруга": ("spouse", "F"),
+    "батько": ("up", "M"), "тато": ("up", "M"), "мати": ("up", "F"), "мама": ("up", "F"), "син": ("down", "M"),
+    "донька": ("down", "F"), "дочка": ("down", "F"), "дитина": ("down", "U"),
+    "дід": ("up2", "M"), "дідусь": ("up2", "M"), "бабуся": ("up2", "F"), "баба": ("up2", "F"), "онук": ("down2", "M"), "онука": ("down2", "F"),
+    "внучка": ("down2", "F"), "дядько": ("uncle", "M"), "тітка": ("uncle", "F"), "племінник": ("nephew", "M"), "племінниця": ("nephew", "F"),
+    "чоловік": ("spouse", "M"), "дружина": ("spouse", "F"), "жінка": ("spouse", "F"),
 }
 # Russian genitive forms: «брат отца матери»
 GENITIVE = {"отца": "отец", "матери": "мать", "сына": "сын", "дочери": "дочь", "брата": "брат", "сестры": "сестра", "деда": "дед",
             "дедушки": "дедушка", "бабушки": "бабушка", "внука": "внук", "внучки": "внучка", "дяди": "дядя", "тёти": "тётя",
             "тети": "тётя", "мужа": "муж", "жены": "жена", "племянника": "племянник", "племянницы": "племянница", "родителя": "родитель"}
+# Ukrainian ones: «син брата батька». The words both languages share are in the table above.
+GENITIVE_UK = {"батька": "батько", "тата": "тато", "мами": "мама", "сина": "син", "доньки": "донька", "дочки": "дочка", "дитини": "дитина",
+               "матері": "мати", "сестри": "сестра", "діда": "дід", "дідуся": "дідусь", "бабусі": "бабуся", "баби": "баба", "онуки": "онука",
+               "дядька": "дядько", "тітки": "тітка", "племінника": "племінник", "племінниці": "племінниця", "чоловіка": "чоловік",
+               "дружини": "дружина", "жінки": "жінка"}
+GENITIVE.update(GENITIVE_UK)
 
 
 def rep(s, n):
@@ -63,6 +74,40 @@ def ru(up, down, sex="U", half=False, parent_sex=None):
     pre = "" if r == 1 else "внучат" if r == 2 else rep("пра", r - 3) + "правнучат"
     nephew = w(pre + "ый племянник", pre + "ая племянница") if pre else w("племянник", "племянница")
     return _ru_adj(k, sex) + nephew if k else nephew
+
+
+UK_ADJ = ["", "двоюрідн", "троюрідн", "чотириюрідн", "п'ятиюрідн", "шестиюрідн", "семиюрідн", "восьмиюрідн"]
+
+
+def _uk_adj(i, sex):
+    stem = UK_ADJ[i] if i < len(UK_ADJ) else f"{i + 1}-юрідн"
+    return stem + ("а " if sex == "F" else "ий " if sex == "M" else "ий(а) ")
+
+
+def uk(up, down, sex="U", half=False, parent_sex=None):
+    def w(m, f):
+        return m if sex == "M" else f if sex == "F" else f"{m} / {f}"
+    if down == 0:
+        return w("батько", "мати") if up == 1 else w(rep("пра", up - 2) + "дід", rep("пра", up - 2) + "бабуся")
+    if up == 0:
+        if down == 1:
+            return w("син", "донька")
+        return w("онук", "онука") if down == 2 else w(rep("пра", down - 2) + "внук", rep("пра", down - 2) + "внучка")
+    k, r = min(up, down) - 1, abs(up - down)
+    if r == 0:
+        if k == 0:
+            if half:
+                return (w("брат по батькові", "сестра по батькові") if parent_sex == "M" else w("брат по матері", "сестра по матері")
+                        if parent_sex == "F" else w("брат по одному з батьків", "сестра по одному з батьків"))
+            return w("брат", "сестра")
+        return _uk_adj(k, sex) + w("брат", "сестра")
+    if up > down:   # the same count as in Russian: брат діда — двоюрідний дід
+        noun = w("дядько", "тітка") if r == 1 else w(rep("пра", r - 2) + "дід", rep("пра", r - 2) + "бабуся")
+        i = k + (1 if r >= 2 else 0)
+        return _uk_adj(i, sex) + noun if i else noun
+    pre = "" if r == 1 else "внучат" if r == 2 else rep("пра", r - 3) + "правнучат"
+    nephew = w(pre + "ий племінник", pre + "а племінниця") if pre else w("племінник", "племінниця")
+    return _uk_adj(k, sex) + nephew if k else nephew
 
 
 EN_ORD = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"]
@@ -108,13 +153,15 @@ def ro(up, down, sex="U", half=False, parent_sex=None):
 
 
 def name(up, down, sex="U", lang="ru", half=False, parent_sex=None):
-    return {"en": en, "ro": ro}.get(lang, ru)(up, down, sex, half, parent_sex)
+    return {"en": en, "uk": uk, "ro": ro}.get(lang, ru)(up, down, sex, half, parent_sex)
 
 
 def parse_path(text):
     """'father's mother's brother's son' / 'отец матери брат' / «сын брата отца» → list of (kind, sex), from A outward."""
     t = text.lower().replace("’", "'").replace("'s", " ")
-    words = [x for x in re.split(r"[\s,;→>\-/]+", t) if x and x not in ("of", "the", "my", "мой", "моя", "моего", "моей", "a")]
+    words = [x for x in re.split(r"[\s,;→>\-/]+", t) if x and x not in ("of", "the", "my", "мой", "моя", "моего", "моей", "мій", "моє", "мого", "моєї", "a")]
+    if not re.search(r"[,;→>]", t):   # «онука» is a granddaughter, but after another word it is "of a grandson": «син онука»
+        words = words[:1] + ["внука" if x == "онука" else x for x in words[1:]]
     genitive = any(x in GENITIVE for x in words)
     if genitive or " of " in f" {text.lower()} ":
         words = list(reversed(words))   # «сын брата отца» = отец → брат → сын
@@ -122,7 +169,7 @@ def parse_path(text):
     for x in words:
         x = GENITIVE.get(x, x)
         if x not in STEPS:
-            raise ValueError(f"unknown step {x!r}; use father/mother/son/daughter/brother/sister/husband/wife (or Russian)")
+            raise ValueError(f"unknown step {x!r}; use father/mother/son/daughter/brother/sister/husband/wife (or Russian, Ukrainian)")
         out.append(STEPS[x])
     return out
 
@@ -171,7 +218,7 @@ def from_path(steps):
 
 
 def describe(up=None, down=None, sex="U", path="", half=False, parent_sex=None):
-    """The name of the relation in three languages, with the generation numbers and a DNA estimate."""
+    """The name of the relation in four languages, with the generation numbers and a DNA estimate."""
     spouse_first = spouse_last = False
     blood_sex = sex
     if path:
@@ -181,14 +228,16 @@ def describe(up=None, down=None, sex="U", path="", half=False, parent_sex=None):
     if not up and not down:
         return {"error": "the same person"}
     if spouse_last:   # the spouse of a blood relative: name the relative, then 'his/her wife'
-        rel = {lang: name(up, down, blood_sex, lang, half, parent_sex) for lang in ("ru", "en", "ro")}
-        sp = {"M": ("муж", "husband", "soțul"), "F": ("жена", "wife", "soția")}.get(sex, ("супруг(а)", "spouse", "soțul / soția"))
+        rel = {lang: name(up, down, blood_sex, lang, half, parent_sex) for lang in ("ru", "en", "uk", "ro")}
+        sp = {"M": ("муж", "husband", "soțul", "чоловік"), "F": ("жена", "wife", "soția", "дружина")}.get(
+            sex, ("супруг(а)", "spouse", "soțul / soția", "чоловік / дружина"))
         out = {"ru": f"{sp[0]} родственника, который приходится: {rel['ru']}", "en": f"{sp[1]} of your {rel['en']}",
-               "ro": f"{sp[2]} rudei care vă este {rel['ro']}"}
+               "uk": f"{sp[3]} родича; цей родич вам — {rel['uk']}", "ro": f"{sp[2]} rudei care vă este {rel['ro']}"}
     else:
-        out = {lang: name(up, down, sex, lang, half, parent_sex) for lang in ("ru", "en", "ro")}
+        out = {lang: name(up, down, sex, lang, half, parent_sex) for lang in ("ru", "en", "uk", "ro")}
         if spouse_first:
-            out = {"ru": out["ru"] + " супруга(и)", "en": out["en"] + " of the spouse (in-law)", "ro": out["ro"] + " al soțului / soției"}
+            out = {"ru": out["ru"] + " супруга(и)", "en": out["en"] + " of the spouse (in-law)",
+                   "uk": out["uk"] + " (з боку чоловіка чи дружини)", "ro": out["ro"] + " al soțului / soției"}
     shared = 0.0 if spouse_first or spouse_last else (100.0 / 2 ** (up + down - 1) if up and down else 100.0 / 2 ** max(up, down))
     if half and up and down:
         shared /= 2

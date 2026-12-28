@@ -11,6 +11,7 @@ from pydantic import Field
 from . import __version__, audit, books, calendars, coverage, dates, dna, estimate, event_evidence, evidence, guides, hypothesis, kinship, letters, names, numerals, online, places, plan, soundex, sources
 from . import films as film_plan
 from . import project as proj
+from .lang import idx, pick
 
 INSTRUCTIONS = """You help people research their family history. Work like a careful genealogist:
 1. First read project_view (including workflow/resources) when a project exists: its policy, project instructions,
@@ -85,14 +86,14 @@ Lang = Literal["en", "ru", "uk"]
 
 
 def _source_brief(s, lang):
-    ru = lang == "ru"
+    i = idx(lang)
     return {"id": s["id"], "name": s["name"], "url": s["url"], "countries": s["countries"], "years": s["years"] if s.get("coverage_known", True) else None,
             "coverage_known": s.get("coverage_known", True),
-            **({"availability_note": s["availability_note_ru" if ru else "availability_note"]} if s.get("availability_note") else {}),
-            "mode": s["mode"], "who_searches": sources.MODES[s["mode"]][1 if ru else 0],
-            **({"mode_note": s["mode_note_ru" if ru else "mode_note"]} if s.get("mode_note") else {}),
-            "records": s["records"], "access": sources.ACCESS.get(s["access"], (s["access"],) * 2)[1 if ru else 0],
-            "about": s["about_ru" if ru else "about"], "how_to_search": s["how_ru" if ru else "how"],
+            **({"availability_note": sources.text(s, "availability_note", lang)} if s.get("availability_note") else {}),
+            "mode": s["mode"], "who_searches": sources.MODES[s["mode"]][i],
+            **({"mode_note": sources.text(s, "mode_note", lang)} if s.get("mode_note") else {}),
+            "records": s["records"], "access": sources.ACCESS.get(s["access"], (s["access"],) * 3)[i],
+            "about": sources.text(s, "about", lang), "how_to_search": sources.text(s, "how", lang),
             **({"has_search_link": True} if s.get("search") else {})}
 
 
@@ -114,7 +115,7 @@ def find_sources(
     each with what it holds and how to search it well."""
     found = sources.find(country, year_from, year_to, records, text, include_worldwide, mode)
     return {"count": len(found), "sources": [_source_brief(s, lang) for s in found[:limit]], "more": max(0, len(found) - limit),
-            "record_kinds": {k: v[1 if lang == "ru" else 0] for k, v in sources.RECORD_KINDS.items()}}
+            "record_kinds": {k: v[idx(lang)] for k, v in sources.RECORD_KINDS.items()}}
 
 
 @server.tool(annotations=RO)
@@ -184,42 +185,50 @@ def where_are_records(
     historical provinces it was part of. With a year, says whose land it was then (southern Bessarabia — Cahul, Ismail,
     Bolgrad — was Moldavian/Romanian in 1857–1878, all Bessarabia Romanian in 1918–1940 and 1941–1944); with a village,
     which church kept its books (a village without a church was recorded in a neighbouring one)."""
-    ru = lang == "ru"
     district = places.south_district(place, village)
     found = places.find(place)
     attached = places.parish_of(village, year) if village else []
     if not found and (district or any(a.get("region") == "Bessarabia" for a in attached)):
         found = [e for e in places.P if e["id"] == "bessarabia"]
     if not found:
-        return {"error": "not found", "tip": ("Find the village's uezd and province first (Wikipedia, «Списки населённых мест», "
-                                              "etomesto.ru maps), then ask again with the province."),
-                "known": sorted({e["names"][0] for e in places.P})}
+        return {"error": "not found", "tip": pick(
+                    lang, "Find the village's uezd and province first (Wikipedia, «Списки населённых мест», "
+                    "etomesto.ru maps), then ask again with the province.",
+                    "Сначала найдите уезд и губернию села (Википедия, «Списки населённых мест», карты etomesto.ru), "
+                    "потом спросите снова с губернией.",
+                    "Спершу знайдіть повіт і губернію села (Вікіпедія, «Списки населённых мест», мапи etomesto.ru), "
+                    "потім запитайте знову з губернією."),
+                "known": sorted({places.title(e, lang) for e in places.P})}
     out = []
     for e in found:
         codes = {x["country"] for x in e["now"]}
         fs = [s for s in sources.catalogue() if s["id"] == "familysearch_catalog"]
         srcs = fs + [s for s in sources.find(",".join(codes), include_worldwide=False)
                      if set(s["records"]) & {"church", "revision", "confession", "vital", "catalogs"} and s["url"]]
-        m = {"province": e["names"][0], "other_names": e["names"][1:], "then": e["then"],
-             "now": [f"{x['region']} ({x['country']})" for x in e["now"]], "archives": e["archives"], "note": e["note"],
+        title = places.title(e, lang)
+        m = {"province": title, "other_names": [n for n in e["names"] if n != title], "then": places.then(e, lang),
+             "now": [f"{x['region']} ({x['country']})" for x in e["now"]], "archives": places.archives(e, lang), "note": places.note(e, lang),
              "online": [{"id": s["id"], "name": s["name"], "url": s["url"]} for s in srcs[:8]]}
         if e["id"] == "bessarabia":
             if year:
-                m["in_year"] = places.bessarabia_in(year, district)
+                m["in_year"] = places.bessarabia_in(year, district, lang)
             elif district:
-                m["periods"] = [{"years": f"{r[0]}–{r[1]}" if r[1] < 2100 else f"{r[0]}–", "state": r[3], "unit": r[4]}
-                                for r in places.PERIODS if r[4]]
-                m["periods_tip"] = ("Give the year of the record: the country, county and archive depend on it."
-                                    if not ru else "Укажите год записи: от него зависят страна, уезд и архив.")
+                m["periods"] = [{"years": f"{r[0]}–{r[1]}" if r[1] < 2100 else f"{r[0]}–", "state": pick(lang, *r[3]), "unit": pick(lang, *r[4])}
+                                for r in places.PERIODS if r[4][0]]
+                m["periods_tip"] = pick(lang, "Give the year of the record: the country, county and archive depend on it.",
+                                        "Укажите год записи: от него зависят страна, уезд и архив.",
+                                        "Вкажіть рік запису: від нього залежать країна, повіт і архів.")
         out.append(m)
     res = {"matches": out}
     if village:
-        res["parish"] = {"village": village, "attached_to": attached or None, "how_to_find": places.parish_guide(lang)}
-    res["tip"] = ("Номер фонда ищите в путеводителе архива (guides.rusarchives.ru, archives.gov.ua, archives.gov.by) или в каталоге "
-                  "FamilySearch по месту; метрики — фонд духовной консистории, ревизские сказки — казённой палаты."
-                  if ru else
-                  "Find the fond number in the archive's guide (guides.rusarchives.ru, archives.gov.ua, archives.gov.by) or in the "
-                  "FamilySearch catalogue by place: parish registers are in the consistory's fond, revision lists in the treasury chamber's.")
+        res["parish"] = {"village": village, "attached_to": [places.attachment(a, lang) for a in attached] or None, "how_to_find": places.parish_guide(lang)}
+    res["tip"] = pick(
+                  lang, "Find the fond number in the archive's guide (guides.rusarchives.ru, archives.gov.ua, archives.gov.by) or in the "
+                  "FamilySearch catalogue by place: parish registers are in the consistory's fond, revision lists in the treasury chamber's.",
+                  "Номер фонда ищите в путеводителе архива (guides.rusarchives.ru, archives.gov.ua, archives.gov.by) или в каталоге "
+                  "FamilySearch по месту; метрики — фонд духовной консистории, ревизские сказки — казённой палаты.",
+                  "Номер фонду шукайте в путівнику архіву (guides.rusarchives.ru, archives.gov.ua, archives.gov.by) або в каталозі "
+                  "FamilySearch за місцем; метрики — фонд духовної консисторії, ревізькі казки — казенної палати.")
     return res
 
 
@@ -265,14 +274,17 @@ def place_history(name: Annotated[str, Field(description="A village, town or dis
     try:
         out = online.place_history(name, lang)
     except Exception as e:   # noqa: BLE001 — network or format problems become a message for the assistant
-        out = {"error": f"Wikidata did not answer: {e}"}
+        out = {"error": pick(lang, "Wikidata did not answer", "Wikidata не ответила", "Wikidata не відповіла") + f": {e}"}
     attached = places.parish_of(name)
     if attached:
-        out["parish_attachment"] = attached
-    out["parish_tip"] = ("Какая церковь вела книги села и в какие годы: where_are_records с village=… (приписные сёла записаны "
-                         "в церкви соседнего села)." if lang == "ru" else
-                         "Which church kept the village's books, and when: where_are_records with village=… (a village "
-                         "without a church was recorded in a neighbouring one).")
+        out["parish_attachment"] = [places.attachment(a, lang) for a in attached]
+    out["parish_tip"] = pick(
+                         lang, "Which church kept the village's books, and when: where_are_records with village=… (a village "
+                         "without a church was recorded in a neighbouring one).",
+                         "Какая церковь вела книги села и в какие годы: where_are_records с village=… (приписные сёла записаны "
+                         "в церкви соседнего села).",
+                         "Яка церква вела книги села і в які роки: where_are_records з village=… (приписні села записано "
+                         "в церкві сусіднього села).")
     return out
 
 
@@ -462,14 +474,14 @@ def estimate_birth_year(
 
 @server.tool(annotations=RO, name="kinship")
 def kinship_tool(
-    path: Annotated[str, Field(description="Steps from person A: 'father brother son', \"mother's sister's daughter\", «сын брата отца», «отец матери»")] = "",
+    path: Annotated[str, Field(description="Steps from person A: 'father brother son', \"mother's sister's daughter\", «сын брата отца», «син брата батька»")] = "",
     up: Annotated[int | None, Field(description="Or: generations from A up to the common ancestor")] = None,
     down: Annotated[int | None, Field(description="…and from the common ancestor down to B")] = None,
     sex: Literal["M", "F", "U"] = "U",
     half: bool = False,
 ) -> dict[str, Any]:
-    """What B is to A, named in Russian, English and Romanian (троюродный брат / second cousin / văr de gradul 2,
-    двоюродный дед / great-uncle), with the expected share of DNA."""
+    """What B is to A, named in Russian, English, Ukrainian and Romanian (троюродный брат / second cousin / троюрідний брат /
+    văr de gradul 2), with the expected share of DNA."""
     try:
         return kinship.describe(up, down, sex, path, half)
     except ValueError as e:
@@ -528,20 +540,20 @@ def audit_tree(
 
 @server.tool(annotations=RO)
 def draft_archive_request(
-    kind: Annotated[Literal["zags", "state_archive", "military", "repression", "generic_en", "generic_es", "generic_pt"], Field(description="; ".join(f"{k}: {v[0]}" for k, v in letters.KINDS.items()))],
+    kind: Annotated[Literal["dracs_ua", "state_archive_ua", "sbu_ua", "zags", "state_archive", "military", "repression", "generic_en", "generic_es", "generic_pt"], Field(description="; ".join(f"{k}: {v[0]}" for k, v in letters.KINDS.items()))],
     person: str = "", born: str = "", birth_place: str = "", died: str = "", death_place: str = "",
     parents: str = "", spouse: str = "", relation: Annotated[str, Field(description="Who the requester is to the person")] = "",
     what: Annotated[str, Field(description="What is requested")] = "", years: str = "", place: str = "", details: str = "",
     archive: Annotated[str, Field(description="Name and address of the archive")] = "",
     requester: str = "", requester_address: str = "", project: str = "",
 ) -> dict[str, Any]:
-    """A draft letter to a registry office or an archive (Russian ZAGS, state, military and FSB archives; any archive in
-    English, Spanish or Portuguese), with what to attach. Gaps are left in [brackets]. The user sends it — not the tool."""
+    """A draft letter to a registry office or an archive (Ukrainian civil registry, state and SBU archives, in Ukrainian;
+    Russian ZAGS, state, military and FSB archives; any archive in English, Spanish or Portuguese), with what to attach. Gaps are left in [brackets]. The user sends it — not the tool."""
     if project:
         ctx = _safe(proj.research_context, project)
         if 'error' in ctx:
             return ctx
-        if kind != 'zags' and (ctx.get('policy_review_required') or not ctx['policy']['allow_archive_requests']):
+        if kind not in ('zags', 'dracs_ua') and (ctx.get('policy_review_required') or not ctx['policy']['allow_archive_requests']):
             return {'error': 'Archive requests are disabled or project policy still needs review; read project_view workflow and configure policy. Keep the file reference as a lead.'}
     return letters.draft(kind, requester, requester_address, relation, person, born, birth_place, died, death_place,
                          parents, spouse, what, years, place, details, archive)
@@ -559,7 +571,7 @@ def record_guide(
     text = guides.guide(topic, lang)
     if text:
         return text
-    return "Topics:\n" + "\n".join(f"- {k}: {v}" for k, v in guides.topics(lang).items())
+    return pick(lang, "Topics", "Темы", "Теми") + ":\n" + "\n".join(f"- {k}: {v}" for k, v in guides.topics(lang).items())
 
 
 @server.tool(annotations=RO)
@@ -695,7 +707,7 @@ def project_coverage(
     if action == "mark":
         if not entries:
             return {"error": "give entries to mark"}
-        return _safe(coverage.mark, project, entries, dry_run)
+        return _safe(coverage.mark, project, entries, dry_run, lang)
     if action == "list":
         return _safe(coverage.listing, project, places or [])
     return _safe(coverage.unread, project, places or [], year_from, year_to, parts, lang)
@@ -770,7 +782,7 @@ def res_record_lang(lang: str, topic: str) -> str:
 
 @server.resource("genealogy://glossary", mime_type="application/json", description="Glossary of old Russian record terms")
 def res_glossary() -> str:
-    return json.dumps({k: {"en": v[0], "ru": v[1]} for k, v in guides.GLOSSARY.items()}, ensure_ascii=False, indent=1)
+    return json.dumps({k: dict(zip(("en", "ru", "uk"), v)) for k, v in guides.GLOSSARY.items()}, ensure_ascii=False, indent=1)
 
 
 # ---------------------------------------------------------------- prompts
